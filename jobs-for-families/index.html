@@ -1159,10 +1159,11 @@
     .when-chip { display: inline-flex; align-items: center; justify-content: center; padding: 4px 10px; border: 1px solid #e5e5ea; border-radius: 64px; background: #fff; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.4; color: #4a5a61; white-space: nowrap; cursor: pointer; font-variant-numeric: lining-nums tabular-nums; transition: background .15s, border-color .15s, color .15s; }
     .when-chip:hover { border-color: #bec2ce; }
     .when-chip.is-selected { background: #eff9ef; border-color: #22bf1e; color: #0ba825; }
+    .when-chip i { width: 14px; margin-left: 4px; font-size: 14px; text-align: center; }
     .when-days .when-chip { width: 40px; height: 40px; padding: 0; }
     .when-info { display: flex; gap: 8px; align-items: flex-start; padding: 12px 12px 12px 8px; border: 1px solid #e5e5ea; border-radius: 4px; background: #fff; }
-    .when-info i { flex: none; width: 16px; padding-top: 1px; color: #7e5eff; font-size: 13px; text-align: center; }
-    .when-info p { margin: 0; font-size: 12px; font-weight: 300; line-height: 1.32; letter-spacing: -0.16px; color: #4a5a61; }
+    .when-info i { flex: none; width: 16px; padding-top: 3px; color: #7e5eff; font-size: 13px; text-align: center; }
+    .when-info p { margin: 0; font-size: 14px; font-weight: 300; line-height: 1.4; letter-spacing: -0.16px; color: #4a5a61; }
     .when-link { display: inline-flex; align-items: center; gap: 2px; align-self: flex-start; color: #f96073; opacity: .8; font-size: 16px; line-height: 1.4; cursor: pointer; }
     .when-link i { width: 20px; font-size: 14px; text-align: center; }
     .when-link span { text-decoration: underline; text-decoration-color: #ff9ba7; text-decoration-thickness: 8%; text-underline-offset: 3px; }
@@ -4918,7 +4919,10 @@
       btn.classList.toggle('is-selected', on);
       btn.setAttribute('aria-checked', on ? 'true' : 'false');
     });
-    document.getElementById('when-date-chip').textContent = when.day === 'date' && when.date ? whenDateLabel(when.date) : t('when.pickDate');
+    // A picked date or time gets an edit icon: tapping the chip reopens
+    // its sheet (Jobs Figma 4538:66858).
+    const dateSet = when.day === 'date' && !!when.date;
+    setWhenChipLabel(document.getElementById('when-date-chip'), dateSet ? whenDateLabel(when.date) : t('when.pickDate'), dateSet);
 
     // Weekdays, Monday first; stored as Date.getDay() numbers.
     document.getElementById('when-days').innerHTML = t('when.dowGrid').map(function(name, i) {
@@ -4929,7 +4933,7 @@
 
     const timeChip = document.getElementById('when-time-chip');
     timeChip.hidden = when.freq === 'notsure';
-    timeChip.textContent = when.time ? whenTimeLabel(when.time) : t('when.pickTime');
+    setWhenChipLabel(timeChip, when.time ? whenTimeLabel(when.time) : t('when.pickTime'), !!when.time);
     timeChip.classList.toggle('is-selected', !!when.time);
     screen.querySelectorAll('[data-part]').forEach(function(btn) {
       const on = when.parts.indexOf(btn.dataset.part) !== -1;
@@ -4941,6 +4945,10 @@
     document.getElementById('when-note').hidden = !when.note;
   }
 
+  function setWhenChipLabel(chip, label, editable) {
+    chip.textContent = label;
+    if (editable) chip.insertAdjacentHTML('beforeend', '<i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>');
+  }
   function setWhenFreq(freq) {
     when.freq = freq;
     // Not sure has no exact time.
