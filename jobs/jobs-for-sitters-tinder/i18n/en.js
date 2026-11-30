@@ -10,7 +10,13 @@
       close: "Close", more: "More options", prevTpl: "Previous template", nextTpl: "Next template", job: "Job: {title}"
     },
     vert: { baby: "Babysitting", pet: "Pet care", senior: "Senior care", clean: "Household cleaning", tutor: "Tutoring" },
-    chip: { hoursAgo: "2 hours ago", yesterday: "Yesterday", away: "2.5 km away" },
+    chip: { hoursAgo: "2 hours ago", yesterday: "Yesterday", away: "2.5 km away", replies: { one: "{n} reply", other: "{n} replies" } },
+    // revised job card: the grey pills under the author line (rate and step convert the CZK price)
+    pill: {
+      when: { tueAft: "Tue afternoon", wedAft: "Wed afternoon", thuMorn: "Thu morning", wkdMorn: "Weekday mornings", mwfAft: "Mon, Wed, Fri afternoon", afternoons: "Afternoons", daily: "Every day", flex: "Flexible time" },
+      freq: { regular: "regularly", biweekly: "every 2 weeks", weekly: "weekly", twiceWeek: "twice a week", thriceWeek: "3x a week", oneOff: "one-off" },
+      price: "{n} Kč/hour", rate: 1, step: 10
+    },
     addr: "Jandáskova, Praha 2",
     stamp: { yes: "Interested", no: "Not\ninterested" },   // \n: two lines, as in the Figma stamp
     act: { skip: "Skip", reply: "Reply", send: "Send reply", sending: "Sending…", sent: "Sent", showDesc: "Show job description" },

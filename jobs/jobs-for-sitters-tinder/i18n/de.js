@@ -9,7 +9,13 @@
       close: "Schließen", more: "Weitere Optionen", prevTpl: "Vorherige Vorlage", nextTpl: "Nächste Vorlage", job: "Job: {title}"
     },
     vert: { baby: "Babysitting", pet: "Tierbetreuung", senior: "Seniorenbetreuung", clean: "Haushaltsreinigung", tutor: "Nachhilfeunterricht" },
-    chip: { hoursAgo: "Vor 2 Stunden", yesterday: "Gestern", away: "2,5 km entfernt" },
+    chip: { hoursAgo: "Vor 2 Stunden", yesterday: "Gestern", away: "2,5 km entfernt", replies: { one: "{n} Antwort", other: "{n} Antworten" } },
+    // revised job card: the grey pills under the author line (rate and step convert the CZK price)
+    pill: {
+      when: { tueAft: "Di. nachmittags", wedAft: "Mi. nachmittags", thuMorn: "Do. vormittags", wkdMorn: "Werktags morgens", mwfAft: "Mo., Mi., Fr. nachmittags", afternoons: "Nachmittags", daily: "Täglich", flex: "Flexible Zeit" },
+      freq: { regular: "regelmäßig", biweekly: "alle 2 Wochen", weekly: "wöchentlich", twiceWeek: "2× pro Woche", thriceWeek: "3× pro Woche", oneOff: "einmalig" },
+      price: "{n} €/Std.", rate: 0.04, step: 1
+    },
     addr: "Mariahilfer Straße, Wien",
     stamp: { yes: "Interessiert", no: "Kein Interesse" },
     act: { skip: "Überspringen", reply: "Antworten", send: "Antwort senden", sending: "Wird gesendet…", sent: "Gesendet", showDesc: "Jobbeschreibung anzeigen" },

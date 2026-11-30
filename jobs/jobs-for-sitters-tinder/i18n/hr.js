@@ -9,7 +9,13 @@
       close: "Zatvori", more: "Više opcija", prevTpl: "Prethodni predložak", nextTpl: "Sljedeći predložak", job: "Posao: {title}"
     },
     vert: { baby: "Čuvanje djece", pet: "Briga o kućnim ljubimcima", senior: "Briga o starijim osobama", clean: "Čišćenje kućanstva", tutor: "Podučavanje" },
-    chip: { hoursAgo: "Prije 2 sata", yesterday: "Jučer", away: "Udaljeno 2,5 km" },
+    chip: { hoursAgo: "Prije 2 sata", yesterday: "Jučer", away: "Udaljeno 2,5 km", replies: { one: "{n} odgovor", few: "{n} odgovora", other: "{n} odgovora" } },
+    // revised job card: the grey pills under the author line (rate and step convert the CZK price)
+    pill: {
+      when: { tueAft: "Utorak poslijepodne", wedAft: "Srijeda poslijepodne", thuMorn: "Četvrtak prijepodne", wkdMorn: "Radnim danom ujutro", mwfAft: "Pon, Sri, Pet poslijepodne", afternoons: "Poslijepodne", daily: "Svaki dan", flex: "Fleksibilno vrijeme" },
+      freq: { regular: "redovito", biweekly: "svaka 2 tjedna", weekly: "tjedno", twiceWeek: "2× tjedno", thriceWeek: "3× tjedno", oneOff: "jednokratno" },
+      price: "{n} €/sat", rate: 0.04, step: 1
+    },
     addr: "Ilica, Zagreb",
     stamp: { yes: "Zanima me", no: "Ne zanima me" },
     act: { skip: "Preskoči", reply: "Odgovori", send: "Pošalji odgovor", sending: "Šaljem…", sent: "Poslano", showDesc: "Prikaži opis posla" },

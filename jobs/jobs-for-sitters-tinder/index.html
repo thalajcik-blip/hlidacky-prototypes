@@ -381,6 +381,46 @@ svg{display:block;flex:none}
 .f-msg{width:100%;padding:14px 24px 16px;border:1px solid var(--line);border-radius:4px;background:#fff;
   font-size:16px;line-height:22px;color:var(--ink);box-shadow:inset 0 -3px 0 var(--line)}
 
+/* ---------- revised job card (Figma 4580:72073; prototype versions: Job cards - revised version) ---------- */
+/* Both versions are in the markup; these rules swap them. The photo is 140px (88px in the open sheet)
+   and carries the reply count and the age, a "…" on a dark fade in its top-right corner, and the badge.
+   The author line drops the avatar and gains the distance; time, frequency and price follow as grey
+   pills, then a rule and the description. The pills replace the detail's description tags. */
+.m-sep,.m-dist,.j-pills,.chip.c-replies,.hero-dots{display:none}
+.v-revised{--hero-h:140px}
+.v-revised .chips{top:16px}
+.v-revised .chip{height:auto;padding:2px 8px;border-radius:64px;font-size:12px;line-height:1.4;color:#4a5a61}
+.v-revised .chip.c-replies{display:flex;align-items:center;gap:2px}
+.v-revised .chip.c-away{display:none}
+.chip .shield{flex:none;display:block}
+.v-revised .badge{left:16px;height:auto;padding:2px 8px;border-radius:64px;font-size:12px;line-height:1.4;gap:2px;box-shadow:0 0 0 1px #fff}
+/* the "…" sits on a fade so it reads on any photo; in the open sheet the fade widens behind the close button */
+.v-revised .hero-dots{display:grid;place-items:center;position:absolute;top:16px;right:0;z-index:2;
+  width:52px;height:32px;padding:0 8px 0 12px;color:#fff;
+  background:linear-gradient(to left,rgba(0,0,0,.2) 30%,rgba(0,0,0,0));transition:width .3s var(--ease),padding .3s var(--ease)}
+.v-revised .hero-dots svg,.v-revised .hero-close svg,.v-revised .f-dots svg{filter:drop-shadow(0 6px 16px rgba(42,53,57,.2))}
+.v-revised.expanded .hero-dots{width:86px;padding-right:42px}
+.v-revised .hero-close{top:16px;right:8px;width:32px;height:32px;z-index:3;filter:none}
+.v-revised .hero-more{display:none}
+.phone.v-revised.m-detail .hero,.phone.v-revised.m-reply .hero{height:88px}
+.v-revised.m-detail .hero-img img,.v-revised.m-reply .hero-img img{object-position:50% var(--strip-y,35%)}
+.v-revised.v-inline.m-reply .chips{opacity:1}
+.v-revised.m-detail .title,.v-revised.m-reply .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-revised .meta .avatar,.v-revised .meta .dot{display:none}
+.v-revised .author{color:#6c757d;text-decoration-color:#bec2ce}
+.v-revised .m-sep{display:block;flex:none;width:1px;height:20px;background:var(--line)}
+.v-revised .m-dist{display:flex;align-items:center;gap:2px;flex:none;color:#8b91a3}
+.v-revised .m-dist svg{width:16px;height:14px}
+.v-revised .m-addr{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#8b91a3}
+.v-revised .j-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;flex:none}
+.v-revised .f-body .j-pills{margin-top:0}
+.j-pill{padding:2px 8px;border-radius:64px;background:#f7f7f7;color:#6c757d;font-size:12px;line-height:1.4;white-space:nowrap}
+.v-revised.expanded .rule{opacity:1}
+.v-revised.m-detail .desc-tags{display:none}
+.v-revised .f-hero .chips{gap:6px}
+.v-revised .f-dots{top:0;width:52px;height:32px;margin-right:0;padding:0 8px 0 12px;filter:none;
+  background:linear-gradient(to left,rgba(0,0,0,.2) 30%,rgba(0,0,0,0))}
+
 /* ---------- category dropdown (New / Replied / Archived) ---------- */
 /* Figma 3611:31115: 160px wide, left-aligned with the pill, 8px below it, 36px rows */
 .pill-new .chev{transition:transform .22s var(--ease)}
@@ -961,6 +1001,9 @@ svg{display:block;flex:none}
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>
       </button>
       <span class="badge" id="badge"></span>
+      <button class="hero-dots" id="heroDots" aria-label="More options" data-i18n-aria="aria.more" data-soon>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+      </button>
       <button class="hero-more" id="heroMore" aria-label="More options" data-i18n-aria="aria.more" data-soon>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.04" cy="8" r="1.65"/><circle cx="8" cy="8" r="1.65"/><circle cx="12.96" cy="8" r="1.65"/></svg>
       </button>
@@ -972,8 +1015,10 @@ svg{display:block;flex:none}
         <img class="avatar" alt="" src="assets/avatar-jana.jpg">
         <span class="author" id="author">Jana P.</span>
         <i class="dot" id="dot"></i>
-        <span id="addr"></span>
+        <i class="m-sep"></i><span class="m-dist" id="dist"></span><i class="m-sep"></i>
+        <span class="m-addr" id="addr"></span>
       </div>
+      <div class="j-pills" id="pills"></div>
       <div class="rule"></div>
 
       <div class="desc-wrap" id="descWrap">
@@ -1074,6 +1119,10 @@ svg{display:block;flex:none}
       <label class="ver-row">
         <span><b>Sticky filter bar</b><small>The New, notifications and filters bar stays at the top while a list scrolls (Replied, Archived, the simple feed). Off: it scrolls away with the list.</small></span>
         <input type="checkbox" role="switch" id="stickySwitch"><i class="sw" aria-hidden="true"></i>
+      </label>
+      <label class="ver-row">
+        <span><b>Job cards - revised version</b><small>The number of replies in the photo, the distance next to the author instead of an avatar, and the time, frequency and price as grey pills above the description. Off: the original card.</small></span>
+        <input type="checkbox" role="switch" id="revisedSwitch"><i class="sw" aria-hidden="true"></i>
       </label>
       <button class="ver-done" id="verDone">Done</button>
     </div>
@@ -1263,6 +1312,7 @@ Drag the picture down to close · <span id="jobCount">5</span> jobs in the stack
 
 const $ = s => document.querySelector(s);
 const phone = $("#phone"), stage = $("#stage"), card = $("#card");
+const distEl = $("#dist"), pillsEl = $("#pills");
 const heroImg = $("#heroImg"), chipsEl = $("#chips"), badgeEl = $("#badge"), titleEl = $("#title");
 const dotEl = $("#dot"), addrEl = $("#addr"), descEl = $("#desc"), descTagsEl = $("#descTags");
 const btnNo = $("#no"), btnYes = $("#yes"), showDesc = $("#showDesc");
@@ -1305,6 +1355,29 @@ function jt(j){
 }
 const CHIP_KEY = { "2 hours ago":"chip.hoursAgo", "Yesterday":"chip.yesterday", "2.5 km away":"chip.away" };
 const chip = c => CHIP_KEY[c] ? T(CHIP_KEY[c]) : c;
+// Both card versions are rendered at once and CSS shows one of them (.v-revised), so flipping the
+// switch needs no re-render. Revised (Figma 4580:72073): the photo shows the reply count and the age,
+// the distance moves into the author line (no avatar), and time, frequency and price become grey pills.
+const SHIELD = '<img class="shield" src="assets/grow-shield.svg" alt="" width="12" height="12">';
+const PIN = '<svg width="12" height="16" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M352 192c0-88.4-71.6-160-160-160S32 103.6 32 192c0 15.6 5.4 37 16.6 63.4c10.9 25.9 26.2 54 43.6 81.7c34.1 54.4 75.4 104.5 99.8 132c24.4-27.5 65.7-77.6 99.8-132c17.4-27.7 32.7-55.8 43.6-81.7C346.6 229 352 207.6 352 192zm32 0c0 87.4-117 243-168.3 307.2c-12.3 15.3-35.1 15.3-47.4 0C117 435 0 279.4 0 192C0 86 86 0 192 0S384 86 384 192zm-240 0a48 48 0 1 0 96 0 48 48 0 1 0 -96 0zm48 80a80 80 0 1 1 0-160 80 80 0 1 1 0 160z"/></svg>';
+const num = n => new Intl.NumberFormat(I18N[lang].locale).format(n);
+const distText = () => num(2.5) + " km";
+function chipsHTML(j){
+  const [age, away] = j.chips;
+  return `<span class="chip c-replies">${SHIELD}${T("chip.replies", { n:j.replyCount })}</span>`
+    + `<span class="chip">${chip(age)}</span><span class="chip c-away">${chip(away)}</span>`;
+}
+function pillsHTML(j){
+  const rate = T("pill.rate"), step = T("pill.step");
+  const price = T("pill.price", { n:num(Math.round(j.price * rate / step) * step) });
+  return [T("pill.when." + j.when), T("pill.freq." + j.freq), price].map(p => `<span class="j-pill">${p}</span>`).join("");
+}
+function metaHTML(v){
+  return `<img class="avatar" alt="" src="assets/avatar-jana.jpg"><span class="author">Jana P.</span>`
+    + `<i class="dot" style="background:${v.color}"></i>`
+    + `<i class="m-sep"></i><span class="m-dist">${PIN}${distText()}</span><i class="m-sep"></i>`
+    + `<span class="m-addr">${T("addr")}</span>`;
+}
 
 /* ---------------- content (Figma: Job Tinder Card, 5 verticals) ---------------- */
 const ICON = (inner) => `<svg width="11" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${inner}</svg>`;
@@ -1319,6 +1392,7 @@ const VERT = {
 
 const JOBS = [
   { id:"baby", v:"baby", img:"assets/hero-babysitting.jpg", stripY:"35%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:12, when:"tueAft", freq:"biweekly", price:300,
     title:"2 girls, 6 and 4, every second Tuesday afternoon",
     desc:"Hello, I am looking for a nanny for regular babysitting from December for two children, Matilda (6 years old in November) and Anna (4 years old). Initial session on Tuesday 14:00. After agreement possible babysitting every 2 weeks. It is also possible to use the services of a babysitter for a joint holiday, but all by mutual agreement. The girls enjoy drawing, building blocks and trips to the nearby playground. We will show you their usual afternoon routine at our first meeting. We would like to meet before the first session so the children can get to know you in a relaxed setting.",
     tags:["2 children", "Ages 4-6", "From December", "Every 2 weeks"],
@@ -1328,6 +1402,7 @@ const JOBS = [
       "Hello, I'm interested in babysitting Matilda and Anna from December. I can start with the Tuesday session at 14:00, and I'm open to helping during a joint holiday too. When would suit you to talk? Irena"
     ] },
   { id:"pet", v:"pet", img:"assets/hero-pet-care.jpg", stripY:"35%", chips:["Yesterday","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:7, when:"wkdMorn", freq:"regular", price:250,
     title:"Energetic Golden Retriever, weekday morning walks",
     desc:"Hi everyone, we need a reliable pet sitter to drop by our place every weekday morning around 8:00 AM to walk our friendly 3-year-old dog, Max. I would really like to find someone who can stay for a proper walk of about 45 minutes, top up his water and give him a quick brush afterwards. Max is well trained, loves other dogs and walks nicely on the lead.",
     tags:["Weekday mornings", "45-min walks", "Well trained", "Friendly with dogs"],
@@ -1337,6 +1412,7 @@ const JOBS = [
       "Hello, I'm interested in walking Max on weekday mornings. I'm an experienced dog sitter and happy to share references. Would a trial walk together help before we start? Thank you, Irena"
     ] },
   { id:"senior", v:"senior", img:"assets/hero-senior-care.jpg", stripY:"12%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:4, when:"mwfAft", freq:"thriceWeek", price:280,
     title:"Company and help with shopping for my mother, 3x a week",
     desc:"Looking for a kind, patient person to assist my mother with afternoon walks, light grocery shopping, and pleasant conversation 3 times a week. She is cheerful and independent, but walking has become harder and she really enjoys having someone to talk to. Ideally Monday, Wednesday and Friday afternoons. A visit can include a short walk in the neighbourhood or a cup of tea at home, depending on the weather and how she feels. We will agree on the shopping list in advance. Before we start, I would like to introduce you and discuss a comfortable pace for the visits.",
     tags:["3x a week", "Mon/Wed/Fri", "Afternoon walks", "Light shopping"],
@@ -1346,6 +1422,7 @@ const JOBS = [
       "Hello, I'm interested in this job. Afternoon walks, light shopping and conversation suit me well, and I can start next week. When would it suit you to talk about the details? Irena"
     ] },
   { id:"clean", v:"clean", img:"assets/hero-household-cleaning.jpg", stripY:"35%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:9, when:"thuMorn", freq:"weekly", price:320,
     title:"Weekly deep clean for a 3-bedroom family house",
     desc:"Hello, we are searching for a thorough and trustworthy helper to manage regular cleaning, ironing, and tidying up our home every Thursday morning. The house has three bedrooms, two bathrooms and a small garden terrace. All cleaning products and equipment are provided, and we have a friendly cat.",
     tags:["Thursday mornings", "3 bedrooms", "Supplies provided", "Pet-friendly home"],
@@ -1355,6 +1432,7 @@ const JOBS = [
       "Hello, I'm interested in regular cleaning for your family house. I can start this Thursday and I'm happy to do a first visit so we can agree on the details. When would suit you? Irena"
     ] },
   { id:"tutor", v:"tutor", img:"assets/hero-tutoring.jpg", stripY:"20%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:3, when:"afternoons", freq:"twiceWeek", price:450,
     title:"High school math and physics support for our 15-year-old son",
     desc:"Seeking an experienced university student or tutor to help our son catch up with algebra and physics formulas twice a week before his final exams. Lessons can take place at our home in the afternoon or online, whichever suits you better. He is motivated, he just needs someone patient to explain things step by step.",
     tags:["Algebra & physics", "Twice a week", "In-person or online", "Exam prep"],
@@ -1364,6 +1442,7 @@ const JOBS = [
       "Hello, I'm interested in tutoring your son. I can help him catch up on formulas and practise exam questions twice a week. When would it suit you to talk? Irena"
     ] },
   { id:"baby2", v:"baby", img:"assets/hero-babysitting-2.jpg", stripY:"35%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:15, when:"afternoons", freq:"regular", price:300,
     title:"Reliable nanny needed for sweet toddler",
     desc:"Looking for a kind and attentive babysitter for fun afternoon play, reading stories, and regular childcare. Our little one enjoys picture books and building blocks. We would like to agree on regular afternoon visits and meet you together before the first session.",
     tags:["Toddler", "Afternoon play", "Regular care", "Story time"],
@@ -1373,6 +1452,7 @@ const JOBS = [
       "Hello, I'm interested in looking after your toddler. I'm patient, reliable, and enjoy creative play and reading together. Could we schedule a short call this week? Irena"
     ] },
   { id:"baby3", v:"baby", img:"assets/hero-babysitting-3.jpg", stripY:"35%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:6, when:"tueAft", freq:"biweekly", price:300,
     title:"2 boys, 6 and 4, every second Tuesday afternoon",
     desc:"Seeking an energetic and caring nanny for regular babysitting, creative playtime, and light supervision. The boys enjoy building things, drawing and playing outside. We will agree on the afternoon routine and show you their favourite games at our first meeting.",
     tags:["2 boys", "Ages 4-6", "Every 2 weeks", "Creative play"],
@@ -1382,6 +1462,7 @@ const JOBS = [
       "Hello, I'm interested in babysitting your sons on alternate Tuesday afternoons. I have plenty of energy for active play. Could we arrange a first meeting? Irena"
     ] },
   { id:"pet2", v:"pet", img:"assets/hero-pet-care-2.jpg", stripY:"35%", chips:["Yesterday","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:2, when:"daily", freq:"regular", price:220,
     title:"Fluffy Persian cat needs loving daily care & attention",
     desc:"Looking for a gentle and reliable cat sitter to drop by, feed our sweet Persian cat, and keep her happy while we are away. Each visit should include fresh water, cleaning the litter tray and a little playtime. We will show you where everything is and explain her feeding routine before we leave.",
     tags:["Persian cat", "Daily visits", "Feeding", "While we're away"],
@@ -1391,6 +1472,7 @@ const JOBS = [
       "Hello, I'm interested in looking after your Persian cat. I'm happy to visit daily for feeding and attention. Could we schedule an introduction first? Irena"
     ] },
   { id:"pet3", v:"pet", img:"assets/hero-pet-care-3.jpg", stripY:"35%", chips:["Yesterday","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:5, when:"daily", freq:"regular", price:200,
     title:"Friendly small dog needs daily walks & playtime",
     desc:"Looking for a gentle and reliable dog lover to drop by, take our little dog on pleasant walks, and keep him company. We would like to arrange a regular time for walks and a short trial walk together. After each visit, a quick message about how he is doing would be welcome.",
     tags:["Small dog", "Daily walks", "Companionship"],
@@ -1400,6 +1482,7 @@ const JOBS = [
       "Hello, I'm interested in walking your dog and keeping him company. I have experience with small breeds. Could we arrange a trial walk together? Irena"
     ] },
   { id:"senior2", v:"senior", img:"assets/hero-senior-care-2.jpg", stripY:"12%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:1, when:"wkdMorn", freq:"regular", price:280,
     title:"Daily companionship and errands for my father",
     desc:"Seeking a patient and warm caregiver to assist with afternoon walks, light shopping, and pleasant conversations. My father enjoys a walk around the neighbourhood and a chat over tea. We will agree on the length of visits and any shopping in advance, so the routine suits everyone.",
     tags:["Daily", "Afternoon walks", "Light shopping", "Companionship"],
@@ -1409,6 +1492,7 @@ const JOBS = [
       "Hello, I'm interested in this job. I can help with walks, shopping and conversation, and I'm happy to meet your father first. Could we schedule a short visit? Irena"
     ] },
   { id:"senior3", v:"senior", img:"assets/hero-senior-care-3.jpg", stripY:"12%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:8, when:"afternoons", freq:"regular", price:300,
     title:"Loving senior couple needs kind afternoon assistance",
     desc:"Looking for a caring assistant to support a lovely elderly couple with light daily tasks, companionship, and walks. The couple would appreciate help preparing a small snack and keeping everyday items tidy. We will discuss what they can manage themselves and where a little support would help.",
     tags:["Elderly couple", "Daily tasks", "Companionship", "Walks"],
@@ -1418,6 +1502,7 @@ const JOBS = [
       "Hello, I'm interested in helping the couple with afternoon assistance. I enjoy company and light daily tasks. Could we schedule a first visit? Irena"
     ] },
   { id:"clean2", v:"clean", img:"assets/hero-household-cleaning-2.jpg", stripY:"35%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:11, when:"thuMorn", freq:"weekly", price:320,
     title:"Weekly deep clean for a 3-bedroom family house",
     desc:"Searching for a thorough and reliable house cleaner for regular bathroom sanitizing, dusting, and general maintenance. The cleaning includes vacuuming and mopping floors, cleaning the kitchen and wiping accessible surfaces. We will agree on priorities and the length of each visit beforehand.",
     tags:["Weekly", "Bathrooms", "Dusting", "General maintenance"],
@@ -1427,6 +1512,7 @@ const JOBS = [
       "Hello, I'm interested in cleaning your 3-bedroom house weekly. I can start with a first visit to see what's needed. Could we arrange a time? Irena"
     ] },
   { id:"clean3", v:"clean", img:"assets/hero-household-cleaning-3.jpg", stripY:"35%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:4, when:"flex", freq:"oneOff", price:350,
     title:"One-time deep post-painting clean for an apartment",
     desc:"Seeking a meticulous cleaner to help us clean up after painting, including removing dust and paint residue, washing floors, and wiping down surfaces. The apartment will be empty of furniture after painting. Please include window sills and doors in the cleaning; we will agree on the scope and equipment before the visit.",
     tags:["One-time job", "Dust & paint residue", "Floors & surfaces"],
@@ -1436,6 +1522,7 @@ const JOBS = [
       "Hello, I'm interested in the post-painting cleaning job. I'm meticulous and can bring my own equipment. Could we agree on a date this week? Irena"
     ] },
   { id:"tutor2", v:"tutor", img:"assets/hero-tutoring-2.jpg", stripY:"20%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:2, when:"wedAft", freq:"weekly", price:400,
     title:"Piano lessons for our 15-year-old daughter",
     desc:"Looking for an experienced piano teacher for our 15-year-old daughter. We would like someone patient who will help her develop her playing technique and play new pieces with confidence. We have a piano at home and would prefer lessons here in the afternoon. At the first lesson, we would like to discuss her current level and choose pieces she will enjoy practising.",
     tags:["Piano", "15 years old", "Playing technique"],
@@ -1445,6 +1532,7 @@ const JOBS = [
       "Hello, I'm interested in teaching your daughter the piano. I can be flexible with days and times. Could we have a short call to discuss the details? Irena"
     ] },
   { id:"tutor3", v:"tutor", img:"assets/hero-tutoring-3.jpg", stripY:"20%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
+    replyCount:6, when:"afternoons", freq:"twiceWeek", price:450,
     title:"Patient academic tutor for high school exam prep",
     desc:"Looking for an engaging university student to explain challenging formulas to our daughter and help her build confidence in math and physics. We would like to work through school exercises and practise topics that are still unclear. We can send the current materials before the first lesson so you can plan where to start.",
     tags:["Math & physics", "University student", "Exam prep"],
@@ -1763,12 +1851,14 @@ function fillCard(src){
   const v = VERT[src.v], j = jt(src);
   heroImg.src = j.img;
   heroImg.style.setProperty("--strip-y", j.stripY);
-  chipsEl.innerHTML = j.chips.map(c => `<span class="chip">${chip(c)}</span>`).join("");
+  chipsEl.innerHTML = chipsHTML(j);
   badgeEl.style.backgroundColor = v.color;
   badgeEl.innerHTML = v.icon + T("vert." + j.v);
   titleEl.textContent = j.title;
   dotEl.style.background = v.color;
   addrEl.textContent = T("addr");
+  distEl.innerHTML = PIN + distText();
+  pillsEl.innerHTML = pillsHTML(j);
   descEl.textContent = j.desc;
   descEl.scrollTop = 0;
   descTagsEl.innerHTML = j.tags.map(t => `<span class="desc-tag">${t}</span>`).join("");
@@ -2176,18 +2266,14 @@ function buildNewFeed(){
     return `<article class="f-card is-new" data-id="${j.id}" aria-label="${T("aria.job", { title:j.title })}">
       <div class="f-hero">
         <img src="${j.img}" alt="">
-        <div class="chips">${j.chips.map(c => `<span class="chip">${chip(c)}</span>`).join("")}</div>
+        <div class="chips">${chipsHTML(j)}</div>
         <button class="f-dots" aria-label="${T("aria.more")}">${DOTS}</button>
         <span class="badge" style="background:${v.color}">${v.icon}${T("vert." + j.v)}</span>
       </div>
       <div class="f-body">
         <h2 class="f-title">${j.title}</h2>
-        <div class="meta">
-          <img class="avatar" alt="" src="assets/avatar-jana.jpg">
-          <span class="author">Jana P.</span>
-          <i class="dot" style="background:${v.color}"></i>
-          <span>${T("addr")}</span>
-        </div>
+        <div class="meta">${metaHTML(v)}</div>
+        <div class="j-pills">${pillsHTML(j)}</div>
       </div>
       <div class="f-desc-wrap">
         <p class="f-desc">${j.desc}</p>
@@ -2239,19 +2325,15 @@ function buildFeed(cat){
     return `<article class="f-card${archived ? " is-archived" : ""}" data-id="${id}" aria-label="${T("feed.aria", { flag, title:j.title })}">
       <div class="f-hero">
         <img src="${j.img}" alt="">
-        <div class="chips">${j.chips.map(c => `<span class="chip">${chip(c)}</span>`).join("")}</div>
+        <div class="chips">${chipsHTML(j)}</div>
         <button class="f-dots" aria-label="${T("aria.more")}">${DOTS}</button>
         <span class="badge" style="background:${v.color}">${v.icon}${T("vert." + j.v)}</span>
         <span class="f-flag">${flag}</span>
       </div>
       <div class="f-body">
         <h2 class="f-title">${j.title}</h2>
-        <div class="meta">
-          <img class="avatar" alt="" src="assets/avatar-jana.jpg">
-          <span class="author">Jana P.</span>
-          <i class="dot" style="background:${v.color}"></i>
-          <span>${T("addr")}</span>
-        </div>
+        <div class="meta">${metaHTML(v)}</div>
+        <div class="j-pills">${pillsHTML(j)}</div>
       </div>
       <div class="f-desc-wrap">
         <p class="f-desc">${j.desc}</p>
@@ -2418,7 +2500,8 @@ const SETTINGS = [
   { cls:"v-feed",   key:"jobs-tinder-new-feed",      param:"feed",    on:"on",     off:"off",     def:false, input:$("#feedSwitch") },
   { cls:"v-taps",   key:"jobs-tinder-taps",          param:"taps",    on:"on",     off:"off",     def:false, input:$("#tapsSwitch") },
   { cls:"v-gear",   key:"jobs-tinder-gear",          param:"gear",    on:"on",     off:"off",     def:true,  input:$("#gearSwitch") },
-  { cls:"v-sticky", key:"jobs-tinder-sticky-bar",    param:"sticky",  on:"on",     off:"off",     def:true,  input:$("#stickySwitch") }
+  { cls:"v-sticky", key:"jobs-tinder-sticky-bar",    param:"sticky",  on:"on",     off:"off",     def:true,  input:$("#stickySwitch") },
+  { cls:"v-revised", key:"jobs-tinder-revised-cards", param:"cards",   on:"revised", off:"classic", def:true, input:$("#revisedSwitch") }
 ];
 const verModal = $("#verModal"), verBtn = $("#verBtn");
 function initialSetting(st){

@@ -9,7 +9,13 @@
       close: "Zavrieť", more: "Ďalšie možnosti", prevTpl: "Predchádzajúca šablóna", nextTpl: "Ďalšia šablóna", job: "Inzerát: {title}"
     },
     vert: { baby: "Opatrovanie detí", pet: "Stráženie zvieratiek", senior: "Starostlivosť o seniorov", clean: "Upratovanie domácnosti", tutor: "Doučovanie" },
-    chip: { hoursAgo: "Pred 2 hodinami", yesterday: "Včera", away: "2,5 km ďaleko" },
+    chip: { hoursAgo: "Pred 2 hodinami", yesterday: "Včera", away: "2,5 km ďaleko", replies: { one: "{n} odpoveď", few: "{n} odpovede", many: "{n} odpovede", other: "{n} odpovedí" } },
+    // revised job card: the grey pills under the author line (rate and step convert the CZK price)
+    pill: {
+      when: { tueAft: "Ut popoludní", wedAft: "St popoludní", thuMorn: "Št dopoludnia", wkdMorn: "Pracovné dni ráno", mwfAft: "Po, St, Pi popoludní", afternoons: "Popoludnia", daily: "Každý deň", flex: "Flexibilný čas" },
+      freq: { regular: "pravidelne", biweekly: "každé 2 týždne", weekly: "každý týždeň", twiceWeek: "2× týždenne", thriceWeek: "3× týždenne", oneOff: "jednorazovo" },
+      price: "{n} €/hod", rate: 0.04, step: 1
+    },
     addr: "Obchodná, Bratislava",
     stamp: { yes: "Mám záujem", no: "Nemám záujem" },
     act: { skip: "Preskočiť", reply: "Odpovedať", send: "Odoslať odpoveď", sending: "Odosielam…", sent: "Odoslané", showDesc: "Zobraziť popis inzerátu" },

@@ -9,7 +9,13 @@
       close: "Bezárás", more: "További lehetőségek", prevTpl: "Előző sablon", nextTpl: "Következő sablon", job: "Állás: {title}"
     },
     vert: { baby: "Gyermekfelügyelet", pet: "Kisállat-felügyelet", senior: "Idősgondozás", clean: "Háztartási takarítás", tutor: "Korrepetálás" },
-    chip: { hoursAgo: "2 órája", yesterday: "Tegnap", away: "2,5 km-re" },
+    chip: { hoursAgo: "2 órája", yesterday: "Tegnap", away: "2,5 km-re", replies: { one: "{n} válasz", other: "{n} válasz" } },
+    // revised job card: the grey pills under the author line (rate and step convert the CZK price)
+    pill: {
+      when: { tueAft: "Kedd délután", wedAft: "Szerda délután", thuMorn: "Csütörtök délelőtt", wkdMorn: "Hétköznap reggel", mwfAft: "H, Sze, P délután", afternoons: "Délutánonként", daily: "Minden nap", flex: "Rugalmas időpont" },
+      freq: { regular: "rendszeresen", biweekly: "kéthetente", weekly: "hetente", twiceWeek: "heti 2×", thriceWeek: "heti 3×", oneOff: "egyszeri" },
+      price: "{n} Ft/óra", rate: 15, step: 100
+    },
     addr: "Andrássy út, Budapest",
     stamp: { yes: "Érdekel", no: "Nem érdekel" },
     act: { skip: "Kihagyás", reply: "Válasz", send: "Válasz küldése", sending: "Küldés…", sent: "Elküldve", showDesc: "Állásleírás megjelenítése" },

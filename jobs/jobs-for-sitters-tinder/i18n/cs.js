@@ -9,7 +9,13 @@
       close: "Zavřít", more: "Další možnosti", prevTpl: "Předchozí šablona", nextTpl: "Další šablona", job: "Inzerát: {title}"
     },
     vert: { baby: "Hlídání dětí", pet: "Opatrování mazlíčků", senior: "Péče o seniory", clean: "Úklid domácnosti", tutor: "Doučování" },
-    chip: { hoursAgo: "Před 2 hodinami", yesterday: "Včera", away: "2,5 km daleko" },
+    chip: { hoursAgo: "Před 2 hodinami", yesterday: "Včera", away: "2,5 km daleko", replies: { one: "{n} odpověď", few: "{n} odpovědi", many: "{n} odpovědi", other: "{n} odpovědí" } },
+    // revised job card: the grey pills under the author line (rate and step convert the CZK price)
+    pill: {
+      when: { tueAft: "Út odpoledne", wedAft: "St odpoledne", thuMorn: "Čt dopoledne", wkdMorn: "Všední dny ráno", mwfAft: "Po, St, Pá odpoledne", afternoons: "Odpoledne", daily: "Každý den", flex: "Flexibilní čas" },
+      freq: { regular: "pravidelně", biweekly: "každé 2 týdny", weekly: "každý týden", twiceWeek: "2× týdně", thriceWeek: "3× týdně", oneOff: "jednorázově" },
+      price: "{n} Kč/hod", rate: 1, step: 10
+    },
     addr: "Jandáskova, Praha 2",
     stamp: { yes: "Mám zájem", no: "Nemám zájem" },
     act: { skip: "Přeskočit", reply: "Odpovědět", send: "Odeslat odpověď", sending: "Odesílám…", sent: "Odesláno", showDesc: "Zobrazit popis inzerátu" },
