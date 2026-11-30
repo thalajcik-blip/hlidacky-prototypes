@@ -361,7 +361,7 @@ svg{display:block;flex:none}
 .f-title{margin:0;font-weight:400;font-size:20px;line-height:1.32;letter-spacing:-.32px}
 .f-desc-wrap{position:relative;border-top:1px solid var(--line);padding:12px 20px 24px}
 .f-desc{margin:0;font-size:15px;line-height:21px;letter-spacing:-.16px;color:var(--ink);
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .f-card.is-open .f-desc{display:block;-webkit-line-clamp:unset}
 .f-more{position:absolute;right:20px;bottom:24px;height:21px;padding-left:46px;
   background:linear-gradient(90deg,rgba(255,255,255,0),#fff 42px);
@@ -388,7 +388,7 @@ svg{display:block;flex:none}
    pills, then a rule and the description. The pills replace the detail's description tags. */
 .m-sep,.m-dist,.j-pills,.chip.c-replies,.hero-dots{display:none}
 .v-revised{--hero-h:140px}
-.v-revised .chips{top:16px}
+.v-revised .hero .chips{top:16px}   /* the stack card only: in a feed card the chips sit in the f-hero padding (16px) */
 .v-revised .chip{height:auto;padding:2px 8px;border-radius:64px;font-size:12px;line-height:1.4;color:#4a5a61}
 .v-revised .chip.c-replies{display:flex;align-items:center;gap:2px}
 .v-revised .chip.c-away{display:none}
