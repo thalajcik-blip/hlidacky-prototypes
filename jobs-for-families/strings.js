@@ -47,6 +47,7 @@ window.STRINGS = {
     "averageHint": "Průměrná cena ve vaší oblasti je 240 Kč/hod.",
     "unitLabel": "Jak je cena stanovená?",
     "otherUnits": "Platíte za den nebo za celou práci?",
+    "pc": {"notSure": "Zatím nevím", "average": "Průměrná cena ve vaší oblasti je {price}", "averages": {"hour": "240 Kč/hod.", "day": "800 Kč/den.", "job": "240 Kč/hod.", "notsure": "240 Kč/hod."}, "suffix": {"hour": " Kč/h", "day": " Kč/den", "job": " Kč"}, "setPrice": "Vlastní cena", "notSureInfo": "Nevadí. Hlídačky navrhnou vlastní cenu. Aby věděly, co čekat, u inzerátu uvidí průměr ve vaší oblasti: {price}", "notSurePrice": "240 Kč/h.", "sheetTitle": {"hour": "Vaše cena za hodinu", "day": "Vaše cena za den/návštěvu", "job": "Vaše cena za celou práci"}, "use": "Použít {price}"},
     "unitLink": {"hour": "Platíte za den nebo za celou práci?", "day": "Platíte za hodinu nebo za celou práci?", "job": "Platíte za hodinu nebo za den?"},
     "unitSheet": {"title": "Jak je cena stanovená?", "use": {"hour": "Použít cenu za hodinu", "day": "Použít cenu za návštěvu/den", "job": "Použít cenu za celou práci"}, "cancel": "Zrušit"},
     "units": { "agreement": "Cena dohodou", "hour": "Za hodinu", "day": "Za návštěvu/den", "job": "Za celou práci" },
@@ -162,6 +163,7 @@ window.STRINGS = {
   },
   "when": {
     "howOften": "Jak často potřebujete pomoc?",
+    "errors": {"freq": "Vyberte prosím jednu z možností výše", "date": "Vyberte prosím datum", "days": "Vyberte prosím dny"},
     "freq": {
       "onetime": "Jednorázově",
       "regular": "Pravidelně",

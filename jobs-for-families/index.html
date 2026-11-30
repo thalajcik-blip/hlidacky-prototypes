@@ -901,16 +901,16 @@
     /* Pill bottom sheet (Jobs Figma 3981:60967). The layer covers the
        phone; the sheet slides up from its bottom edge and sizes to its
        content, scrolling the body once it reaches the top. */
-    #pill-modal, #skip-sheet, #why-sheet, #unit-sheet, #when-date-sheet, #when-time-sheet {
+    #pill-modal, #skip-sheet, #why-sheet, #unit-sheet, #when-date-sheet, #when-time-sheet, #pc-sheet {
       position: absolute; inset: 0; z-index: 200; overflow: hidden;
       visibility: hidden; transition: visibility 0s linear .38s;
     }
-    #pill-modal.open, #skip-sheet.open, #why-sheet.open, #unit-sheet.open, #when-date-sheet.open, #when-time-sheet.open { visibility: visible; transition: none; }
+    #pill-modal.open, #skip-sheet.open, #why-sheet.open, #unit-sheet.open, #when-date-sheet.open, #when-time-sheet.open, #pc-sheet.open { visibility: visible; transition: none; }
     .pm-overlay {
       position: absolute; inset: 0; background: rgba(42, 53, 57, .8);
       opacity: 0; transition: opacity .3s ease;
     }
-    #pill-modal.open .pm-overlay, #skip-sheet.open .pm-overlay, #why-sheet.open .pm-overlay, #unit-sheet.open .pm-overlay, #when-date-sheet.open .pm-overlay, #when-time-sheet.open .pm-overlay { opacity: 1; }
+    #pill-modal.open .pm-overlay, #skip-sheet.open .pm-overlay, #why-sheet.open .pm-overlay, #unit-sheet.open .pm-overlay, #when-date-sheet.open .pm-overlay, #when-time-sheet.open .pm-overlay, #pc-sheet.open .pm-overlay { opacity: 1; }
     .pm-sheet {
       position: absolute; left: 0; right: 0; bottom: 0;
       display: flex; flex-direction: column; gap: 16px;
@@ -921,7 +921,7 @@
       transform: translateY(100%);
       transition: transform .38s cubic-bezier(.32, .72, 0, 1);
     }
-    #pill-modal.open .pm-sheet, #skip-sheet.open .pm-sheet, #why-sheet.open .pm-sheet, #unit-sheet.open .pm-sheet, #when-date-sheet.open .pm-sheet, #when-time-sheet.open .pm-sheet { transform: translateY(0); }
+    #pill-modal.open .pm-sheet, #skip-sheet.open .pm-sheet, #why-sheet.open .pm-sheet, #unit-sheet.open .pm-sheet, #when-date-sheet.open .pm-sheet, #when-time-sheet.open .pm-sheet, #pc-sheet.open .pm-sheet { transform: translateY(0); }
     .pm-sheet.is-dragging { transition: none; }
     .pm-handle {
       display: flex; flex-shrink: 0; justify-content: center; padding: 8px 0;
@@ -1159,10 +1159,16 @@
     .when-chip { display: inline-flex; align-items: center; justify-content: center; padding: 4px 10px; border: 1px solid #e5e5ea; border-radius: 64px; background: #fff; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.4; color: #4a5a61; white-space: nowrap; cursor: pointer; font-variant-numeric: lining-nums tabular-nums; transition: background .15s, border-color .15s, color .15s; }
     .when-chip:hover { border-color: #bec2ce; }
     .when-chip.is-selected { background: #eff9ef; border-color: #22bf1e; color: #0ba825; }
+    .when-label.is-error { color: #f96073; }
+    /* Same alert as the location step's. */
+    .when-alert { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding: 10px 14px; border: 1px solid #f96073; border-radius: 6px; background: #fff0f1; color: #f96073; font-size: 13px; line-height: 1.4; animation: whenAlertIn .25s ease; }
+    .when-alert svg { flex: none; }
+    @keyframes whenAlertIn { from { opacity: 0; } to { opacity: 1; } }
     .when-chip i { width: 14px; margin-left: 4px; font-size: 14px; text-align: center; }
     .when-days .when-chip { width: 40px; height: 40px; padding: 0; }
     .when-info { display: flex; gap: 8px; align-items: flex-start; padding: 12px 12px 12px 8px; border: 1px solid #e5e5ea; border-radius: 4px; background: #fff; }
     .when-info i { flex: none; width: 16px; padding-top: 3px; color: #7e5eff; font-size: 13px; text-align: center; }
+    .when-info p b { font-weight: 450; color: #2a3539; }
     .when-info p { margin: 0; font-size: 14px; font-weight: 300; line-height: 1.4; letter-spacing: -0.16px; color: #4a5a61; }
     .when-link { display: inline-flex; align-items: center; gap: 2px; align-self: flex-start; color: #f96073; opacity: .8; font-size: 16px; line-height: 1.4; cursor: pointer; }
     .when-link i { width: 20px; font-size: 14px; text-align: center; }
@@ -1305,6 +1311,14 @@
     #s-price.price-v4 #price-amount-label { display: none; }
     #s-price.price-v4 .price-unit-inline { display: flex; }
     #s-price.price-v4 .price-range-link { color: #6c757d; text-decoration-color: #bec2ce; }
+    /* Price step v6 (Jobs Figma 4571:57039): only the chips; the older
+       variants' controls stay hidden, and v6 stays hidden for them. */
+    #s-price:not(.price-v6) .pc { display: none; }
+    #s-price.price-v6 .price-body > :not(.pc) { display: none !important; }
+    #s-price.price-v6 .screen-body { padding-top: 16px; }
+    .pc-sheet__average { margin: 0; font-size: 14px; font-weight: 300; line-height: 1.5; letter-spacing: -0.16px; color: #2a3539; }
+    .pc-sheet__average b, .when-info p b, #s-price .hero-sub b { font-weight: 700; color: #2a3539; }
+    .pc-sheet__amount { padding-bottom: 0; }
     /* Price step v5 (Jobs Figma 4528:53358): opens on the hourly price;
        a quiet link under it opens a sheet to switch the unit. */
     #s-price.price-v5 .price-body > .price-label,
@@ -2590,6 +2604,10 @@
           <button type="button" class="when-chip" role="radio" data-freq="regular" onclick="setWhenFreq('regular')" data-i18n="when.freq.regular"></button>
           <button type="button" class="when-chip" role="radio" data-freq="notsure" onclick="setWhenFreq('notsure')" data-i18n="when.freq.notsure"></button>
         </div>
+        <div class="when-alert" id="when-freq-alert" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#f96073" stroke-width="1.4"/><path d="M8 5v4M8 10.5v.5" stroke="#f96073" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span data-i18n="when.errors.freq"></span>
+        </div>
       </div>
 
       <div class="when-info" id="when-info" hidden>
@@ -2604,11 +2622,19 @@
           <button type="button" class="when-chip" role="radio" data-day="tomorrow" onclick="setWhenDay('tomorrow')" data-i18n="when.tomorrow"></button>
           <button type="button" class="when-chip" role="radio" data-day="asap" onclick="setWhenDay('asap')" data-i18n="when.asap"></button>
         </div>
+        <div class="when-alert" id="when-day-alert" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#f96073" stroke-width="1.4"/><path d="M8 5v4M8 10.5v.5" stroke="#f96073" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span data-i18n="when.errors.date"></span>
+        </div>
       </div>
 
       <div class="when-group" id="when-days-group" hidden>
         <p class="when-label" id="when-days-label" data-i18n="when.daysLabel"></p>
         <div class="when-chips when-days" id="when-days" role="group" aria-labelledby="when-days-label"></div>
+        <div class="when-alert" id="when-days-alert" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#f96073" stroke-width="1.4"/><path d="M8 5v4M8 10.5v.5" stroke="#f96073" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span data-i18n="when.errors.days"></span>
+        </div>
       </div>
 
       <div class="when-group" id="when-parts-group" hidden>
@@ -2636,7 +2662,7 @@
     <div class="screen-footer">
       <div class="btn-row">
         <button class="btn-secondary" onclick="goPrev()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M3 8L8 3M3 8L8 13" stroke="#2a3539" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.btnPrev"></span></button>
-        <button class="btn-primary" onclick="goNext()"><span data-i18n="nav.btnNext"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn-primary" onclick="goNextWhen()"><span data-i18n="nav.btnNext"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
   </div>
@@ -2702,6 +2728,37 @@
     </div>
 
     <div class="screen-body price-body">
+      <!-- Price step v6 (Jobs Figma 4571:57039), built like the when step:
+           chips for the unit, then suggested prices and "Set your price",
+           which opens a sheet for an exact price or a range. -->
+      <div class="when-body pc" id="pc">
+        <div class="when-group">
+          <p class="when-label" id="pc-unit-label" data-i18n="price.unitLabel"></p>
+          <div class="when-chips" role="radiogroup" aria-labelledby="pc-unit-label">
+            <button type="button" class="when-chip" role="radio" data-pc-unit="hour" onclick="setPcUnit('hour')" data-i18n="price.units.hour"></button>
+            <button type="button" class="when-chip" role="radio" data-pc-unit="day" onclick="setPcUnit('day')" data-i18n="price.units.day"></button>
+            <button type="button" class="when-chip" role="radio" data-pc-unit="job" onclick="setPcUnit('job')" data-i18n="price.units.job"></button>
+            <button type="button" class="when-chip" role="radio" data-pc-unit="notsure" onclick="setPcUnit('notsure')" data-i18n="price.pc.notSure"></button>
+          </div>
+        <div class="when-alert" id="pc-unit-alert" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#f96073" stroke-width="1.4"/><path d="M8 5v4M8 10.5v.5" stroke="#f96073" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span data-i18n="when.errors.freq"></span>
+        </div>
+        </div>
+        <div class="when-info" id="pc-info" hidden>
+          <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
+          <p id="pc-info-text"></p>
+        </div>
+        <div class="when-group" id="pc-price-group" hidden>
+          <p class="when-label" id="pc-price-label"></p>
+          <div class="when-chips" id="pc-prices" role="radiogroup" aria-labelledby="pc-price-label"></div>
+        <div class="when-alert" id="pc-price-alert" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#f96073" stroke-width="1.4"/><path d="M8 5v4M8 10.5v.5" stroke="#f96073" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span data-i18n="when.errors.freq"></span>
+        </div>
+        </div>
+      </div>
+
       <p class="sec-label price-label" data-i18n="price.unitLabel"></p>
       <div class="price-units" role="radiogroup" aria-labelledby="price-unit-label">
         <button type="button" class="price-unit" role="radio" data-unit="agreement" onclick="setPriceUnit('agreement')"><span class="price-unit__radio" aria-hidden="true"></span><span data-i18n="price.units.agreement"></span></button>
@@ -2744,7 +2801,7 @@
     <div class="screen-footer">
       <div class="btn-row">
         <button class="btn-secondary" onclick="goPrev()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M3 8L8 3M3 8L8 13" stroke="#2a3539" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.btnPrev"></span></button>
-        <button class="btn-primary" onclick="goNext()"><span data-i18n="nav.btnNext"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn-primary" onclick="goNextPrice()"><span data-i18n="nav.btnNext"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
   </div>
@@ -3304,6 +3361,32 @@
     </div>
   </div>
 
+  <!-- ===== PRICE v6: SET YOUR PRICE SHEET (Jobs Figma 4571:61122) =====
+       An exact price or a range for the unit picked on the step. -->
+  <div id="pc-sheet" aria-hidden="true">
+    <div class="pm-overlay" onclick="closePcSheet()"></div>
+    <div class="pm-sheet when-sheet" role="dialog" aria-modal="true" aria-labelledby="pc-sheet-title">
+      <div class="pm-handle" aria-hidden="true"><span></span></div>
+      <div class="pm-header"><h2 class="pm-title why-sheet__title" id="pc-sheet-title"></h2></div>
+      <p class="pc-sheet__average" id="pc-sheet-average"></p>
+      <div class="price-amount pc-sheet__amount" id="pc-amount">
+        <div class="price-amount__head">
+          <label class="price-label" id="pc-amount-label" for="pc-from"></label>
+          <a class="price-range-link" role="button" tabindex="0" id="pc-range-link" onclick="togglePcRange()"></a>
+        </div>
+        <div class="price-selects">
+          <span class="price-select"><select id="pc-from" aria-labelledby="pc-amount-label" onchange="onPcSelect()"></select><i class="fa-regular fa-chevron-down" aria-hidden="true"></i></span>
+          <span class="price-dash" aria-hidden="true">–</span>
+          <span class="price-select"><select id="pc-to" aria-labelledby="pc-amount-label" onchange="onPcSelect()"></select><i class="fa-regular fa-chevron-down" aria-hidden="true"></i></span>
+        </div>
+      </div>
+      <div class="pm-footer">
+        <button class="btn-primary" type="button" id="pc-use" onclick="applyPcSheet()"></button>
+        <a class="when-sheet-cancel" role="button" tabindex="0" onclick="closePcSheet()" data-i18n="when.timeSheet.cancel"></a>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== WHEN: DATE SHEET (Jobs Figma 4538:66723) =====
        The date picker from /recurrent-bookings/: a month, or a weekly
        strip that scrolls without end. Past days can't be picked. -->
@@ -3605,6 +3688,10 @@
     if (oldEl && oldEl.id === 's-pet' && id !== 'pet') hidePetAlert();
     // Stop AI writing when leaving the review screen
     if (oldEl && oldEl.id === 's-review' && id !== 'review') reviewAi.leave();
+    // Reset price v6 validation when leaving the price step
+    if (oldEl && oldEl.id === 's-price' && id !== 'price') pcShowErrors = false;
+    // Reset when-step validation when leaving it
+    if (oldEl && oldEl.id === 's-frequency' && id !== 'frequency') whenShowErrors = false;
     // Reset location validation when leaving location screen
     if (oldEl && oldEl.id === 's-location' && id !== 'location') {
       const a = document.getElementById('location-alert');
@@ -3811,6 +3898,7 @@
   // Prototype settings: which version of the price step to show. Kept per
   // browser and can be preset with ?price=<key>.
   const PRICE_VARIANTS = [
+    { key: 'chips', name: 'Chips and price sheet', note: 'Like the when step: per hour / per visit / whole job / not sure yet as chips, then suggested prices or “Set your price” in a sheet (a price or a range).' },
     { key: 'unselected', name: 'Without pre-selection', note: 'Boxed radios with “By agreement” first and nothing preselected; the price input shows once hour, day or job is picked.' },
     { key: 'toggle', name: 'Segmented toggle', note: 'Per hour / per visit / whole job as a toggle, per hour preselected and no “by agreement”.' },
     { key: 'anchored', name: 'Anchored on per hour', note: 'Opens straight on the hourly price; the per visit / whole job toggle shows only after “Paying per day or for the whole job?”.' },
@@ -3820,7 +3908,7 @@
   const PRICE_VARIANT_KEY = 'jobs-for-families:price-variant';
   let priceVariant = readPick('price', PRICE_VARIANT_KEY, function(key) {
     return PRICE_VARIANTS.some(function(v) { return v.key === key; });
-  }, 'unselected');
+  }, 'chips');
   function setPriceVariant(key) {
     priceVariant = key;
     try { localStorage.setItem(PRICE_VARIANT_KEY, key); } catch (e) {}
@@ -4758,8 +4846,9 @@
   // The boxed radios open with nothing picked (unit null); the toggle has
   // no "by agreement" and opens on per hour.
   function resetPrice() {
-    const unit = priceVariant === 'unselected' ? null : 'hour';
-    Object.assign(price, { unit: unit, range: false, value: 240, from: 200, to: 240, discuss: false, reasons: [], unitsShown: false });
+    const unit = priceVariant === 'unselected' || priceVariant === 'chips' ? null : 'hour';
+    Object.assign(price, { unit: unit, range: false, value: 240, from: 200, to: 240, discuss: false, reasons: [], unitsShown: false, pick: null });
+    pcShowErrors = false;
   }
   resetPrice();
 
@@ -4792,6 +4881,14 @@
     if (!priceScreen.classList.contains('active')) {
       priceScreen.classList.remove('price-compact');
       priceScreen.querySelector('.screen-body').scrollTop = 0;
+    }
+    const v6 = priceVariant === 'chips';
+    priceScreen.classList.toggle('price-v6', v6);
+    renderPriceHeroSub();
+    if (v6) {
+      ['price-v2', 'price-v3', 'price-v4', 'price-v5', 'price-anchored'].forEach(function(c) { priceScreen.classList.remove(c); });
+      renderPc();
+      return;
     }
     const v4 = priceVariant === 'inline';
     priceScreen.classList.toggle('price-v4', v4);
@@ -4832,6 +4929,139 @@
     document.getElementById('price-discuss').setAttribute('aria-checked', price.discuss ? 'true' : 'false');
   }
 
+  // ---------- price step v6: chips (Jobs Figma 4571:57039) ----------
+  // Built like the when step. The unit is a chip (or "not sure yet"),
+  // then a suggested price chip or "Set your price", which opens a sheet
+  // for an exact price or a range. price.pick is the suggested amount,
+  // 'custom' for the sheet's, or null.
+  const PC_PRESETS = {
+    hour: [180, 200, 220, 240, 260, 280],
+    day: [600, 700, 800, 900, 1000],
+    job: [600, 800, 1000, 1200, 1400, 1600, 1800]
+  };
+  // var, not let: resetPrice() runs before this line is reached.
+  var pcShowErrors = false;
+  let pcDraft = null;
+  function pcIsUnit(unit) { return unit === 'hour' || unit === 'day' || unit === 'job'; }
+  function pcErrors() {
+    return { unit: !price.unit, price: pcIsUnit(price.unit) && price.pick === null };
+  }
+  // "200–240 Kč" or "240 Kč"
+  function pcAmountLabel(p) {
+    return (p.range ? formatKc(p.from) + '–' + formatKc(p.to) : formatKc(p.value)) + ' Kč';
+  }
+
+  // The hero's average follows the unit in v6 ("… is 800 Kč/day.").
+  function renderPriceHeroSub() {
+    const sub = document.querySelector('#s-price .hero-sub');
+    if (priceVariant !== 'chips') { sub.textContent = t('price.averageHint'); return; }
+    sub.innerHTML = t('price.pc.average').replace('{price}', '<b>' + t('price.pc.averages.' + (price.unit || 'hour')) + '</b>');
+  }
+
+  function renderPc() {
+    document.querySelectorAll('#s-price [data-pc-unit]').forEach(function(btn) {
+      const on = btn.dataset.pcUnit === price.unit;
+      btn.classList.toggle('is-selected', on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    const unitSet = pcIsUnit(price.unit);
+    document.getElementById('pc-info').hidden = price.unit !== 'notsure';
+    document.getElementById('pc-info-text').innerHTML = t('price.pc.notSureInfo').replace('{price}', '<b>' + t('price.pc.notSurePrice') + '</b>');
+    document.getElementById('pc-price-group').hidden = !unitSet;
+    if (unitSet) {
+      document.getElementById('pc-price-label').textContent = t('price.amountLabel.' + price.unit);
+      const custom = price.pick === 'custom';
+      const setChip = '<button type="button" class="when-chip' + (custom ? ' is-selected' : '') + '" role="radio" aria-checked="' + custom + '" onclick="openPcSheet()">'
+        + (custom ? pcAmountLabel(price) + '<i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>' : t('price.pc.setPrice')) + '</button>';
+      document.getElementById('pc-prices').innerHTML = setChip + PC_PRESETS[price.unit].map(function(n) {
+        const on = price.pick === n;
+        return '<button type="button" class="when-chip' + (on ? ' is-selected' : '') + '" role="radio" aria-checked="' + on + '" onclick="pickPcPrice(' + n + ')">'
+          + formatKc(n) + t('price.pc.suffix.' + price.unit) + '</button>';
+      }).join('');
+    }
+    const errors = pcErrors();
+    [['unit', 'pc-unit'], ['price', 'pc-price']].forEach(function(pair) {
+      const on = pcShowErrors && errors[pair[0]];
+      document.getElementById(pair[1] + '-alert').hidden = !on;
+      document.getElementById(pair[1] + '-label').classList.toggle('is-error', on);
+    });
+  }
+
+  function setPcUnit(unit) {
+    if (unit === price.unit) return;
+    // Prices don't carry over between units.
+    price.unit = unit;
+    price.pick = null;
+    price.range = false;
+    renderPrice();
+  }
+  function pickPcPrice(n) {
+    price.pick = price.pick === n ? null : n;
+    price.range = false;
+    price.value = n;
+    renderPrice();
+  }
+
+  function fillPcSelect(select, value) {
+    select.innerHTML = PRICE_OPTIONS[price.unit].map(function(n) {
+      return '<option value="' + n + '"' + (n === value ? ' selected' : '') + '>' + formatKc(n) + ' Kč</option>';
+    }).join('');
+  }
+  function renderPcSheet() {
+    document.getElementById('pc-sheet-title').textContent = t('price.pc.sheetTitle.' + price.unit);
+    document.getElementById('pc-sheet-average').innerHTML = t('price.pc.average').replace('{price}', '<b>' + t('price.pc.averages.' + price.unit) + '</b>');
+    document.getElementById('pc-amount').classList.toggle('is-range', pcDraft.range);
+    document.getElementById('pc-amount-label').textContent = t('price.amountLabel.' + price.unit);
+    document.getElementById('pc-range-link').textContent = t(pcDraft.range ? 'price.removeRange' : 'price.setRange');
+    fillPcSelect(document.getElementById('pc-from'), pcDraft.range ? pcDraft.from : pcDraft.value);
+    fillPcSelect(document.getElementById('pc-to'), pcDraft.to);
+    document.getElementById('pc-use').textContent = t('price.pc.use').replace('{price}', pcAmountLabel(pcDraft));
+  }
+  function openPcSheet() {
+    const d = PRICE_DEFAULTS[price.unit];
+    pcDraft = price.pick === 'custom'
+      ? { range: price.range, value: price.value, from: price.from, to: price.to }
+      : { range: false, value: typeof price.pick === 'number' ? price.pick : d[0], from: d[1], to: d[2] };
+    renderPcSheet();
+    openWhenLayer('pc-sheet');
+  }
+  function closePcSheet() { closeWhenLayer('pc-sheet'); }
+  function togglePcRange() {
+    pcDraft.range = !pcDraft.range;
+    renderPcSheet();
+  }
+  function onPcSelect() {
+    const from = Number(document.getElementById('pc-from').value);
+    if (!pcDraft.range) {
+      pcDraft.value = from;
+    } else {
+      // A range needs a top above its bottom: lift "to" to the next step.
+      const to = Number(document.getElementById('pc-to').value);
+      const above = PRICE_OPTIONS[price.unit].find(function(n) { return n > from; });
+      pcDraft.from = from;
+      pcDraft.to = to > from ? to : (above || from);
+    }
+    renderPcSheet();
+  }
+  function applyPcSheet() {
+    Object.assign(price, pcDraft, { pick: 'custom' });
+    closePcSheet();
+    renderPrice();
+  }
+
+  function goNextPrice() {
+    if (priceVariant === 'chips') {
+      const errors = pcErrors();
+      if (errors.unit || errors.price) {
+        pcShowErrors = true;
+        renderPc();
+        return;
+      }
+      pcShowErrors = false;
+    }
+    goNext();
+  }
+
   function setPriceUnit(unit) {
     if (unit === price.unit) return;
     price.unit = unit;
@@ -4866,8 +5096,8 @@
   // "240 Kč per hour", "200–240 Kč per hour" or "price by agreement" for
   // the job description.
   function priceSummary() {
-    // Left unpicked, the price is open: describe it as by agreement.
-    if (!price.unit || price.unit === 'agreement') return t('price.summary.agreement');
+    // Left unpicked or not sure yet, the price is open: describe it as by agreement.
+    if (!price.unit || price.unit === 'agreement' || price.unit === 'notsure') return t('price.summary.agreement');
     const amount = price.range ? formatKc(price.from) + '–' + formatKc(price.to) : formatKc(price.value);
     return t('price.summary.' + price.unit).replace('{amount}', amount);
   }
@@ -4880,8 +5110,29 @@
   // one clears the other, so "16:00–19:00 + Morning" can't happen.
   // ============================================================
   const when = { freq: null, day: null, date: null, days: [], parts: [], time: null, note: false };
+  // Set by Continue on an incomplete step; the alerts then follow the
+  // answers live and go away as each one is filled in.
+  let whenShowErrors = false;
+  function whenErrors() {
+    return {
+      freq: !when.freq,
+      date: when.freq === 'onetime' && !when.day,
+      days: when.freq === 'regular' && !when.days.length,
+    };
+  }
+  function goNextWhen() {
+    const errors = whenErrors();
+    if (errors.freq || errors.date || errors.days) {
+      whenShowErrors = true;
+      renderWhen();
+      return;
+    }
+    whenShowErrors = false;
+    goNext();
+  }
   function resetWhen() {
     Object.assign(when, { freq: null, day: null, date: null, days: [], parts: [], time: null, note: false });
+    whenShowErrors = false;
     const note = document.getElementById('when-note-text');
     if (note) note.value = '';
   }
@@ -4939,6 +5190,13 @@
       const on = when.parts.indexOf(btn.dataset.part) !== -1;
       btn.classList.toggle('is-selected', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    const errors = whenErrors();
+    [['freq', 'when-freq'], ['date', 'when-day'], ['days', 'when-days']].forEach(function(pair) {
+      const on = whenShowErrors && errors[pair[0]];
+      document.getElementById(pair[1] + '-alert').hidden = !on;
+      document.getElementById(pair[1] + '-label').classList.toggle('is-error', on);
     });
 
     document.getElementById('when-add-note').hidden = when.note;
@@ -6505,6 +6763,7 @@
   setupSheetDrag('unit-sheet', closeUnitSheet);
   setupSheetDrag('when-date-sheet', closeWhenDateSheet);
   setupSheetDrag('when-time-sheet', closeWhenTimeSheet);
+  setupSheetDrag('pc-sheet', closePcSheet);
 
   // Skipping without picking: leaving a sitter screen once the job exists
   // (close, "I'll decide later", "Not that urgent?") asks first. Keep picking

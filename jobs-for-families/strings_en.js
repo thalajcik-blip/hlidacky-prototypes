@@ -48,6 +48,7 @@
     "averageHint": "The average price in your area is CZK 240/hour.",
     "unitLabel": "How is it priced?",
     "otherUnits": "Paying per day or for the whole job?",
+    "pc": {"notSure": "Not sure yet", "average": "The average price in your area is {price}", "averages": {"hour": "240 Kč/hour.", "day": "800 Kč/day.", "job": "240 Kč/hour.", "notsure": "240 Kč/hour."}, "suffix": {"hour": " Kč/h", "day": " Kč/day", "job": " Kč"}, "setPrice": "Set your price", "notSureInfo": "No problem. Sitters will suggest their own price. So they know what to expect, your job will show the average in your area: {price}", "notSurePrice": "240 Kč/h.", "sheetTitle": {"hour": "Your price per hour", "day": "Your price per day/visit", "job": "Your price for the whole job"}, "use": "Use {price}"},
     "unitLink": {"hour": "Paying per day or for the whole job?", "day": "Paying per hour or for the whole job?", "job": "Paying per hour or per day?"},
     "unitSheet": {"title": "How is your job priced?", "use": {"hour": "Use price per hour", "day": "Use price per visit/day", "job": "Use price for the whole job"}, "cancel": "Cancel"},
     "units": { "agreement": "By agreement", "hour": "Per hour", "day": "Per visit/day", "job": "For the whole job" },
@@ -163,6 +164,7 @@
   },
   "when": {
     "howOften": "How often do you need help?",
+    "errors": {"freq": "Please select one of the options above", "date": "Please specify date", "days": "Please specify days"},
     "freq": {
       "onetime": "One-time",
       "regular": "Regularly",
