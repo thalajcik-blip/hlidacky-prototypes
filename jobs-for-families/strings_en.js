@@ -112,19 +112,15 @@
     "notePlaceholder": "Anything else to describe your pets..."
   },
   "seniorCare": {
-    "heroTitle": "Care details",
-    "heroSub": "This helps us find the best fit for your loved ones.",
-    "careTypeLabel": "What type of care are you looking for?",
-    "notSure": "Not sure",
-    "notSureSub": "You can specify it later",
-    "liveIn": "Live-in care (24/7)",
-    "liveInSub": "Full-time support with sitter staying in the home.",
-    "fullTime": "Full-time care",
-    "fullTimeSub": "Daily support, typically 35-40 hours per week.",
-    "partTime": "Regular part-time visits",
-    "partTimeSub": "Flexible or occasional assistance as needed.",
-    "holidayCare": "Holiday care",
-    "holidayCareSub": "Temporary care to provide caregiver relief."
+    "heroTitle": "Care specifics",
+    "heroSub": "This helps us find the best match for their needs.",
+    "helpLabel": "What help is needed?",
+    "pickAll": "(Pick all that apply)",
+    "help": {"company": "Company", "household": "Household help", "personal": "Personal care", "medical": "Medical help", "night": "Night help"},
+    "timeLabel": "How much time?",
+    "time": {"hours": "A few hours", "halfDay": "Half day", "fullDay": "Full day", "liveIn": "Live-in", "night": "Night"},
+    "error": "Please select at least one of the options above",
+    "notePlaceholder": "Anything else to describe your care specifics..."
   },
   "frequencyPet": {
     "heroTitle": "When and where?",

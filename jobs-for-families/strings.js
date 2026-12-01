@@ -111,19 +111,15 @@ window.STRINGS = {
     "notePlaceholder": "Cokoli dalšího o vašich zvířatech..."
   },
   "seniorCare": {
-    "heroTitle": "Detaily péče",
-    "heroSub": "Tyto informace nám pomohou najít pro vaše blízké tu nejlepší shodu.",
-    "careTypeLabel": "O jaký typ péče máte zájem?",
-    "notSure": "Zatím nevím",
-    "notSureSub": "Upřesnit můžete později",
-    "liveIn": "Nepřetržitá péče (24/7)",
-    "liveInSub": "Celodenní podpora, kdy hlídačka bydlí přímo v domácnosti.",
-    "fullTime": "Péče na plný úvazek",
-    "fullTimeSub": "Každodenní pomoc, obvykle 35–40 hodin týdně.",
-    "partTime": "Pravidelná docházka",
-    "partTimeSub": "Flexibilní nebo občasná výpomoc podle potřeby.",
-    "holidayCare": "Odlehčovací péče",
-    "holidayCareSub": "Dočasná pomoc pro úlevu rodinným pečujícím."
+    "heroTitle": "Podrobnosti o péči",
+    "heroSub": "Pomůže nám to najít tu nejlepší shodu pro jejich potřeby.",
+    "helpLabel": "S čím je potřeba pomoct?",
+    "pickAll": "(Vyberte vše, co platí)",
+    "help": {"company": "Společnost", "household": "Pomoc v domácnosti", "personal": "Osobní péče", "medical": "Zdravotní péče", "night": "Noční pomoc"},
+    "timeLabel": "Na jak dlouho?",
+    "time": {"hours": "Pár hodin", "halfDay": "Půl dne", "fullDay": "Celý den", "liveIn": "Nepřetržitě", "night": "Noc"},
+    "error": "Vyberte prosím alespoň jednu z možností výše",
+    "notePlaceholder": "Cokoli dalšího o péči, kterou potřebujete..."
   },
   "frequencyPet": {
     "heroTitle": "Kdy a kde?",

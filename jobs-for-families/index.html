@@ -1160,6 +1160,7 @@
     .when-chip:hover { border-color: #bec2ce; }
     .when-chip.is-selected { background: #eff9ef; border-color: #22bf1e; color: #0ba825; }
     .when-label.is-error { color: #f96073; }
+    .when-label__hint { font-size: 14px; font-weight: 400; color: #8b91a3; }
     /* Same alert as the location step's. */
     .when-alert { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding: 10px 14px; border: 1px solid #f96073; border-radius: 6px; background: #fff0f1; color: #f96073; font-size: 13px; line-height: 1.4; animation: whenAlertIn .25s ease; }
     .when-alert svg { flex: none; }
@@ -2429,51 +2430,54 @@
       <p class="hero-sub" data-i18n="seniorCare.heroSub"></p>
     </div>
 
-    <div class="screen-body">
-      <p class="radio-section-label" data-i18n="seniorCare.careTypeLabel"></p>
-      <div style="margin-top:12px;">
-        <div class="check-opt" id="senior-care-not-sure" onclick="toggleSeniorCareOption('senior-care-not-sure')" style="padding:0 0 10px;">
-          <div class="check-box"></div>
-          <div>
-            <div style="font-weight:500;color:#2A3539;" data-i18n="seniorCare.notSure"></div>
-            <div style="color:#8B95A7;margin-top:2px;" data-i18n="seniorCare.notSureSub"></div>
-          </div>
+    <!-- Jobs Figma 4600:80852: what help (one or more, mandatory), then
+         how much time (one, mandatory) once any help is picked. -->
+    <div class="screen-body when-body">
+      <div class="when-group">
+        <p class="when-label" id="senior-help-label"><span data-i18n="seniorCare.helpLabel"></span> <span class="when-label__hint" data-i18n="seniorCare.pickAll"></span></p>
+        <div class="when-chips" role="group" aria-labelledby="senior-help-label">
+          <button type="button" class="when-chip" aria-pressed="false" data-senior-help="company" onclick="toggleSeniorHelp('company')" data-i18n="seniorCare.help.company"></button>
+          <button type="button" class="when-chip" aria-pressed="false" data-senior-help="household" onclick="toggleSeniorHelp('household')" data-i18n="seniorCare.help.household"></button>
+          <button type="button" class="when-chip" aria-pressed="false" data-senior-help="personal" onclick="toggleSeniorHelp('personal')" data-i18n="seniorCare.help.personal"></button>
+          <button type="button" class="when-chip" aria-pressed="false" data-senior-help="medical" onclick="toggleSeniorHelp('medical')" data-i18n="seniorCare.help.medical"></button>
+          <button type="button" class="when-chip" aria-pressed="false" data-senior-help="night" onclick="toggleSeniorHelp('night')" data-i18n="seniorCare.help.night"></button>
         </div>
-        <div class="check-opt" id="senior-care-livein" onclick="toggleSeniorCareOption('senior-care-livein')" style="padding:0 0 10px;">
-          <div class="check-box"></div>
-          <div>
-            <div style="font-weight:500;color:#2A3539;" data-i18n="seniorCare.liveIn"></div>
-            <div style="color:#8B95A7;margin-top:2px;" data-i18n="seniorCare.liveInSub"></div>
-          </div>
+        <div class="when-alert" id="senior-help-alert" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#f96073" stroke-width="1.4"/><path d="M8 5v4M8 10.5v.5" stroke="#f96073" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span data-i18n="seniorCare.error"></span>
         </div>
-        <div class="check-opt" id="senior-care-fulltime" onclick="toggleSeniorCareOption('senior-care-fulltime')" style="padding:0 0 10px;">
-          <div class="check-box"></div>
-          <div>
-            <div style="font-weight:500;color:#2A3539;" data-i18n="seniorCare.fullTime"></div>
-            <div style="color:#8B95A7;margin-top:2px;" data-i18n="seniorCare.fullTimeSub"></div>
-          </div>
+      </div>
+
+      <div class="when-group" id="senior-time-group" hidden>
+        <p class="when-label" id="senior-time-label" data-i18n="seniorCare.timeLabel"></p>
+        <div class="when-chips" role="radiogroup" aria-labelledby="senior-time-label">
+          <button type="button" class="when-chip" role="radio" aria-checked="false" data-senior-time="hours" onclick="setSeniorTime('hours')" data-i18n="seniorCare.time.hours"></button>
+          <button type="button" class="when-chip" role="radio" aria-checked="false" data-senior-time="halfDay" onclick="setSeniorTime('halfDay')" data-i18n="seniorCare.time.halfDay"></button>
+          <button type="button" class="when-chip" role="radio" aria-checked="false" data-senior-time="fullDay" onclick="setSeniorTime('fullDay')" data-i18n="seniorCare.time.fullDay"></button>
+          <button type="button" class="when-chip" role="radio" aria-checked="false" data-senior-time="liveIn" onclick="setSeniorTime('liveIn')" data-i18n="seniorCare.time.liveIn"></button>
+          <button type="button" class="when-chip" role="radio" aria-checked="false" data-senior-time="night" onclick="setSeniorTime('night')" data-i18n="seniorCare.time.night"></button>
         </div>
-        <div class="check-opt" id="senior-care-parttime" onclick="toggleSeniorCareOption('senior-care-parttime')" style="padding:0 0 10px;">
-          <div class="check-box"></div>
-          <div>
-            <div style="font-weight:500;color:#2A3539;" data-i18n="seniorCare.partTime"></div>
-            <div style="color:#8B95A7;margin-top:2px;" data-i18n="seniorCare.partTimeSub"></div>
-          </div>
+        <div class="when-alert" id="senior-time-alert" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#f96073" stroke-width="1.4"/><path d="M8 5v4M8 10.5v.5" stroke="#f96073" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span data-i18n="seniorCare.error"></span>
         </div>
-        <div class="check-opt" id="senior-care-holiday" onclick="toggleSeniorCareOption('senior-care-holiday')" style="padding:0;">
-          <div class="check-box"></div>
-          <div>
-            <div style="font-weight:500;color:#2A3539;" data-i18n="seniorCare.holidayCare"></div>
-            <div style="color:#8B95A7;margin-top:2px;" data-i18n="seniorCare.holidayCareSub"></div>
-          </div>
+      </div>
+
+      <a class="when-link when-add-note" id="senior-add-note" role="button" tabindex="0" onclick="showSeniorNote()"><i class="fa-regular fa-plus" aria-hidden="true"></i><span data-i18n="when.addNote"></span></a>
+
+      <div class="when-note" id="senior-note" hidden>
+        <div class="when-note__head">
+          <label for="senior-note-text" data-i18n="when.noteLabel"></label>
+          <a class="when-note__remove" role="button" tabindex="0" onclick="removeSeniorNote()" data-i18n="when.noteRemove"></a>
         </div>
+        <textarea class="form-textarea when-note__text" id="senior-note-text" data-i18n-placeholder="seniorCare.notePlaceholder"></textarea>
       </div>
     </div>
 
     <div class="screen-footer">
       <div class="btn-row">
         <button class="btn-secondary" onclick="goPrev()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M3 8L8 3M3 8L8 13" stroke="#2a3539" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.btnPrev"></span></button>
-        <button class="btn-primary" onclick="goNext()"><span data-i18n="nav.btnNext"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn-primary" onclick="goNextSenior()"><span data-i18n="nav.btnNext"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
   </div>
@@ -3744,8 +3748,8 @@
     if (selectedServices.has('babysitting')) flow.push('kids');
     if (selectedServices.has('cleaning')) flow.push('cleaning');
     if (selectedServices.has('pet')) flow.push('pet');
-    flow.push('location');
     if (selectedServices.has('senior')) flow.push('senior-care');
+    flow.push('location');
     if (selectedServices.has('tutoring')) flow.push('subjects');
     if (seniorOnly || cleaningOnly) {
       // skip frequency screen
@@ -3764,42 +3768,70 @@
     el.classList.add('selected');
   }
 
-  function toggleSeniorCareOption(id) {
-    var node = document.getElementById(id);
-    if (!node) return;
-    var isNotSure = id === 'senior-care-not-sure';
-    var all = [
-      'senior-care-not-sure',
-      'senior-care-livein',
-      'senior-care-fulltime',
-      'senior-care-parttime',
-      'senior-care-holiday'
-    ];
-    if (isNotSure) {
-      var nextState = !node.classList.contains('checked');
-      all.forEach(function(key) {
-        var item = document.getElementById(key);
-        if (!item) return;
-        item.classList.remove('checked');
-        var box = item.querySelector('.check-box');
-        if (box) box.innerHTML = '';
-      });
-      if (nextState) {
-        node.classList.add('checked');
-        var ownBox = node.querySelector('.check-box');
-        if (ownBox) ownBox.innerHTML = checkSvg();
-      }
+  // ---------- senior care step (Jobs Figma 4600:80852) ----------
+  // var: restartFlow() may run before this line is reached.
+  var senior = { help: [], time: null, note: false };
+  var seniorShowErrors = false;
+  function seniorErrors() {
+    return { help: !senior.help.length, time: !!senior.help.length && !senior.time };
+  }
+  function renderSenior() {
+    document.querySelectorAll('#s-senior-care [data-senior-help]').forEach(function(btn) {
+      const on = senior.help.indexOf(btn.dataset.seniorHelp) !== -1;
+      btn.classList.toggle('is-selected', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('#s-senior-care [data-senior-time]').forEach(function(btn) {
+      const on = btn.dataset.seniorTime === senior.time;
+      btn.classList.toggle('is-selected', on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    document.getElementById('senior-time-group').hidden = !senior.help.length;
+    const errors = seniorErrors();
+    ['help', 'time'].forEach(function(key) {
+      const on = seniorShowErrors && errors[key];
+      document.getElementById('senior-' + key + '-alert').hidden = !on;
+      document.getElementById('senior-' + key + '-label').classList.toggle('is-error', on);
+    });
+    document.getElementById('senior-add-note').hidden = senior.note;
+    document.getElementById('senior-note').hidden = !senior.note;
+  }
+  function toggleSeniorHelp(key) {
+    const i = senior.help.indexOf(key);
+    if (i === -1) senior.help.push(key); else senior.help.splice(i, 1);
+    // The time question starts neutral; errors come back on the next Next.
+    seniorShowErrors = false;
+    renderSenior();
+  }
+  function setSeniorTime(key) {
+    senior.time = key;
+    renderSenior();
+  }
+  function showSeniorNote() {
+    senior.note = true;
+    renderSenior();
+    document.getElementById('senior-note-text').focus();
+  }
+  function removeSeniorNote() {
+    senior.note = false;
+    document.getElementById('senior-note-text').value = '';
+    renderSenior();
+  }
+  function goNextSenior() {
+    const errors = seniorErrors();
+    if (errors.help || errors.time) {
+      seniorShowErrors = true;
+      renderSenior();
       return;
     }
-    var notSureNode = document.getElementById('senior-care-not-sure');
-    if (notSureNode) {
-      notSureNode.classList.remove('checked');
-      var notSureBox = notSureNode.querySelector('.check-box');
-      if (notSureBox) notSureBox.innerHTML = '';
-    }
-    node.classList.toggle('checked');
-    var box = node.querySelector('.check-box');
-    if (box) box.innerHTML = node.classList.contains('checked') ? checkSvg() : '';
+    seniorShowErrors = false;
+    goNext();
+  }
+  function resetSenior() {
+    Object.assign(senior, { help: [], time: null, note: false });
+    seniorShowErrors = false;
+    const note = document.getElementById('senior-note-text');
+    if (note) note.value = '';
   }
 
   function showScreen(id) {
@@ -3821,6 +3853,7 @@
     if (oldEl && oldEl.id === 's-frequency' && id !== 'frequency') whenShowErrors = false;
     if (oldEl && oldEl.id === 's-kids' && id !== 'kids') kidsShowErrors = false;
     if (oldEl && oldEl.id === 's-cleaning' && id !== 'cleaning') cleaningShowErrors = false;
+    if (oldEl && oldEl.id === 's-senior-care' && id !== 'senior-care') seniorShowErrors = false;
     // Reset location validation when leaving location screen
     if (oldEl && oldEl.id === 's-location' && id !== 'location') {
       const a = document.getElementById('location-alert');
@@ -3866,6 +3899,7 @@
     if (id === 'kids') renderKids();
     if (id === 'cleaning') renderCleaning();
     if (id === 'pet') renderPet();
+    if (id === 'senior-care') renderSenior();
 
     if (!oldEl || oldEl === newEl) {
       prepareHeroSVG(newEl);
@@ -4108,6 +4142,7 @@
     resetKids();
     resetCleaning();
     resetPet();
+    resetSenior();
     document.querySelectorAll('#s-referral .check-opt').forEach(c => c.classList.remove('checked'));
     document.getElementById('referral-other-text').value = '';
     document.getElementById('referral-other-wrap').hidden = true;
