@@ -79,7 +79,8 @@
     "flat": "Flat",
     "house": "House",
     "kindLabel": "What kind of cleaning?",
-    "kind": {"regular": "Regular cleaning", "deep": "Deep cleaning", "renovation": "After renovation"}
+    "kind": {"regular": "Regular cleaning", "deep": "Deep cleaning", "renovation": "After renovation"},
+    "notePlaceholder": "Anything else to describe your home..."
   },
   "cleaningExtras": {
     "heroTitle": "Do you need help with anything else?",

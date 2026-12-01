@@ -78,7 +78,8 @@ window.STRINGS = {
     "flat": "Byt",
     "house": "Dům",
     "kindLabel": "Jaký úklid potřebujete?",
-    "kind": {"regular": "Běžný úklid", "deep": "Generální úklid", "renovation": "Úklid po rekonstrukci"}
+    "kind": {"regular": "Běžný úklid", "deep": "Generální úklid", "renovation": "Úklid po rekonstrukci"},
+    "notePlaceholder": "Cokoli dalšího o vašem domově..."
   },
   "cleaningExtras": {
     "heroTitle": "Potřebujete pomoc ještě s něčím dalším?",
