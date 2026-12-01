@@ -2757,6 +2757,14 @@
           <span data-i18n="when.errors.freq"></span>
         </div>
         </div>
+        <a class="when-link when-add-note" id="pc-add-note" role="button" tabindex="0" onclick="showPcNote()"><i class="fa-regular fa-plus" aria-hidden="true"></i><span data-i18n="price.pc.addNote"></span></a>
+        <div class="when-note" id="pc-note" hidden>
+          <div class="when-note__head">
+            <label for="pc-note-text" data-i18n="price.pc.noteLabel"></label>
+            <a class="when-note__remove" role="button" tabindex="0" onclick="removePcNote()" data-i18n="price.pc.noteRemove"></a>
+          </div>
+          <textarea class="form-textarea when-note__text" id="pc-note-text" data-i18n-placeholder="price.pc.notePlaceholder"></textarea>
+        </div>
       </div>
 
       <p class="sec-label price-label" data-i18n="price.unitLabel"></p>
@@ -4847,7 +4855,9 @@
   // no "by agreement" and opens on per hour.
   function resetPrice() {
     const unit = priceVariant === 'unselected' || priceVariant === 'chips' ? null : 'hour';
-    Object.assign(price, { unit: unit, range: false, value: 240, from: 200, to: 240, discuss: false, reasons: [], unitsShown: false, pick: null });
+    Object.assign(price, { unit: unit, range: false, value: 240, from: 200, to: 240, discuss: false, reasons: [], unitsShown: false, pick: null, note: false });
+    const pcNote = document.getElementById('pc-note-text');
+    if (pcNote) pcNote.value = '';
     pcShowErrors = false;
   }
   resetPrice();
@@ -4973,12 +4983,14 @@
       const custom = price.pick === 'custom';
       const setChip = '<button type="button" class="when-chip' + (custom ? ' is-selected' : '') + '" role="radio" aria-checked="' + custom + '" onclick="openPcSheet()">'
         + (custom ? pcAmountLabel(price) + '<i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>' : t('price.pc.setPrice')) + '</button>';
-      document.getElementById('pc-prices').innerHTML = setChip + PC_PRESETS[price.unit].map(function(n) {
+      document.getElementById('pc-prices').innerHTML = setChip + pcPresets().map(function(n) {
         const on = price.pick === n;
         return '<button type="button" class="when-chip' + (on ? ' is-selected' : '') + '" role="radio" aria-checked="' + on + '" onclick="pickPcPrice(' + n + ')">'
           + formatKc(n) + t('price.pc.suffix.' + price.unit) + '</button>';
       }).join('');
     }
+    document.getElementById('pc-add-note').hidden = !!price.note;
+    document.getElementById('pc-note').hidden = !price.note;
     const errors = pcErrors();
     [['unit', 'pc-unit'], ['price', 'pc-price']].forEach(function(pair) {
       const on = pcShowErrors && errors[pair[0]];
@@ -4987,6 +4999,28 @@
     });
   }
 
+  function showPcNote() {
+    price.note = true;
+    renderPc();
+    document.getElementById('pc-note-text').focus();
+  }
+  function removePcNote() {
+    price.note = false;
+    document.getElementById('pc-note-text').value = '';
+    renderPc();
+  }
+  // The suggested prices. A custom price equal to one of them would show
+  // twice, so that one makes way for the next step above the list.
+  function pcPresets() {
+    const list = PC_PRESETS[price.unit].slice();
+    if (price.pick !== 'custom' || price.range) return list;
+    const i = list.indexOf(price.value);
+    if (i === -1) return list;
+    const next = list[list.length - 1] + (list[1] - list[0]);
+    list.splice(i, 1);
+    list.push(next);
+    return list;
+  }
   function setPcUnit(unit) {
     if (unit === price.unit) return;
     // Prices don't carry over between units.
