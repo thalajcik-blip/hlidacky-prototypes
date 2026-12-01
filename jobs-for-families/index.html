@@ -1176,6 +1176,7 @@
     #kids-ages { display: flex; flex-direction: column; gap: 12px; }
     #kids-ages:empty { display: none; }
     .kids-note__text { min-height: 108px; }
+    .cleaning-kind { margin-top: 4px; }
     .when-note { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
     .when-note__head { display: flex; align-items: center; gap: 4px; padding: 0 2px; }
     .when-note__head label { flex: 1; font-size: 16px; font-weight: 450; line-height: 1.4; color: #2a3539; }
@@ -2153,6 +2154,18 @@
             <div class="sel-icon"><img src="/doodles/icon-house.svg" alt=""></div>
           </div>
           <div class="sel-label" data-i18n="cleaning.house"></div>
+        </div>
+      </div>
+
+      <!-- Kind of cleaning (Jobs Figma 4599:61625): one pick, optional. -->
+      <div class="when-body cleaning-kind">
+        <div class="when-group">
+          <p class="when-label" id="cleaning-kind-label" data-i18n="cleaning.kindLabel"></p>
+          <div class="when-chips" role="radiogroup" aria-labelledby="cleaning-kind-label">
+            <button type="button" class="when-chip" role="radio" aria-checked="false" data-cleaning-kind="regular" onclick="setCleaningKind('regular')" data-i18n="cleaning.kind.regular"></button>
+            <button type="button" class="when-chip" role="radio" aria-checked="false" data-cleaning-kind="deep" onclick="setCleaningKind('deep')" data-i18n="cleaning.kind.deep"></button>
+            <button type="button" class="when-chip" role="radio" aria-checked="false" data-cleaning-kind="renovation" onclick="setCleaningKind('renovation')" data-i18n="cleaning.kind.renovation"></button>
+          </div>
         </div>
       </div>
     </div>
@@ -3718,9 +3731,9 @@
 
     const flow = openingSteps.concat(['service']);
     if (selectedServices.has('babysitting')) flow.push('kids');
+    if (selectedServices.has('cleaning')) flow.push('cleaning');
     flow.push('location');
     if (selectedServices.has('senior')) flow.push('senior-care');
-    if (selectedServices.has('cleaning')) flow.push('cleaning');
     if (selectedServices.has('pet')) flow.push('pet');
     if (selectedServices.has('tutoring')) flow.push('subjects');
     if (seniorOnly || cleaningOnly) {
@@ -4079,6 +4092,7 @@
     resetPrice();
     resetWhen();
     resetKids();
+    setCleaningKind(null);
     document.querySelectorAll('#s-referral .check-opt').forEach(c => c.classList.remove('checked'));
     document.getElementById('referral-other-text').value = '';
     document.getElementById('referral-other-wrap').hidden = true;
@@ -4283,6 +4297,14 @@
     label.style.color = '';
   }
 
+  // Kind of cleaning: a second tap on the picked chip clears it.
+  function setCleaningKind(kind) {
+    document.querySelectorAll('#s-cleaning [data-cleaning-kind]').forEach(function(btn) {
+      const on = btn.dataset.cleaningKind === kind && btn.getAttribute('aria-checked') !== 'true';
+      btn.classList.toggle('is-selected', on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
   function selectOne(groupId, card) {
     document.querySelectorAll('#' + groupId + ' .selector-card').forEach(c => {
       c.classList.remove('selected');

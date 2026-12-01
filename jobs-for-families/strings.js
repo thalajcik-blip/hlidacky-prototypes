@@ -73,10 +73,12 @@ window.STRINGS = {
   },
   "cleaning": {
     "heroTitle": "Co je potřeba uklidit?",
-    "heroSub": "Na základě vašeho výběru připravíme návrh inzerátu.",
-    "sectionLabel": "Co potřebujete uklidit?",
+    "heroSub": "Hlídačky chtějí vědět, co práce obnáší.",
+    "sectionLabel": "Jak velký je váš domov?",
     "flat": "Byt",
-    "house": "Dům"
+    "house": "Dům",
+    "kindLabel": "Jaký úklid potřebujete?",
+    "kind": {"regular": "Běžný úklid", "deep": "Generální úklid", "renovation": "Úklid po rekonstrukci"}
   },
   "cleaningExtras": {
     "heroTitle": "Potřebujete pomoc ještě s něčím dalším?",

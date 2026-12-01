@@ -74,10 +74,12 @@
   },
   "cleaning": {
     "heroTitle": "What needs cleaning?",
-    "heroSub": "We'll provide a job draft based on your selection.",
-    "sectionLabel": "What do you need to clean?",
-    "flat": "Apartment",
-    "house": "House"
+    "heroSub": "Sitters want to know what the job involves.",
+    "sectionLabel": "What’s the size of your home?",
+    "flat": "Flat",
+    "house": "House",
+    "kindLabel": "What kind of cleaning?",
+    "kind": {"regular": "Regular cleaning", "deep": "Deep cleaning", "renovation": "After renovation"}
   },
   "cleaningExtras": {
     "heroTitle": "Do you need help with anything else?",
