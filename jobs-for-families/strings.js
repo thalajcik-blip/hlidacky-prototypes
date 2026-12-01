@@ -161,6 +161,22 @@ window.STRINGS = {
     "dateLabelRegular": "Upřesněte datum a čas",
     "longterm": "Hledám dlouhodobou pomoc"
   },
+  "kids": {
+    "heroTitle": "Řekněte nám o svých dětech",
+    "heroSub": "Hlídačky chtějí vědět, o koho se budou starat.",
+    "countLabel": "Kolik máte dětí?",
+    "ageLabel": {
+      "only": "Kolik let je vašemu dítěti?",
+      "first": "Kolik let je vašemu prvnímu dítěti?",
+      "second": "Kolik let je vašemu druhému dítěti?",
+      "third": "Kolik let je vašemu třetímu dítěti?",
+      "oldest": "Kolik let je vašemu nejstaršímu dítěti?",
+      "youngest": "Kolik let je vašemu nejmladšímu dítěti?"
+    },
+    "ages": {"under1": "Do 1", "1to3": "1–3", "3to6": "3–6", "6to12": "6–12", "12plus": "12+"},
+    "errors": {"count": "Vyberte prosím jednu z možností výše", "age": "Vyberte prosím jednu z možností výše"},
+    "notePlaceholder": "Cokoli dalšího o vašich dětech – koníčky, povaha, speciální potřeby..."
+  },
   "when": {
     "howOften": "Jak často potřebujete pomoc?",
     "errors": {"freq": "Vyberte prosím jednu z možností výše", "date": "Vyberte prosím datum", "days": "Vyberte prosím dny"},

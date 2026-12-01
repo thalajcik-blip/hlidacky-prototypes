@@ -162,6 +162,22 @@
     "dateLabelRegular": "Specify date and time",
     "longterm": "I am looking for long-term help"
   },
+  "kids": {
+    "heroTitle": "Tell us about your children",
+    "heroSub": "Sitters want to know who they’ll look after.",
+    "countLabel": "How many children?",
+    "ageLabel": {
+      "only": "How old is your child?",
+      "first": "How old is your first child?",
+      "second": "How old is your second child?",
+      "third": "How old is your third child?",
+      "oldest": "How old is your oldest child?",
+      "youngest": "How old is your youngest child?"
+    },
+    "ages": {"under1": "Under 1", "1to3": "1–3", "3to6": "3–6", "6to12": "6–12", "12plus": "12+"},
+    "errors": {"count": "Please select one of the options above", "age": "Please select one of the options above"},
+    "notePlaceholder": "Anything else to describe your children - their hobbies, characteristics, special needs..."
+  },
   "when": {
     "howOften": "How often do you need help?",
     "errors": {"freq": "Please select one of the options above", "date": "Please specify date", "days": "Please specify days"},
