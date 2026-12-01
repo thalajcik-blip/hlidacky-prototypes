@@ -98,13 +98,17 @@ window.STRINGS = {
   },
   "pet": {
     "heroTitle": "Váš mazlíček",
-    "heroSub": "Na základě vašeho výběru připravíme návrh inzerátu.",
+    "heroSub": "Hlídačky chtějí vědět, o koho se budou starat.",
     "sectionLabel": "O jaká zvířata je třeba se postarat?",
     "dogs": "Psi",
     "cats": "Kočky",
     "other": "Jiná",
-    "largePet": "Mám velkého psa",
-    "validationAlert": "Vyberte prosím alespoň jednoho mazlíčka"
+    "validationAlert": "Vyberte prosím alespoň jednoho mazlíčka",
+    "dogsCount": "Kolik máte psů?",
+    "catsCount": "Kolik máte koček?",
+    "sizeLabel": {"only": "Jak velký je váš pes?", "first": "Jak velký je váš první pes?", "second": "Jak velký je váš druhý pes?", "third": "Jak velký je váš třetí pes?"},
+    "sizes": {"small": "Malý", "medium": "Střední", "large": "Velký"},
+    "notePlaceholder": "Cokoli dalšího o vašich zvířatech..."
   },
   "seniorCare": {
     "heroTitle": "Detaily péče",

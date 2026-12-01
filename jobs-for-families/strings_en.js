@@ -99,13 +99,17 @@
   },
   "pet": {
     "heroTitle": "Your pet",
-    "heroSub": "We'll provide a job draft based on your selection.",
+    "heroSub": "Sitters want to know who they’ll look after.",
     "sectionLabel": "Which pets need care?",
     "dogs": "Dogs",
     "cats": "Cats",
     "other": "Other",
-    "largePet": "I have a large dog",
-    "validationAlert": "Please select at least one pet"
+    "validationAlert": "Please select at least one pet",
+    "dogsCount": "How many dogs?",
+    "catsCount": "How many cats?",
+    "sizeLabel": {"only": "How big is your dog?", "first": "How big is your first dog?", "second": "How big is your second dog?", "third": "How big is your third dog?"},
+    "sizes": {"small": "Small", "medium": "Medium", "large": "Large"},
+    "notePlaceholder": "Anything else to describe your pets..."
   },
   "seniorCare": {
     "heroTitle": "Care details",
