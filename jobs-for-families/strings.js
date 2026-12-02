@@ -73,13 +73,14 @@ window.STRINGS = {
   },
   "cleaning": {
     "heroTitle": "Co je potřeba uklidit?",
-    "heroSub": "Hlídačky chtějí vědět, co práce obnáší.",
-    "sectionLabel": "Jak velký je váš domov?",
+    "heroSub": "Ať hlídačky vědí, co práce obnáší.",
+    "sectionLabel": "O jaký typ bydlení jde?",
     "flat": "Byt",
     "house": "Dům",
     "kindLabel": "Jaký úklid potřebujete?",
     "kind": {"regular": "Běžný úklid", "deep": "Generální úklid", "renovation": "Úklid po rekonstrukci"},
-    "notePlaceholder": "Cokoli dalšího o vašem domově..."
+    "notePlaceholder": "Cokoli dalšího o vašem domově...",
+    "error": "Vyberte prosím jednu z možností"
   },
   "cleaningExtras": {
     "heroTitle": "Potřebujete pomoc ještě s něčím dalším?",
@@ -98,12 +99,12 @@ window.STRINGS = {
   },
   "pet": {
     "heroTitle": "Váš mazlíček",
-    "heroSub": "Hlídačky chtějí vědět, o koho se budou starat.",
+    "heroSub": "Ať hlídačky vědí, o koho se budou starat.",
     "sectionLabel": "O jaká zvířata je třeba se postarat?",
     "dogs": "Psi",
     "cats": "Kočky",
     "other": "Jiná",
-    "validationAlert": "Vyberte prosím alespoň jednoho mazlíčka",
+    "validationAlert": "Vyberte prosím jednu z možností",
     "dogsCount": "Kolik máte psů?",
     "catsCount": "Kolik máte koček?",
     "sizeLabel": {"only": "Jak velký je váš pes?", "first": "Jak velký je váš první pes?", "second": "Jak velký je váš druhý pes?", "third": "Jak velký je váš třetí pes?"},
@@ -111,14 +112,14 @@ window.STRINGS = {
     "notePlaceholder": "Cokoli dalšího o vašich zvířatech..."
   },
   "seniorCare": {
-    "heroTitle": "Podrobnosti o péči",
-    "heroSub": "Pomůže nám to najít tu nejlepší shodu pro jejich potřeby.",
-    "helpLabel": "S čím je potřeba pomoct?",
-    "pickAll": "(Vyberte vše, co platí)",
+    "heroTitle": "Jakou péči potřebujete?",
+    "heroSub": "Ať hlídačky vědí, co je čeká.",
+    "helpLabel": "Jaký druh pomoci?",
+    "pickAll": "(Vyberte libovolné)",
     "help": {"company": "Společnost", "household": "Pomoc v domácnosti", "personal": "Osobní péče", "medical": "Zdravotní péče", "night": "Noční pomoc"},
     "timeLabel": "Na jak dlouho?",
     "time": {"hours": "Pár hodin", "halfDay": "Půl dne", "fullDay": "Celý den", "liveIn": "Nepřetržitě", "night": "Noc"},
-    "error": "Vyberte prosím alespoň jednu z možností výše",
+    "error": "Vyberte prosím jednu z možností",
     "notePlaceholder": "Cokoli dalšího o péči, kterou potřebujete..."
   },
   "frequencyPet": {
@@ -166,7 +167,7 @@ window.STRINGS = {
   },
   "kids": {
     "heroTitle": "Řekněte nám o svých dětech",
-    "heroSub": "Hlídačky chtějí vědět, o koho se budou starat.",
+    "heroSub": "Ať hlídačky vědí, o koho se budou starat.",
     "countLabel": "Kolik máte dětí?",
     "ageLabel": {
       "only": "Kolik let je vašemu dítěti?",
@@ -177,8 +178,8 @@ window.STRINGS = {
       "youngest": "Kolik let je vašemu nejmladšímu dítěti?"
     },
     "ages": {"under1": "Do 1", "1to3": "1–3", "3to6": "3–6", "6to12": "6–12", "12plus": "12+"},
-    "errors": {"count": "Vyberte prosím jednu z možností výše", "age": "Vyberte prosím jednu z možností výše"},
-    "notePlaceholder": "Cokoli dalšího o vašich dětech – koníčky, povaha, speciální potřeby..."
+    "errors": {"count": "Vyberte prosím jednu z možností", "age": "Vyberte prosím jednu z možností"},
+    "notePlaceholder": "Koníčky, povaha, cokoli, co by hlídačky měly vědět."
   },
   "when": {
     "howOften": "Jak často potřebujete pomoc?",

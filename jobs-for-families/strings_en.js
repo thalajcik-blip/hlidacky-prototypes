@@ -74,13 +74,14 @@
   },
   "cleaning": {
     "heroTitle": "What needs cleaning?",
-    "heroSub": "Sitters want to know what the job involves.",
-    "sectionLabel": "What’s the size of your home?",
+    "heroSub": "So sitters know what the job involves.",
+    "sectionLabel": "What type of home is it?",
     "flat": "Flat",
     "house": "House",
     "kindLabel": "What kind of cleaning?",
     "kind": {"regular": "Regular cleaning", "deep": "Deep cleaning", "renovation": "After renovation"},
-    "notePlaceholder": "Anything else to describe your home..."
+    "notePlaceholder": "Anything else to describe your home...",
+    "error": "Please choose an option"
   },
   "cleaningExtras": {
     "heroTitle": "Do you need help with anything else?",
@@ -99,12 +100,12 @@
   },
   "pet": {
     "heroTitle": "Your pet",
-    "heroSub": "Sitters want to know who they’ll look after.",
+    "heroSub": "So sitters know who they'll care for.",
     "sectionLabel": "Which pets need care?",
     "dogs": "Dogs",
     "cats": "Cats",
     "other": "Other",
-    "validationAlert": "Please select at least one pet",
+    "validationAlert": "Please choose an option",
     "dogsCount": "How many dogs?",
     "catsCount": "How many cats?",
     "sizeLabel": {"only": "How big is your dog?", "first": "How big is your first dog?", "second": "How big is your second dog?", "third": "How big is your third dog?"},
@@ -112,14 +113,14 @@
     "notePlaceholder": "Anything else to describe your pets..."
   },
   "seniorCare": {
-    "heroTitle": "Care specifics",
-    "heroSub": "This helps us find the best match for their needs.",
-    "helpLabel": "What help is needed?",
-    "pickAll": "(Pick all that apply)",
+    "heroTitle": "What care is needed?",
+    "heroSub": "So sitters know what to expect.",
+    "helpLabel": "What kind of help?",
+    "pickAll": "(Choose any)",
     "help": {"company": "Company", "household": "Household help", "personal": "Personal care", "medical": "Medical help", "night": "Night help"},
     "timeLabel": "How much time?",
     "time": {"hours": "A few hours", "halfDay": "Half day", "fullDay": "Full day", "liveIn": "Live-in", "night": "Night"},
-    "error": "Please select at least one of the options above",
+    "error": "Please choose an option",
     "notePlaceholder": "Anything else to describe your care specifics..."
   },
   "frequencyPet": {
@@ -167,7 +168,7 @@
   },
   "kids": {
     "heroTitle": "Tell us about your children",
-    "heroSub": "Sitters want to know who they’ll look after.",
+    "heroSub": "So sitters know who they'll care for.",
     "countLabel": "How many children?",
     "ageLabel": {
       "only": "How old is your child?",
@@ -178,8 +179,8 @@
       "youngest": "How old is your youngest child?"
     },
     "ages": {"under1": "Under 1", "1to3": "1–3", "3to6": "3–6", "6to12": "6–12", "12plus": "12+"},
-    "errors": {"count": "Please select one of the options above", "age": "Please select one of the options above"},
-    "notePlaceholder": "Anything else to describe your children - their hobbies, characteristics, special needs..."
+    "errors": {"count": "Please choose an option", "age": "Please choose an option"},
+    "notePlaceholder": "Hobbies, personality, anything sitters should know."
   },
   "when": {
     "howOften": "How often do you need help?",
