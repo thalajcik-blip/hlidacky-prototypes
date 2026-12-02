@@ -122,18 +122,6 @@ window.STRINGS = {
     "error": "Vyberte prosím jednu z možností",
     "notePlaceholder": "Cokoli dalšího o péči, kterou potřebujete..."
   },
-  "frequencyPet": {
-    "heroTitle": "Kdy a kde?",
-    "heroSub": "💡 Klepnutím na fialové štítky přidáte další podrobnosti:",
-    "howOftenLabel": "Jak často potřebujete pomoc?",
-    "notSureYet": "zatím nevím",
-    "onetime": "Jednorázově (např. během dovolené)",
-    "regularly": "pravidelně",
-    "whereLabel": "Kde má péče probíhat?",
-    "atMyHome": "U nás doma",
-    "atSitterHome": "U hlídačky doma",
-    "dontCare": "Je mi to jedno"
-  },
   "frequency": {
     "heroTitle": "Kdy a jak často?",
     "heroSub": "Hlídačky tak uvidí, jestli mají čas, když je potřebujete.",
@@ -183,6 +171,7 @@ window.STRINGS = {
   },
   "when": {
     "howOften": "Jak často potřebujete pomoc?",
+    "pet": {"heroTitle": "Kdy a kde?", "heroSub": "Doplňte poslední podrobnosti k inzerátu.", "whereLabel": "Kde potřebujete pomoc?", "where": {"home": "U nás doma", "sitter": "U hlídačky doma", "notsure": "Zatím nevím"}, "error": "Vyberte prosím jednu z možností"},
     "errors": {"freq": "Vyberte prosím jednu z možností výše", "date": "Vyberte prosím datum", "days": "Vyberte prosím dny"},
     "freq": {
       "onetime": "Jednorázově",

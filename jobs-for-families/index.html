@@ -422,15 +422,6 @@
       align-items: center;
       gap: 4px;
     }
-    .label-optional {
-      font-family: 'soleil', sans-serif;
-      font-size: 14px;
-      font-weight: 400;
-      font-style: normal;
-      line-height: 140%;
-      color: #8b91a3;
-      white-space: nowrap;
-    }
     .form-group { margin-bottom: 16px; }
     .form-label { font-size: 16px; font-weight: 450; color: #2a3539; margin-bottom: 8px; display: block; font-family: 'soleil', sans-serif; }
     .form-input {
@@ -608,17 +599,6 @@
     }
     .day-btn.selected { border-color: #d3f2d2; background: #eff9ef; color: #22bf1e; }
 
-    /* Select */
-    .form-select {
-      width: 100%; height: 52px; border: 1px solid #e5e5ea; border-radius: 4px;
-      padding: 0 44px 0 20px; font-size: 16px; font-family: 'soleil', 'Inter', sans-serif;
-      color: #2a3539; letter-spacing: 0.2px; background: var(--white); appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23F96073' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 20px center; cursor: pointer; outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .form-select:focus { border-color: #6aafff; box-shadow: 0 0 0 2px #cbdafc; }
-
     /* Sitter avatars */
     .sitter-avatars { display: flex; justify-content: center; margin-bottom: 2px; }
     .sitter-avatars img { height: 52px; width: auto; }
@@ -665,7 +645,6 @@
       white-space: pre-wrap; overflow-wrap: break-word; pointer-events: none; visibility: hidden;
     }
     .ai-input__ink span { animation: aiInputWord .5s cubic-bezier(.2, .8, .2, 1) both; }
-    .ai-input__ink span.is-kept { animation: none; } /* text the user already had */
     @keyframes aiInputWord {
       from { color: var(--ai-indigo-400); opacity: 0; filter: blur(4px); }
       45% { opacity: 1; filter: blur(0); }
@@ -714,6 +693,8 @@
     .review-tags-hint { flex-shrink: 0; margin: 12px 0 0; color: var(--ai-gray-600, #6c757d); font-size: 14px; font-weight: 350; line-height: 1.5; letter-spacing: -0.16px; font-family: 'soleil', 'Inter', sans-serif; }
     /* Tags append to the text, so they wait while the AI is writing it. */
     #s-review.review-ai-busy .detail-pill { opacity: .45; pointer-events: none; }
+    /* Back and Post stay locked while the draft is being written. */
+    #s-review .screen-footer button:disabled { opacity: .45; pointer-events: none; }
     /* The multi-service step keeps its prefilled template: no AI there. */
     #s-review.review-multi .ai-input__actions,
     #s-review.review-multi .ai-input__status,
@@ -754,57 +735,9 @@
     .phone-num::placeholder { color: #8b91a3; font-size: 16px; letter-spacing: 0.2px; }
 
     /* Datetime row (one-time frequency) */
-    .datetime-row {
-      display: flex;
-      border: 1px solid #e5e5ea;
-      border-radius: 4px;
-      overflow: hidden;
-      background: #fff;
-      margin-top: 8px;
-    }
-    .dt-cell {
-      display: flex; align-items: center; gap: 4px;
-      flex: 1; min-width: 0; height: 52px;
-      padding: 0 8px;
-      border-right: 1px solid #e5e5ea;
-    }
-    .dt-cell:last-child { border-right: none; }
-    .dt-field {
-      flex: 1; min-width: 0; border: none; outline: none; background: transparent;
-      font-size: 16px; font-family: 'soleil', 'Inter', sans-serif;
-      color: #2a3539; letter-spacing: 0.2px;
-      -webkit-appearance: none; appearance: none;
-    }
-    .dt-field::-webkit-calendar-picker-indicator { display: none; }
-    .dt-field::placeholder { color: #bec2ce; }
     .dt-select { appearance: auto; cursor: pointer; color: #bec2ce; }
     .dt-select.dt-selected { color: #2a3539; }
     .dt-select option { color: #2a3539; }
-    .dt-icon { flex-shrink: 0; width: 18px; height: 18px; opacity: 0.6; }
-    .dt-arrows { flex-shrink: 0; display: flex; flex-direction: column; gap: 1px; cursor: pointer; opacity: 0.4; }
-    .dt-arrows svg { display: block; }
-    .pm-date-select-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      height: 52px;
-      padding: 0 14px;
-      border: 1px solid #A7C3FF;
-      border-radius: 6px;
-      background: #FFF;
-      margin-top: 8px;
-    }
-    .pm-date-select-wrap .dt-field {
-      font-weight: 450;
-      color: #2A3539;
-    }
-    .pm-date-select-wrap .dt-arrows {
-      margin-left: auto;
-      opacity: 1;
-    }
-    .pm-date-select-wrap .dt-arrows svg path {
-      stroke: #F96073;
-    }
 
     /* Misc */
     .ai-lbl { font-size: 16px; font-weight: 450; color: #2a3539; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; font-family: 'soleil', sans-serif; }
@@ -841,11 +774,6 @@
     .radio-lbl {
       font-size: 16px; font-family: 'soleil', sans-serif;
       color: #4a5a61; letter-spacing: -0.32px; line-height: 24px;
-    }
-    .radio-section-label {
-      font-size: 16px; font-weight: 450; color: #2a3539;
-      font-family: 'soleil', sans-serif; line-height: 1.4;
-      padding-top: 8px; margin-bottom: 0;
     }
 
     /* Exit intent modal */
@@ -943,140 +871,6 @@
     }
     .pm-sublabel { font-size: 16px; font-weight: 450; line-height: 1.4; color: #2a3539; margin-bottom: 12px; font-family: 'soleil', sans-serif; margin-top: 16px; }
     .pm-selector-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    /* Children modal */
-    .ch-helper { font-size: 14px; color: #6b7176; line-height: 1.5; letter-spacing: -0.16px; font-family: 'soleil',sans-serif; margin-bottom: 16px; }
-    .ch-count-row {
-      display: flex;
-      height: 52px;
-      padding: 4px;
-      align-items: flex-start;
-      gap: 4px;
-      border-radius: 4px;
-      border: 1px solid #E5E5EA;
-      background: #FFF;
-      margin-bottom: 18px;
-      box-sizing: border-box;
-    }
-    .ch-count-btn {
-      flex: 1;
-      height: 100%;
-      background: #FFF;
-      border: 1px solid transparent;
-      border-radius: 2px;
-      padding: 0;
-      font-variant-numeric: lining-nums tabular-nums;
-      font-family: 'soleil',sans-serif;
-      font-size: 16px;
-      font-style: normal;
-      font-weight: 450;
-      line-height: 20px;
-      color: #4A5A61;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-      box-sizing: border-box;
-    }
-    .ch-count-btn:hover:not(.active) {
-      border-radius: 2px;
-      background: #F7F7F7;
-      color: #4A5A61;
-      font-variant-numeric: lining-nums tabular-nums;
-      font-family: 'soleil',sans-serif;
-      font-size: 16px;
-      font-style: normal;
-      font-weight: 450;
-      line-height: 20px;
-    }
-    .ch-count-btn.active {
-      border-radius: 2px;
-      border: 1px solid #D3F2D2;
-      background: #EFF9EF;
-      color: var(--green);
-      font-weight: 500;
-    }
-    .ch-row { margin-bottom: 18px; padding: 0; border: none; border-radius: 0; background: transparent; }
-    .ch-row-label { display:flex; align-items:center; justify-content:space-between; font-size: 16px; font-weight: 450; color: #2a3539; font-family: 'soleil',sans-serif; margin-bottom: 12px; }
-    .ch-age-label { display: none; }
-    .ch-row-inputs { display: flex; gap: 10px; align-items: stretch; }
-    .ch-gender-group {
-      display:flex;
-      flex: 1.1;
-      height: 52px;
-      padding: 4px;
-      align-items: flex-start;
-      gap: 4px;
-      border-radius: 4px;
-      border: 1px solid #E5E5EA;
-      background: #FFF;
-      box-sizing: border-box;
-    }
-    .ch-gender-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--border); border-radius: 10px; padding: 12px 8px; background: var(--white); font-size: 15px; font-family: 'soleil',sans-serif; color: #2a3539; cursor: pointer; transition: all 0.15s; }
-    .ch-gender-btn {
-      height: 100%;
-      background: #FFF;
-      border: 1px solid transparent;
-      border-radius: 2px;
-      padding: 0 12px;
-      font-variant-numeric: lining-nums tabular-nums;
-      font-size: 16px;
-      font-style: normal;
-      font-weight: 450;
-      line-height: 20px;
-      color: #4A5A61;
-      box-sizing: border-box;
-    }
-    .ch-gender-btn:hover:not(.active) {
-      border-radius: 2px;
-      background: #F7F7F7;
-      color: #4A5A61;
-    }
-    .ch-gender-btn.active {
-      border-radius: 2px;
-      border: 1px solid #D3F2D2;
-      background: #EFF9EF;
-      color: var(--green);
-    }
-    .ch-age-wrap {
-      flex: 1;
-      min-width: 104px;
-      display:flex;
-      flex-direction:column;
-      gap:6px;
-      height: 52px;
-      padding: 0;
-      align-items: flex-start;
-      box-sizing: border-box;
-    }
-    .ch-age-select {
-      flex: 1;
-      width: 100%;
-      height: 52px;
-      border-radius: 4px;
-      border: 1px solid #E5E5EA;
-      padding: 0 42px 0 16px;
-      font-variant-numeric: lining-nums tabular-nums;
-      font-family: 'soleil',sans-serif;
-      font-size: 16px;
-      font-style: normal;
-      font-weight: 450;
-      line-height: 20px;
-      color: #2A3539;
-      background-color: #FFF;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='20' viewBox='0 0 16 20' fill='none'%3E%3Cpath d='M4 7L8 3L12 7' stroke='%23F96073' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M4 13L8 17L12 13' stroke='%23F96073' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      outline: none;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .ch-age-select:hover { background-color: #F7F7F7; }
-    .ch-age-select:focus { border-color: #E5E5EA; box-shadow: none; }
-    @media (max-width: 390px) {
-      .ch-row-inputs { flex-direction: column; }
-      .ch-gender-group, .ch-age-wrap { flex: 1 1 auto; }
-    }
     .pm-selector {
       width: 100%;
       min-width: 0;
@@ -2482,98 +2276,6 @@
     </div>
   </div>
 
-  <!-- ===== SCREEN 4b: Frequency — pet only ===== -->
-  <div class="screen" id="s-frequency-pet">
-
-    <div class="hero">
-      <div class="hero-illus">
-        <svg class="hero-svg" width="72" height="72" width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M58.6095 36.31C57.4595 36.11 61.5095 34.97 61.5095 34.97L57.5795 34.18L60.9095 33.68L64.0395 33.21L64.2595 32.53C61.3295 32.23 56.9195 31.77 56.8695 31.77C56.8195 31.77 61.0395 31.02 64.8995 30.52L65.0195 30.13C66.1995 26.43 63.9795 22.5 60.1895 21.61L21.1595 12.45C17.5195 11.59 13.8795 13.91 13.1095 17.57L11.0995 27.13C14.5095 27.02 17.6795 28.1 18.4995 28.06C18.5695 28.06 18.6295 28.05 18.6595 28.05C18.7195 28.05 18.6595 28.05 18.4995 28.06C17.5695 28.15 13.5295 28.79 10.6595 29.26L10.5195 29.91C11.9495 30 12.8095 30.1 13.0695 30.09C21.2195 29.91 11.4095 31.72 9.99953 32.36L6.79953 47.58C5.97953 51.48 8.74953 55.23 12.7195 55.59L50.3395 59.01C53.4495 59.29 56.3495 57.37 57.2995 54.39L62.9495 36.66C61.2895 36.56 59.2595 36.42 58.6095 36.31Z" fill="#FFD5DA"/>
-<path d="M53.8798 16.4301L13.9098 19.5201C12.8398 19.6001 12.0398 20.5401 12.1198 21.6101L14.7098 55.1301C14.7898 56.2001 15.7298 57.0001 16.7998 56.9201L56.7698 53.8301C57.8398 53.7501 58.6398 52.8101 58.5598 51.7401L55.9698 18.2201C55.8898 17.1501 54.9498 16.3501 53.8798 16.4301Z" fill="white"/>
-<path d="M53.1998 26.86L17.1998 30.03C16.3798 30.1 15.7798 30.82 15.8498 31.64L17.7498 53.22C17.8198 54.04 18.5398 54.64 19.3598 54.57L55.3598 51.4C56.1798 51.33 56.7798 50.61 56.7098 49.79L54.8098 28.21C54.7398 27.39 54.0198 26.79 53.1998 26.86Z" fill="#FFF3CD"/>
-<path d="M12.8098 21.5101L53.4098 18.2301C53.8798 18.1901 54.2998 18.6201 54.3398 19.1701L54.8298 25.2601L13.3798 28.6101L12.8098 21.5001V21.5101Z" fill="#FF9BA7"/>
-<path d="M23.3897 14.53L19.2297 14.83L19.7897 22.56L23.9497 22.26L23.3897 14.53Z" fill="white"/>
-<path d="M21.3097 15.5701L23.5697 15.3601L24.1897 22.1801L21.3797 22.4401L20.8097 16.1601C20.7797 15.8601 20.9997 15.5901 21.2997 15.5701H21.3097Z" fill="#FFF3CD"/>
-<path d="M48.4898 12.8401L44.3298 13.1401L44.8898 20.8701L49.0498 20.5701L48.4898 12.8401Z" fill="white"/>
-<path d="M46.0597 13.44L48.3197 13.23L48.9397 20.05L46.1297 20.31L45.5597 14.03C45.5297 13.73 45.7497 13.46 46.0497 13.44H46.0597Z" fill="#FFF3CD"/>
-<path d="M63.4098 46.95L46.0498 38.98C44.8898 38.45 43.5098 38.72 42.6398 39.64L49.9998 60.81L53.8598 54.46L60.2798 61.68L62.7498 59.48L56.3298 52.26L63.2798 49.4C64.3398 48.96 64.4198 47.49 63.4098 46.94V46.95Z" fill="white"/>
-<path d="M62.3804 68.05C63.496 68.05 64.4004 67.1456 64.4004 66.03C64.4004 64.9144 63.496 64.01 62.3804 64.01C61.2647 64.01 60.3604 64.9144 60.3604 66.03C60.3604 67.1456 61.2647 68.05 62.3804 68.05Z" stroke="#FFDA6A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M5.84031 35.1701C6.95593 35.1701 7.86031 34.2657 7.86031 33.1501C7.86031 32.0345 6.95593 31.1301 5.84031 31.1301C4.7247 31.1301 3.82031 32.0345 3.82031 33.1501C3.82031 34.2657 4.7247 35.1701 5.84031 35.1701Z" stroke="#FFDA6A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M38.7704 8.61007C39.886 8.61007 40.7904 7.70568 40.7904 6.59007C40.7904 5.47445 39.886 4.57007 38.7704 4.57007C37.6548 4.57007 36.7504 5.47445 36.7504 6.59007C36.7504 7.70568 37.6548 8.61007 38.7704 8.61007Z" stroke="#FFDA6A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M14.5903 6.91016L11.1803 10.3202" stroke="#F96073" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M11.1803 6.91016L14.5903 10.3202" stroke="#F96073" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M22.2003 62.3101L18.8003 65.7201" stroke="#F96073" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M18.8003 62.3101L22.2003 65.7201" stroke="#F96073" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M67.3703 15.76H62.5503" stroke="#F96073" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M64.9603 13.3501V18.1701" stroke="#F96073" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M62.6603 48.8901L43.0903 40.0601L49.5703 60.5301L53.4403 54.1901L59.8603 61.4201L62.3303 59.2201L55.9103 52.0001L62.6603 48.9001V48.8901Z" stroke="#2A3539" stroke-width="1.41" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M56.7004 24.78L17.6304 28.03" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M42.6303 17.1602L25.8903 18.5602" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M58.0703 41.3601L56.1603 18.2301C56.0603 17.0201 55.0003 16.1301 53.8003 16.2301L50.9303 16.4701" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M17.4904 19.26L14.5304 19.51C13.3204 19.61 12.4304 20.67 12.5304 21.87L15.3404 55.68C15.4404 56.89 16.5004 57.78 17.7004 57.68L44.8904 55.43" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M22.8103 14.1602L19.9403 14.4002C19.5603 14.4302 19.2803 14.7602 19.3103 15.1402L19.9403 22.7502C19.9703 23.1302 20.3003 23.4102 20.6803 23.3802L23.5503 23.1402C23.9303 23.1102 24.2103 22.7802 24.1803 22.4002L23.5503 14.7902C23.5203 14.4102 23.1903 14.1302 22.8103 14.1602Z" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M47.7003 12.0901L44.8303 12.3301C44.4503 12.3601 44.1703 12.6901 44.2003 13.0701L44.8303 20.6801C44.8603 21.0601 45.1903 21.3401 45.5703 21.3101L48.4403 21.0701C48.8203 21.0401 49.1003 20.7101 49.0703 20.3301L48.4403 12.7201C48.4103 12.3401 48.0803 12.0601 47.7003 12.0901Z" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M20.5903 39.4501L24.9503 39.0901" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M29.3103 38.7201L33.6703 38.3601" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M38.0403 38.0001L42.2303 37.6501" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M28.8503 33.15L33.2103 32.79" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M37.5703 32.4201L41.9303 32.0601" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M46.3003 31.7001L50.6603 31.3401" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M21.0503 45.0302L25.4103 44.6702" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M29.7703 44.3002L34.1303 43.9402" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M21.5103 50.6L25.8703 50.24" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M30.2404 49.88L34.6004 49.52" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M38.4503 43.48L41.6603 43.21" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M38.9203 49.0502L43.2803 48.6902" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M46.6304 37.1901L50.8204 36.8401" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-      </div>
-      <h2 class="hero-title" data-i18n="frequencyPet.heroTitle"></h2>
-      <p class="hero-sub" data-i18n="frequencyPet.heroSub"></p>
-    </div>
-
-    <div class="screen-body">
-      <p class="radio-section-label" data-i18n="frequencyPet.howOftenLabel"></p>
-      <div class="radio-group" style="margin-top:12px; margin-bottom:20px;">
-        <div class="radio-opt selected" onclick="selectRadio(this, 'pet-freq')">
-          <div class="radio-dot"></div>
-          <span class="radio-lbl" data-i18n="frequencyPet.notSureYet"></span>
-        </div>
-        <div class="radio-opt" onclick="selectRadio(this, 'pet-freq')">
-          <div class="radio-dot"></div>
-          <span class="radio-lbl" data-i18n="frequencyPet.onetime"></span>
-        </div>
-        <div class="radio-opt" onclick="selectRadio(this, 'pet-freq')">
-          <div class="radio-dot"></div>
-          <span class="radio-lbl" data-i18n="frequencyPet.regularly"></span>
-        </div>
-      </div>
-
-      <p class="radio-section-label" data-i18n="frequencyPet.whereLabel"></p>
-      <div class="radio-group" style="margin-top:12px;">
-        <div class="radio-opt selected" onclick="selectRadio(this, 'pet-where')">
-          <div class="radio-dot"></div>
-          <span class="radio-lbl" data-i18n="frequencyPet.atMyHome"></span>
-        </div>
-        <div class="radio-opt" onclick="selectRadio(this, 'pet-where')">
-          <div class="radio-dot"></div>
-          <span class="radio-lbl" data-i18n="frequencyPet.atSitterHome"></span>
-        </div>
-        <div class="radio-opt" onclick="selectRadio(this, 'pet-where')">
-          <div class="radio-dot"></div>
-          <span class="radio-lbl" data-i18n="frequencyPet.dontCare"></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="screen-footer">
-      <div class="btn-row">
-        <button class="btn-secondary" onclick="goPrev()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M3 8L8 3M3 8L8 13" stroke="#2a3539" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.btnPrev"></span></button>
-        <button class="btn-primary" onclick="goNext()"><span data-i18n="nav.btnNext"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-    </div>
-  </div>
-
   <!-- ===== SCREEN 4: Frequency ===== -->
   <!-- ===== Children (Jobs Figma 4599:51083) =====
        Babysitting only, right after the service pick: how many
@@ -2710,8 +2412,8 @@
 <path d="M46.6304 37.1901L50.8204 36.8401" stroke="#2A3539" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
       </div>
-      <h2 class="hero-title" data-i18n="frequency.heroTitle"></h2>
-      <p class="hero-sub" data-i18n="frequency.heroSub"></p>
+      <h2 class="hero-title" id="when-hero-title" data-i18n="frequency.heroTitle"></h2>
+      <p class="hero-sub" id="when-hero-sub" data-i18n="frequency.heroSub"></p>
     </div>
 
     <!-- When and how often (Jobs Figma 4529:57773): chips for how often,
@@ -2766,6 +2468,21 @@
           <button type="button" class="when-chip" data-part="afternoon" aria-pressed="false" onclick="toggleWhenPart('afternoon')" data-i18n="when.parts.afternoon"></button>
           <button type="button" class="when-chip" data-part="evening" aria-pressed="false" onclick="toggleWhenPart('evening')" data-i18n="when.parts.evening"></button>
           <button type="button" class="when-chip" data-part="night" aria-pressed="false" onclick="toggleWhenPart('night')" data-i18n="when.parts.night"></button>
+        </div>
+      </div>
+
+      <!-- Pet care only (Jobs Figma 4616:61318): where the care happens,
+           mandatory and shown before how often is answered. -->
+      <div class="when-group" id="when-where-group" hidden>
+        <p class="when-label" id="when-where-label" data-i18n="when.pet.whereLabel"></p>
+        <div class="when-chips" role="radiogroup" aria-labelledby="when-where-label">
+          <button type="button" class="when-chip" role="radio" data-where="home" onclick="setWhenWhere('home')" data-i18n="when.pet.where.home"></button>
+          <button type="button" class="when-chip" role="radio" data-where="sitter" onclick="setWhenWhere('sitter')" data-i18n="when.pet.where.sitter"></button>
+          <button type="button" class="when-chip" role="radio" data-where="notsure" onclick="setWhenWhere('notsure')" data-i18n="when.pet.where.notsure"></button>
+        </div>
+        <div class="when-alert" id="when-where-alert" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#f96073" stroke-width="1.4"/><path d="M8 5v4M8 10.5v.5" stroke="#f96073" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span data-i18n="when.pet.error"></span>
         </div>
       </div>
 
@@ -2967,9 +2684,7 @@
       </div>
       <p class="review-tags-hint" id="review-tags-hint" data-i18n="review.tagsHint"></p>
       <div class="pill-row" id="review-pill-row" style="padding:8px 0 0;margin-bottom:0;flex-shrink:0">
-        <button class="detail-pill" id="pill-daysTimes" onclick="openPillModal('daysTimes')" data-i18n="review.daysTimes.pillLabel" style="display:none"></button>
         <button class="detail-pill" id="pill-cleaningSupplies" onclick="openPillModal('cleaningSupplies')" data-i18n="review.cleaningSupplies.pillLabel" style="display:none"></button>
-        <button class="detail-pill" id="pill-dogSize" onclick="openPillModal('dogSize')" data-i18n="review.dogSize.pillLabel" style="display:none"></button>
         <button class="detail-pill" id="pill-dogAge" onclick="openPillModal('dogAge')" data-i18n="review.dogAge.pillLabel" style="display:none"></button>
         <button class="detail-pill" id="pill-dogPersonality" onclick="openPillModal('dogPersonality')" data-i18n="review.dogPersonality.pillLabel" style="display:none"></button>
         <button class="detail-pill" id="pill-healthDiet" onclick="openPillModal('healthDiet')" data-i18n="review.healthDiet.pillLabel" style="display:none"></button>
@@ -2980,16 +2695,12 @@
         <button class="detail-pill" id="pill-petsAtHome" onclick="openPillModal('petsAtHome')" data-i18n="review.petsAtHome.pillLabel" style="display:none"></button>
         <button class="detail-pill" id="pill-language" onclick="openPillModal('language')" data-i18n="review.pillLanguage"></button>
         <button class="detail-pill" id="pill-needs" onclick="openPillModal('needs')" data-i18n="review.pillNeeds"></button>
-        <button class="detail-pill" id="pill-children" onclick="openPillModal('children')" data-i18n="children.pillLabel" style="display:none"></button>
         <button class="detail-pill" id="pill-gradeLevels" onclick="openPillModal('gradeLevels')" data-i18n="review.gradeLevels.pillLabel" style="display:none"></button>
         <button class="detail-pill" id="pill-entranceExams" onclick="openPillModal('entranceExams')" data-i18n="review.entranceExams.pillLabel" style="display:none"></button>
-        <button class="detail-pill" id="pill-schedule" onclick="openPillModal('schedule')" data-i18n="review.schedule.pillLabel" style="display:none"></button>
         <button class="detail-pill" id="pill-teachingStyle" onclick="openPillModal('teachingStyle')" data-i18n="review.teachingStyle.pillLabel" style="display:none"></button>
         <button class="detail-pill" id="pill-specialOccasions" onclick="openPillModal('specialOccasions')" data-i18n="review.specialOccasions.pillLabel" style="display:none"></button>
         <button class="detail-pill" id="pill-skillsTalents" onclick="openPillModal('skillsTalents')" data-i18n="review.skillsTalents.pillLabel" style="display:none"></button>
         <button class="detail-pill" id="pill-parentingStyle" onclick="openPillModal('parentingStyle')" data-i18n="review.parentingStyle.pillLabel" style="display:none"></button>
-        <!-- pill-price hidden: not active yet -->
-        <!-- <button class="detail-pill" id="pill-price" onclick="openPillModal('price')" data-i18n="review.pillPrice"></button> -->
       </div>
       <div id="review-pill-spacer" style="height:28px;flex-shrink:0"></div>
     </div>
@@ -3754,19 +3465,13 @@
     if (seniorOnly || cleaningOnly) {
       // skip frequency screen
     } else {
-      flow.push(petOnly ? 'frequency-pet' : 'frequency');
+      flow.push('frequency');
     }
     flow.push('price', 'review', 'phone', 'referral');
     flow.push.apply(flow, jobCreatedSteps());
     return flow;
   }
 
-  function selectRadio(el, group) {
-    el.closest('.radio-group').querySelectorAll('.radio-opt').forEach(function(opt) {
-      opt.classList.remove('selected');
-    });
-    el.classList.add('selected');
-  }
 
   // ---------- senior care step (Jobs Figma 4600:80852) ----------
   // var: restartFlow() may run before this line is reached.
@@ -4162,8 +3867,6 @@
     document.getElementById('pill-extraTasks').style.display = extraTasksRelevant ? '' : 'none';
     const petsAtHomeRelevant = selectedServices.has('cleaning') || selectedServices.has('senior') || selectedServices.has('tutoring');
     document.getElementById('pill-petsAtHome').style.display = petsAtHomeRelevant ? '' : 'none';
-    const dogSizeRelevant = selectedServices.has('pet') && selectedPets.has('dogs');
-    document.getElementById('pill-dogSize').style.display = dogSizeRelevant ? '' : 'none';
     const dogAgeRelevant = selectedServices.has('pet') && selectedPets.has('dogs');
     document.getElementById('pill-dogAge').style.display = dogAgeRelevant ? '' : 'none';
     const dogPersonalityRelevant = selectedServices.has('pet') && selectedPets.has('dogs');
@@ -4174,16 +3877,10 @@
     document.getElementById('pill-typeCare').style.display = typeCareRelevant ? '' : 'none';
     const cleaningSuppliesRelevant = selectedServices.has('cleaning');
     document.getElementById('pill-cleaningSupplies').style.display = cleaningSuppliesRelevant ? '' : 'none';
-    const daysTimesRelevant = selectedServices.has('cleaning') || selectedServices.has('pet');
-    document.getElementById('pill-daysTimes').style.display = daysTimesRelevant ? '' : 'none';
-    const childrenRelevant = selectedServices.has('babysitting') || selectedServices.has('tutoring');
-    document.getElementById('pill-children').style.display = childrenRelevant ? '' : 'none';
     const gradeLevelsRelevant = selectedServices.has('tutoring');
     document.getElementById('pill-gradeLevels').style.display = gradeLevelsRelevant ? '' : 'none';
     const entranceExamsRelevant = selectedServices.has('tutoring');
     document.getElementById('pill-entranceExams').style.display = entranceExamsRelevant ? '' : 'none';
-    const scheduleRelevant = selectedServices.has('tutoring');
-    document.getElementById('pill-schedule').style.display = scheduleRelevant ? '' : 'none';
     const teachingStyleRelevant = selectedServices.has('tutoring');
     document.getElementById('pill-teachingStyle').style.display = teachingStyleRelevant ? '' : 'none';
     const transportRelevant = selectedServices.has('babysitting') || selectedServices.has('senior');
@@ -4197,11 +3894,9 @@
     if (selectedServices.has('tutoring') && !selectedServices.has('babysitting')) {
       [
         'pill-language',
-        'pill-children',
         'pill-gradeLevels',
         'pill-entranceExams',
         'pill-needs',
-        'pill-schedule',
         'pill-teachingStyle',
         'pill-skillsTalents',
         'pill-petsAtHome'
@@ -4593,19 +4288,16 @@
     reviewAi.reset();
   }
 
-  // AI writing for the review textarea, ported from
-  // /components/input-content-ai-generation/. States: idle → generating
+  // AI writing for the review textarea, with the logic and Undo of
+  // /ai-about-you-extra-questions/bottom-sheet/. States: idle → generating
   // (→ slow) → done | stuck, plus stopped. A request either delivers its
   // text or fails before the first word, so stuck puts back what the field
   // held before the button was pressed.
-  // The draft never replaces what the user already has: it streams in at
-  // the start of the field and the existing text (tag phrases, own
-  // writing) stays after it. Write again swaps only the previous draft,
-  // as long as it is still unedited at the start of the field.
-  // Undo steps back one change at a time, not to before the draft: each AI
-  // draft, each tag added and each typing session (focus to blur) is one
-  // step. Undo is offered while an AI draft or a tag is among the steps,
-  // so a tag can be undone even when the AI was never used.
+  // The draft replaces the field. Write again and Try again keep the
+  // text from before the first draft, so one Undo leads back to it.
+  // A tag appends its text and is one Undo step of its own, so Undo steps
+  // back through tags and drafts, newest first, and offers a used tag
+  // again. Back and Post are locked while writing.
   // ?ai=stuck makes the first attempt get stuck; Try again then works.
   const reviewAi = (function() {
     const FIRST_WORD_MS = 700;
@@ -4621,10 +4313,7 @@
     let root, textarea, ink, actions, status;
     let state = 'idle';
     let before = '';
-    let draft = '';    // the AI text currently leading the field
-    let streamed = ''; // words of the draft being written right now
-    let history = []; // [{ value, draft, kind: 'ai' | 'tag' | 'typing' }], oldest first
-    let typing = false; // inside one typing session, already recorded
+    let history = []; // [{ value, kind: 'ai' | 'tag', pill }], oldest first
     let hasStalled = false;
     let timers = [];
     let renderedActions = '';
@@ -4641,36 +4330,6 @@
         const target = event.target.closest('[data-action]');
         if (target) handle(target.dataset.action);
       });
-      // beforeinput still sees the old value, so the first keystroke of a
-      // session records what the field held before the user started typing.
-      textarea.addEventListener('beforeinput', function() {
-        if (typing || textarea.readOnly) return;
-        history.push({ value: textarea.value, draft: draft, kind: 'typing' });
-        typing = true;
-      });
-      textarea.addEventListener('blur', function() { typing = false; });
-    }
-
-    function record(kind) {
-      history.push({ value: textarea.value, draft: draft, kind: kind });
-      typing = false;
-    }
-
-    function undo() {
-      if (_typewriterTimer) { clearTimeout(_typewriterTimer); _typewriterTimer = null; }
-      const step = history.pop();
-      if (step) { textarea.value = step.value; draft = step.draft; }
-      // A used tag hides itself; undoing its text offers it again.
-      if (step && step.pill) {
-        const pill = document.getElementById('pill-' + step.pill);
-        if (pill) pill.style.display = '';
-      }
-      typing = false;
-      // An earlier draft still in the field keeps Write again ("stopped"
-      // shows it without a status line); otherwise back to idle. Either
-      // way Undo stays while there is a draft or a tag left to undo.
-      setState(history.some(function(s) { return s.kind === 'ai'; }) ? 'stopped' : 'idle');
-      focusField();
     }
 
     function animate(element, keyframes, options) {
@@ -4697,21 +4356,20 @@
       return null;
     }
 
-    // Typing alone does not bring up Undo (the keyboard has its own), but
-    // once it is shown it steps back through typing sessions too.
-    function canUndo() {
-      return history.some(function(s) { return s.kind === 'ai' || s.kind === 'tag'; });
+    function undoLink() {
+      if (!history.length) return '';
+      return '<button class="ai-input__link" type="button" data-action="undo"><i class="fa-regular fa-rotate-left" aria-hidden="true"></i><span>' + escapeHtml(t('review.ai.undo')) + '</span></button>';
+    }
+    function withUndo(markup) {
+      const link = undoLink();
+      return link ? '<div class="ai-input__row">' + markup + link + '</div>' : markup;
     }
 
     function actionsFor(next) {
       if (next === 'generating' || next === 'slow') return button('stop', 'fa-solid fa-stop', t('review.ai.stop'), 'stop');
-      if (next === 'stuck') return button('generate', 'fa-regular fa-rotate-right', t('review.ai.tryAgain'));
-      const write = (next === 'done' || next === 'stopped')
-        ? button('generate', 'fa-regular fa-sparkles', t('review.ai.writeAgain'))
-        : button('generate', 'fa-regular fa-sparkles', t('review.ai.write'));
-      if (!canUndo()) return write;
-      return '<div class="ai-input__row">' + write
-        + '<button class="ai-input__link" type="button" data-action="undo"><i class="fa-regular fa-rotate-left" aria-hidden="true"></i><span>' + escapeHtml(t('review.ai.undo')) + '</span></button></div>';
+      if (next === 'stuck') return button('retry', 'fa-regular fa-rotate-right', t('review.ai.tryAgain'));
+      if (next === 'done' || next === 'stopped') return withUndo(button('generate', 'fa-regular fa-sparkles', t('review.ai.writeAgain')));
+      return withUndo(button('generate', 'fa-regular fa-sparkles', t('review.ai.write')));
     }
 
     function setState(next, quiet) {
@@ -4722,6 +4380,7 @@
       document.getElementById('s-review').classList.toggle('review-ai-busy', busy);
       textarea.readOnly = busy;
       textarea.setAttribute('aria-busy', String(busy));
+      document.querySelectorAll('#s-review .screen-footer button').forEach(function(btn) { btn.disabled = busy; });
 
       const message = statusFor(next);
       const statusMarkup = message ? message[1] + '<span>' + escapeHtml(message[2]) + '</span>' : '';
@@ -4750,12 +4409,10 @@
       }
     }
 
-    // The ink holds the streamed words followed by one still span with the
-    // kept text, so it wraps exactly like the textarea's value.
-    function addInk(word, keptSpan) {
+    function addInk(word) {
       const span = document.createElement('span');
       span.textContent = word;
-      ink.insertBefore(span, keptSpan);
+      ink.appendChild(span);
     }
 
     function focusField() {
@@ -4763,31 +4420,23 @@
       textarea.setSelectionRange(textarea.value.length, textarea.value.length);
     }
 
-    function generate() {
+    // keepBefore: Write again and Try again keep the text from before the
+    // first draft, so Undo still leads back to it.
+    function generate(keepBefore) {
       clearTimers();
       if (_typewriterTimer) { clearTimeout(_typewriterTimer); _typewriterTimer = null; }
-      before = textarea.value;
-      record('ai');
+      if (!keepBefore) {
+        before = textarea.value;
+        history.push({ value: before, kind: 'ai' });
+      }
       const willStall = stallFirst && !hasStalled;
       if (willStall) hasStalled = true;
       const service = [...selectedServices][0] || 'babysitting';
       const words = t('review.generatedTexts.' + service).match(/\S+\s*/g) || [];
       let index = 0;
 
-      // Everything but an unedited previous draft stays, after the new one.
-      const kept = (draft && before.startsWith(draft) ? before.slice(draft.length) : before).trim();
-      const keptSpan = document.createElement('span');
-      keptSpan.className = 'is-kept';
-      function render() {
-        const sep = kept && streamed && !/\s$/.test(streamed) ? ' ' : '';
-        keptSpan.textContent = sep + kept;
-        textarea.value = streamed + sep + kept;
-      }
-
-      streamed = '';
+      textarea.value = '';
       ink.textContent = '';
-      ink.appendChild(keptSpan);
-      render();
       setReviewCompact(true);
       setState('generating');
       const stop = root.querySelector('[data-action="stop"]');
@@ -4798,8 +4447,7 @@
         schedule(function() {
           clearTimers();
           textarea.value = before;
-          streamed = '';
-          history.pop(); // no draft arrived, so there is nothing to undo
+          if (!keepBefore) history.pop(); // no draft arrived, nothing to undo
           setState('stuck');
           focusField();
         }, STUCK_AFTER_MS);
@@ -4808,53 +4456,62 @@
 
       function tick() {
         if (index >= words.length) {
-          draft = streamed.trimEnd();
-          streamed = '';
           schedule(function() { setState('done'); focusField(); }, reducedMotion.matches ? 0 : SETTLE_MS);
           return;
         }
-        streamed += words[index];
-        addInk(words[index], keptSpan);
-        render();
+        textarea.value += words[index];
+        addInk(words[index]);
         index += 1;
-        // Follow the newest word, not the end of the kept text below it.
-        const lineHeight = parseFloat(getComputedStyle(ink).lineHeight) || 21;
-        ink.scrollTop = Math.max(0, keptSpan.offsetTop - ink.clientHeight + lineHeight * 2);
-        textarea.scrollTop = ink.scrollTop;
+        ink.scrollTop = ink.scrollHeight;
+        textarea.scrollTop = textarea.scrollHeight;
         schedule(tick, 28 + Math.random() * 55);
       }
       // The first words take a moment, as a real model's would.
       schedule(tick, FIRST_WORD_MS);
     }
 
+    // Stopped before the first word puts back the text from before.
     function stop() {
       clearTimers();
-      const changed = streamed.trim() !== '';
-      if (changed) draft = streamed.trimEnd();
-      else { textarea.value = before; history.pop(); } // stopped before the first word
-      streamed = '';
-      setState(changed ? 'stopped' : 'idle');
+      if (!textarea.value) textarea.value = before;
+      const changed = textarea.value !== before;
+      const last = history[history.length - 1];
+      if (!changed && last && last.kind === 'ai' && last.value === before) history.pop();
+      setState(changed ? 'stopped' : (history.some(function(s) { return s.kind === 'ai'; }) ? 'stopped' : 'idle'));
+    }
+
+    function undo() {
+      if (_typewriterTimer) { clearTimeout(_typewriterTimer); _typewriterTimer = null; }
+      const step = history.pop();
+      if (step) {
+        textarea.value = step.value;
+        // A used tag hides itself; undoing its text offers it again.
+        const pill = step.pill && document.getElementById('pill-' + step.pill);
+        if (pill) pill.style.display = '';
+      }
+      // A draft still under the undone step keeps Write again.
+      setState(history.some(function(s) { return s.kind === 'ai'; }) ? 'stopped' : 'idle');
+      focusField();
     }
 
     function handle(action) {
-      if (action === 'generate') generate();
+      if (action === 'generate') generate(state === 'done' || state === 'stopped');
+      else if (action === 'retry') generate(true);
       else if (action === 'stop') { stop(); focusField(); }
       else if (action === 'undo') undo();
     }
 
     return {
       // Entering the step: idle, keeping whatever text is already there.
-      // Undo is not offered in idle, so its history starts over too.
-      reset: function() { els(); clearTimers(); history = []; typing = false; setState('idle', true); },
+      // Its Undo history starts over.
+      reset: function() { els(); clearTimers(); history = []; setState('idle', true); },
       // Leaving the step stops the writing and keeps what was written.
       leave: function() { if (root && isBusy()) stop(); },
-      // A tag is about to append its text: one undo step.
-      // Also refreshes the buttons, so Undo appears with the first tag.
+      // A tag is about to append its text: one Undo step.
       recordTag: function(pill) {
         if (!root || isBusy()) return;
-        record('tag');
-        history[history.length - 1].pill = pill;
-        setState(state);
+        history.push({ value: textarea.value, kind: 'tag', pill: pill });
+        setState(state === 'stuck' ? 'idle' : state);
       }
     };
   })();
@@ -5504,7 +5161,7 @@
     if (note) note.value = '';
   }
 
-  const when = { freq: null, day: null, date: null, days: [], parts: [], time: null, note: false };
+  const when = { freq: null, day: null, date: null, days: [], parts: [], time: null, where: null, note: false };
   // Set by Continue on an incomplete step; the alerts then follow the
   // answers live and go away as each one is filled in.
   let whenShowErrors = false;
@@ -5513,11 +5170,14 @@
       freq: !when.freq,
       date: when.freq === 'onetime' && !when.day,
       days: when.freq === 'regular' && !when.days.length,
+      where: whenAsksWhere() && !when.where,
     };
   }
+  // Pet care also asks where the care happens.
+  function whenAsksWhere() { return selectedServices.has('pet'); }
   function goNextWhen() {
     const errors = whenErrors();
-    if (errors.freq || errors.date || errors.days) {
+    if (errors.freq || errors.date || errors.days || errors.where) {
       whenShowErrors = true;
       renderWhen();
       return;
@@ -5526,7 +5186,7 @@
     goNext();
   }
   function resetWhen() {
-    Object.assign(when, { freq: null, day: null, date: null, days: [], parts: [], time: null, note: false });
+    Object.assign(when, { freq: null, day: null, date: null, days: [], parts: [], time: null, where: null, note: false });
     whenShowErrors = false;
     const note = document.getElementById('when-note-text');
     if (note) note.value = '';
@@ -5550,6 +5210,18 @@
 
   function renderWhen() {
     const screen = document.getElementById('s-frequency');
+    const asksWhere = whenAsksWhere();
+    [['when-hero-title', 'heroTitle'], ['when-hero-sub', 'heroSub']].forEach(function(pair) {
+      const el = document.getElementById(pair[0]);
+      el.dataset.i18n = (asksWhere ? 'when.pet.' : 'frequency.') + pair[1];
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.getElementById('when-where-group').hidden = !asksWhere;
+    screen.querySelectorAll('[data-where]').forEach(function(btn) {
+      const on = btn.dataset.where === when.where;
+      btn.classList.toggle('is-selected', on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
     screen.querySelectorAll('[data-freq]').forEach(function(btn) {
       const on = btn.dataset.freq === when.freq;
       btn.classList.toggle('is-selected', on);
@@ -5588,7 +5260,7 @@
     });
 
     const errors = whenErrors();
-    [['freq', 'when-freq'], ['date', 'when-day'], ['days', 'when-days']].forEach(function(pair) {
+    [['freq', 'when-freq'], ['date', 'when-day'], ['days', 'when-days'], ['where', 'when-where']].forEach(function(pair) {
       const on = whenShowErrors && errors[pair[0]];
       document.getElementById(pair[1] + '-alert').hidden = !on;
       document.getElementById(pair[1] + '-label').classList.toggle('is-error', on);
@@ -5606,6 +5278,10 @@
     when.freq = freq;
     // Not sure has no exact time.
     if (freq === 'notsure') when.time = null;
+    renderWhen();
+  }
+  function setWhenWhere(where) {
+    when.where = where;
     renderWhen();
   }
   function setWhenDay(day) {
@@ -6365,16 +6041,6 @@
       ],
       preSelected: []
     },
-    dogSize: {
-      icon: '/doodles/dog-measure.svg',
-      items: [
-        { key: 'small', icon: '<img src="/doodles/dog-small.svg" class="needs-icon" alt="">' },
-        { key: 'medium', icon: '<img src="/doodles/dog-medium.svg" class="needs-icon" alt="">' },
-        { key: 'large', icon: '<img src="/doodles/dog-large.svg" class="needs-icon" alt="">' },
-        { key: 'huge', icon: '<img src="/doodles/dog-huge.svg" class="needs-icon" alt="">' }
-      ],
-      preSelected: []
-    },
     dogAge: {
       icon: '/doodles/doodle-dog-settings.svg',
       items: [
@@ -6414,23 +6080,11 @@
       ],
       preSelected: ['noPreference']
     },
-    daysTimes: {
-      icon: '/doodles/calendar.svg'
-    },
     gradeLevels: {
       icon: '/doodles/grade-levels-doodle.svg'
     },
     entranceExams: {
       icon: '/doodles/doodle-entrance-exams.svg'
-    },
-    schedule: {
-      icon: '/doodles/tutoring-schedule-doodle.svg',
-      items: [
-        { key: 'morning', icon: '<img src="/doodles/tutoring-morning.svg" class="needs-icon" alt="">' },
-        { key: 'afternoon', icon: '<img src="/doodles/tutoring-afternoon.svg" class="needs-icon" alt="">' },
-        { key: 'evening', icon: '<img src="/doodles/tutoring-evening.svg" class="needs-icon" alt="">' }
-      ],
-      preSelected: []
     },
     teachingStyle: {
       icon: '/doodles/tutoring-teaching-style-doodle.svg',
@@ -6441,9 +6095,6 @@
         { key: 'waldorf', icon: '<img src="/doodles/parenting-waldorf.svg" class="needs-icon" alt="">' }
       ],
       preSelected: []
-    },
-    children: {
-      icon: '/doodles/doodle-children.svg'
     },
     transport: {
       icon: '/doodles/car-and-house.svg',
@@ -6491,17 +6142,9 @@
       ],
       preSelected: []
     },
-    price: {
-      icon: '/doodles/doodle-money.svg',
-      options: ['120 Kč/hod', '140 Kč/hod', '160 Kč/hod', '180 Kč/hod', '200 Kč/hod',
-                '220 Kč/hod', '240 Kč/hod', '260 Kč/hod', '280 Kč/hod', '300 Kč/hod',
-                '320 Kč/hod', '340 Kč/hod', '360 Kč/hod']
-    }
   };
 
   let _currentPill = null;
-  let _childCount = 1;
-  let _childData = []; // [{gender:'girl',age:'y3'}, ...]
   let _dogAgeState = { age: '', extra: false };
   let _dogPersonalityState = {
     traits: [],
@@ -6515,28 +6158,6 @@
   let _typeCareState = [];
   let _gradeLevelsState = [];
   let _entranceExamsState = [];
-  let _scheduleState = { date: '0', slots: [] };
-  let _daysTimesState = {
-    mode: 'notsure',
-    regularText: '',
-    date: '',
-    timeFrom: '16:00',
-    timeTo: '19:00',
-    overnight: false,
-    overnightDateFrom: '',
-    overnightTimeFrom: '20:00',
-    overnightDateTo: '',
-    overnightTimeTo: '07:00',
-    longterm: false
-  };
-
-  function isTutoringChildrenVariant() {
-    return selectedServices.has('tutoring') && !selectedServices.has('babysitting');
-  }
-
-  function getChildrenStrings() {
-    return isTutoringChildrenVariant() ? STRINGS.childrenTutor : STRINGS.children;
-  }
 
   function getPillI18nBase(type) {
     if (type === 'language' && selectedServices.has('tutoring') && !selectedServices.has('babysitting')) {
@@ -6545,14 +6166,10 @@
     if (type === 'needs' && selectedServices.has('tutoring') && !selectedServices.has('babysitting')) {
       return 'review.needsTutor';
     }
-    if (type === 'children' && isTutoringChildrenVariant()) {
-      return 'childrenTutor';
-    }
-    return type === 'children' ? 'children' : 'review.' + type;
+    return 'review.' + type;
   }
 
   function getPillModalTitle(type) {
-    if (type === 'children') return t(getPillI18nBase(type) + '.modalTitle');
     if (type === 'transport') {
       return selectedServices.has('senior') && !selectedServices.has('babysitting')
         ? t('transport.modalTitleSenior')
@@ -6567,87 +6184,11 @@
     return items.slice(0, -1).join(', ') + ' ' + andWord + ' ' + items[items.length - 1];
   }
 
-  function getChildAgeOptions() {
-    var s = getChildrenStrings();
-    var opts = [];
-    if (isTutoringChildrenVariant()) {
-      opts.push({ value: 'u2', label: s.lessThanTwo });
-      for (var ty = 2; ty <= 18; ty++) {
-        opts.push({ value: 'y' + ty, label: ty + ' ' + (ty === 1 ? s.yearSingular : s.yearPlural) });
-      }
-      return opts;
-    }
-    for (var m = 1; m <= 11; m++) {
-      opts.push({ value: 'm' + m, label: m + ' ' + (m === 1 ? s.monthSingular : s.monthPlural) });
-    }
-    for (var y = 1; y <= 18; y++) {
-      var unit = y === 1 ? s.yearSingular : s.yearPlural;
-      opts.push({ value: 'y' + y, label: y + ' ' + unit });
-    }
-    return opts;
-  }
 
-  function formatChildAgeLabel(ageValue) {
-    var s = getChildrenStrings();
-    if (!ageValue) return isTutoringChildrenVariant() ? '8 ' + s.yearPlural : '3 ' + s.yearPlural;
-    if (ageValue === 'u2') return s.lessThanTwo;
-    var num = parseInt(String(ageValue).slice(1), 10);
-    if (String(ageValue).charAt(0) === 'm') return num + ' ' + (num === 1 ? s.monthSingular : s.monthPlural);
-    return num + ' ' + (num === 1 ? s.yearSingular : s.yearPlural);
-  }
 
-  function renderChildrenBody() {
-    var s = getChildrenStrings();
-    var ords = s.childOrdinals || ['1.','2.','3.','4.','5+'];
-    var counts = [1,2,3,4,5];
-    var ageOptions = getChildAgeOptions();
-    var html = '<p class="pm-sublabel">' + s.sectionLabel + '</p>';
-    if (s.helperText) html += '<p class="ch-helper">' + s.helperText + '</p>';
-    html += '<div class="ch-count-row">';
-    counts.forEach(function(n,i) {
-      html += '<button class="ch-count-btn' + (n === _childCount ? ' active' : '') + '" onclick="setChildCount(' + n + ')">' + (n === 5 ? '5+' : n) + '</button>';
-    });
-    html += '</div>';
-    for (var i = 0; i < _childCount; i++) {
-      var d = _childData[i] || {gender:'girl', age:(isTutoringChildrenVariant() ? 'y8' : 'y3')};
-      _childData[i] = d;
-      var ageOpts = ageOptions.map(function(opt) {
-        return '<option value="' + opt.value + '"' + (d.age === opt.value ? ' selected' : '') + '>' + opt.label + '</option>';
-      }).join('');
-      html += '<div class="ch-row">';
-      html += '<div class="ch-row-label"><span>' + (ords[i] || (i+1+'.')) + ' ' + s.childLabel + '</span><span class="ch-age-label">' + (s.ageLabel || '') + '</span></div>';
-      html += '<div class="ch-row-inputs">';
-      html += '<div class="ch-gender-group">';
-      html += '<button class="ch-gender-btn' + (d.gender === 'boy' ? ' active' : '') + '" onclick="setChildGender(' + i + ',\'boy\')">' +
-        '<svg width="18" height="19" viewBox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7.87489 2.5C7.87489 3.13281 8.36707 3.625 8.99989 3.625C9.59754 3.625 10.1249 3.13281 10.1249 2.5C10.1249 1.90234 9.59754 1.375 8.99989 1.375C8.36707 1.375 7.87489 1.90234 7.87489 2.5ZM11.2499 2.5C11.2499 3.30859 10.7929 4.04688 10.1249 4.46875C9.42176 4.85547 8.54285 4.85547 7.87489 4.46875C7.17176 4.04688 6.74989 3.30859 6.74989 2.5C6.74989 1.72656 7.17176 0.988281 7.87489 0.566406C8.54285 0.179688 9.42176 0.179688 10.1249 0.566406C10.7929 0.988281 11.2499 1.72656 11.2499 2.5ZM5.94129 8.72266H5.97645L4.39442 11.2539C4.25379 11.5 3.90223 11.6055 3.62098 11.4297C3.37489 11.2539 3.26942 10.9375 3.4452 10.6562L4.99207 8.125C5.83582 6.71875 7.34754 5.875 8.99989 5.875C10.6171 5.875 12.1288 6.71875 12.9725 8.125L14.5194 10.6562C14.6952 10.9375 14.5897 11.2891 14.3436 11.4297C14.0624 11.6055 13.746 11.5 13.5702 11.2539L12.0233 8.72266C11.953 8.61719 11.8827 8.51172 11.8124 8.40625V17.6875C11.8124 18.0039 11.5311 18.25 11.2499 18.25C10.9335 18.25 10.6874 18.0039 10.6874 17.6875V13.75H7.31239V17.6875C7.31239 18.0039 7.03114 18.25 6.74989 18.25C6.43348 18.25 6.18739 18.0039 6.18739 17.6875V8.40625C6.08192 8.51172 6.0116 8.61719 5.94129 8.72266ZM10.6874 12.625V7.45703C10.16 7.17578 9.59754 7 8.99989 7C8.40223 7 7.80457 7.17578 7.31239 7.45703V12.625H10.6874Z" fill="currentColor"/></svg>' +
-        ' ' + s.boy + '</button>';
-      html += '<button class="ch-gender-btn' + (d.gender === 'girl' ? ' active' : '') + '" onclick="setChildGender(' + i + ',\'girl\')">' +
-        '<svg width="18" height="19" viewBox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 3.625C9.59766 3.625 10.125 3.13281 10.125 2.5C10.125 1.90234 9.59766 1.375 9 1.375C8.36719 1.375 7.875 1.90234 7.875 2.5C7.875 3.13281 8.36719 3.625 9 3.625ZM9 0.25C9.77344 0.25 10.5117 0.707031 10.9336 1.375C11.3203 2.07812 11.3203 2.95703 10.9336 3.625C10.5117 4.32812 9.77344 4.75 9 4.75C8.19141 4.75 7.45312 4.32812 7.03125 3.625C6.64453 2.95703 6.64453 2.07812 7.03125 1.375C7.45312 0.707031 8.19141 0.25 9 0.25ZM6.75 14.3125H5.90625C5.73047 14.3125 5.55469 14.2422 5.44922 14.1016C5.34375 13.9609 5.30859 13.7852 5.34375 13.6094L6.82031 8.19531L4.35938 11.2891C4.18359 11.5352 3.83203 11.5703 3.58594 11.3945C3.33984 11.2188 3.30469 10.832 3.48047 10.6211L6.08203 7.28125C6.75 6.4375 7.73438 5.94531 8.82422 5.91016C8.85938 5.875 8.89453 5.875 8.92969 5.875H9H9.03516C9.07031 5.875 9.10547 5.875 9.17578 5.91016C10.2305 5.94531 11.2148 6.4375 11.8828 7.28125L14.4844 10.6211C14.6953 10.832 14.625 11.2188 14.3789 11.3945C14.1328 11.6055 13.7812 11.5352 13.6055 11.2891L11.1797 8.19531L12.6211 13.6094C12.6562 13.7852 12.6211 13.9609 12.5156 14.1016C12.4102 14.2422 12.2695 14.3125 12.0938 14.3125H11.25V17.6875C11.25 18.0039 10.9688 18.25 10.6875 18.25C10.3711 18.25 10.125 18.0039 10.125 17.6875V14.3125H7.875V17.6875C7.875 18.0039 7.59375 18.25 7.3125 18.25C6.99609 18.25 6.75 18.0039 6.75 17.6875V14.3125ZM8.85938 7.03516C8.50781 7.03516 8.22656 7.28125 8.12109 7.63281L6.60938 13.1875H11.3555L9.84375 7.63281C9.73828 7.28125 9.45703 7.03516 9.10547 7.03516C9.07031 7.03516 9.03516 7 8.96484 7C8.92969 7 8.89453 7 8.85938 7.03516Z" fill="currentColor"/></svg>' +
-        ' ' + s.girl + '</button>';
-      html += '</div>';
-      html += '<div class="ch-age-wrap"><select class="ch-age-select" aria-label="' + (s.ageLabel || s.years) + '" onchange="setChildAge(' + i + ',this.value)">' + ageOpts + '</select></div>';
-      html += '</div></div>';
-    }
-    return html;
-  }
 
-  function setChildCount(n) {
-    _childCount = n;
-    _childData = _childData.slice(0, n);
-    while (_childData.length < n) _childData.push({gender:'girl', age:(isTutoringChildrenVariant() ? 'y8' : 'y3')});
-    document.getElementById('pm-body').innerHTML = renderChildrenBody();
-  }
 
-  function setChildGender(i, g) {
-    if (!_childData[i]) _childData[i] = {gender:'girl', age:(isTutoringChildrenVariant() ? 'y8' : 'y3')};
-    _childData[i].gender = g;
-    document.getElementById('pm-body').innerHTML = renderChildrenBody();
-  }
 
-  function setChildAge(i, v) {
-    if (!_childData[i]) _childData[i] = {gender:'girl', age:(isTutoringChildrenVariant() ? 'y8' : 'y3')};
-    _childData[i].age = v;
-  }
 
   function checkSvg() {
     return '<svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.1401 0.247559C11.4702 0.552246 11.4702 1.08545 11.1401 1.39014L4.64014 7.89014C4.33545 8.22021 3.80225 8.22021 3.49756 7.89014L0.247559 4.64014C-0.0825195 4.33545 -0.0825195 3.80225 0.247559 3.49756C0.552246 3.16748 1.08545 3.16748 1.39014 3.49756L4.08154 6.16357L9.99756 0.247559C10.3022 -0.0825195 10.8354 -0.0825195 11.1401 0.247559Z" fill="white"/></svg>';
@@ -6687,8 +6228,6 @@
       const label = labelStrings[item.key] || item.key;
       const sel = (type === 'dogAge'
         ? _dogAgeState.age === item.key
-        : type === 'schedule'
-          ? _scheduleState.slots.indexOf(item.key) !== -1
         : cfg.preSelected.includes(item.key)) ? ' selected' : '';
       const iconWrapClass = type === 'language' ? 'pm-selector-icon selector-icon--flag' : 'pm-selector-icon';
       const checkClass = (type === 'cleaningSupplies' || type === 'dogAge') ? 'pm-selector-check pm-selector-radio' : 'pm-selector-check';
@@ -6702,13 +6241,6 @@
     }).join('') + '</div>';
   }
 
-  function renderPriceBody() {
-    const opts = PILL_CONFIG.price.options.map(function(o) {
-      return '<option value="' + o + '"' + (o === '150 Kč/hod' ? ' selected' : '') + '>' + o + '</option>';
-    }).join('');
-    return '<p class="pm-sublabel" data-i18n="review.price.label"></p>' +
-      '<select class="form-select" id="pm-price-select">' + opts + '</select>';
-  }
 
   function renderTransportBody() {
     var cfg = PILL_CONFIG.transport;
@@ -6747,65 +6279,6 @@
       '</div>';
   }
 
-  function renderDaysTimesBody() {
-    return '<p class="pm-sublabel">' + t('frequency.sectionLabel') + '</p>' +
-      '<div class="radio-group" id="pm-freq-radios">' +
-        '<div class="radio-opt' + (_daysTimesState.mode === 'notsure' ? ' selected' : '') + '" data-value="notsure" onclick="selectPillFreq(\'notsure\',this)">' +
-          '<div class="radio-circle">' + (_daysTimesState.mode === 'notsure' ? '<div class="radio-dot"></div>' : '') + '</div>' +
-          '<span class="radio-lbl">' + t('frequency.notsure') + '</span>' +
-        '</div>' +
-        '<div class="radio-opt' + (_daysTimesState.mode === 'regularly' ? ' selected' : '') + '" data-value="regularly" onclick="selectPillFreq(\'regularly\',this)">' +
-          '<div class="radio-circle">' + (_daysTimesState.mode === 'regularly' ? '<div class="radio-dot"></div>' : '') + '</div>' +
-          '<span class="radio-lbl">' + t('frequency.regularly') + '</span>' +
-        '</div>' +
-        '<div class="radio-opt' + (_daysTimesState.mode === 'onetime' ? ' selected' : '') + '" data-value="onetime" onclick="selectPillFreq(\'onetime\',this)">' +
-          '<div class="radio-circle">' + (_daysTimesState.mode === 'onetime' ? '<div class="radio-dot"></div>' : '') + '</div>' +
-          '<span class="radio-lbl">' + t('frequency.onetime') + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<div id="pm-freq-regular" style="display:' + (_daysTimesState.mode === 'regularly' ? '' : 'none') + '; padding-top:16px;">' +
-        '<p class="sec-label" style="display:flex;align-items:center;gap:6px;">' +
-          '<span>' + t('frequency.dateLabelRegular') + '</span>' +
-          '<span class="label-optional">' + t('frequency.optional') + '</span>' +
-        '</p>' +
-        '<textarea class="form-textarea" id="pm-freq-textarea" style="margin-top:8px;"></textarea>' +
-      '</div>' +
-      '<div id="pm-freq-onetime" style="display:' + (_daysTimesState.mode === 'onetime' ? '' : 'none') + '; padding-top:16px;">' +
-        '<p class="sec-label" style="display:flex;align-items:center;gap:6px;">' +
-          '<span>' + t('frequency.dateLabel') + '</span>' +
-          '<span class="label-optional">' + t('frequency.optional') + '</span>' +
-          '<button id="pm-overnight-toggle" onclick="togglePillOvernight()" style="margin-left:auto;background:none;border:none;padding:0;cursor:pointer;line-height:0;flex-shrink:0;" title="Overnight booking">' +
-            '<span id="pm-icon-night-wrap" style="display:' + (_daysTimesState.overnight ? 'none' : '') + '"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.125 10.25C2.125 14.6094 5.64062 18.125 10 18.125C11.8281 18.125 13.5508 17.4922 14.8867 16.4375C10.8438 16.332 7.46875 12.957 7.46875 8.84375C7.46875 6.13672 8.875 3.78125 10.9844 2.44531C10.668 2.41016 10.3516 2.375 10 2.375C5.64062 2.375 2.125 5.89062 2.125 10.25ZM1 10.25C1 5.29297 5.04297 1.25 10 1.25C10.668 1.25 11.3359 1.32031 12.0039 1.46094C12.3555 1.56641 12.6016 1.84766 12.6367 2.19922C12.6719 2.55078 12.4961 2.90234 12.1797 3.04297C10.0703 4.09766 8.59375 6.3125 8.59375 8.84375C8.59375 12.5703 11.8633 15.5938 15.5898 15.2773C15.9414 15.2773 16.2578 15.4531 16.4336 15.8047C16.5742 16.1211 16.5039 16.5078 16.2227 16.7539C14.6055 18.3008 12.4258 19.25 10 19.25C5.04297 19.25 1 15.207 1 10.25ZM15.625 5.75V8H17.875C18.1914 8 18.4375 8.24609 18.4375 8.5625C18.4375 8.87891 18.1914 9.125 17.875 9.125H15.625V11.375C15.625 11.6914 15.3789 11.9375 15.0625 11.9375C14.7461 11.9375 14.5 11.6914 14.5 11.375V9.125H12.25C11.9336 9.125 11.6875 8.87891 11.6875 8.5625C11.6875 8.24609 11.9336 8 12.25 8H14.5V5.75C14.5 5.43359 14.7461 5.1875 15.0625 5.1875C15.3789 5.1875 15.625 5.43359 15.625 5.75Z" fill="#8B91A3"/></svg></span>' +
-            '<span id="pm-icon-day-wrap" style="display:' + (_daysTimesState.overnight ? '' : 'none') + '"><svg width="22" height="21" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.375 2.13057L10.6328 3.9587C10.2461 4.20479 9.7539 4.20479 9.36718 3.9587L6.66015 2.13057L5.99218 5.36495C5.88671 5.82198 5.5703 6.13838 5.11327 6.24385L1.8789 6.87667L3.70702 9.61885C3.95312 10.0056 3.95312 10.4978 3.70702 10.8845L1.8789 13.6267L5.11327 14.2595C5.5703 14.3649 5.88671 14.7165 5.99218 15.1384L6.62499 18.3728L8.34765 17.2126C8.31249 17.4235 8.31249 17.6345 8.31249 17.8454C8.31249 18.0915 8.34765 18.3376 8.3828 18.5485L6.90624 19.5329C6.66015 19.7087 6.34374 19.7087 6.1328 19.6032C5.92187 19.4978 5.67577 19.322 5.60546 19.0056L4.90233 15.3845L1.24608 14.6462C0.964835 14.5759 0.753897 14.3649 0.648428 14.1189C0.578116 13.9079 0.54296 13.5915 0.718741 13.3454L2.7578 10.2517L0.718741 7.15792C0.54296 6.91182 0.578116 6.59542 0.648428 6.38448C0.753897 6.17354 0.964835 5.92745 1.24608 5.85713L4.90233 5.15401L5.60546 1.49776C5.67577 1.18135 5.88671 1.00557 6.1328 0.900103C6.34374 0.794634 6.66015 0.794634 6.90624 0.970416L9.99999 3.00948L13.0937 0.970416C13.3398 0.794634 13.6562 0.794634 13.8672 0.900103C14.1133 1.00557 14.3242 1.18135 14.3945 1.49776L15.0976 5.15401L18.7539 5.89229C19.0351 5.92745 19.2461 6.17354 19.3516 6.38448C19.4219 6.59542 19.457 6.91182 19.2812 7.15792L17.2422 10.2517L19 12.9235C18.4375 12.5017 17.7695 12.1853 17.0664 12.0095L16.293 10.8845C16.0469 10.4978 16.0469 10.0056 16.293 9.61885L18.1211 6.87667L14.8867 6.24385C14.4297 6.13838 14.1133 5.82198 14.0078 5.36495L13.375 2.13057ZM9.99999 7.43917C8.45312 7.43917 7.18749 8.70479 7.18749 10.2517C7.18749 11.7985 8.45312 13.0642 9.99999 13.0642C11.5469 13.0642 12.8125 11.7985 12.8125 10.2517C12.8125 8.70479 11.5469 7.43917 9.99999 7.43917ZM9.99999 14.1892C7.8203 14.1892 6.06249 12.4314 6.06249 10.2517C6.06249 8.07198 7.8203 6.31417 9.99999 6.31417C12.1797 6.31417 13.9375 8.07198 13.9375 10.2517C13.9375 12.4314 12.1797 14.1892 9.99999 14.1892ZM16.1875 13.6267C17.5586 13.6267 18.6836 14.611 18.9297 15.8767C18.9648 15.8767 19 15.8767 19 15.8767C20.2305 15.8767 21.25 16.8962 21.25 18.1267C21.25 19.3571 20.2305 20.3767 19 20.3767H12.5312C11.125 20.3767 9.99999 19.2517 9.99999 17.8454C9.99999 16.4392 11.125 15.3142 12.5312 15.3142C12.8828 15.3142 13.2344 15.3845 13.5156 15.5251C13.9023 14.4353 14.957 13.6267 16.1875 13.6267ZM14.5 16.4743C14.5 16.6853 14.3594 16.8962 14.1484 17.0017C13.9375 17.072 13.6914 17.0368 13.5508 16.861C13.2695 16.6149 12.918 16.4392 12.5312 16.4392C11.7578 16.4392 11.125 17.072 11.125 17.8454C11.125 18.6189 11.7578 19.2517 12.5312 19.2517H19C19.6328 19.2517 20.125 18.7595 20.125 18.1267C20.125 17.4939 19.6328 17.0017 19 17.0017C18.8594 17.0017 18.7539 17.0368 18.6133 17.072C18.4375 17.1423 18.2617 17.1071 18.1211 17.0017C17.9453 16.861 17.875 16.6853 17.875 16.5095C17.875 16.4743 17.875 16.4743 17.875 16.4392C17.875 15.4899 17.1367 14.7517 16.1875 14.7517C15.2734 14.7517 14.5 15.4899 14.5 16.4392V16.4743Z" fill="#8B91A3"/></svg></span>' +
-          '</button>' +
-        '</p>' +
-        '<div id="pm-freq-day-mode" style="display:' + (_daysTimesState.overnight ? 'none' : '') + ';">' +
-          '<div class="datetime-row">' +
-            '<div class="dt-cell" style="flex:1.2;"><svg class="dt-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.0625 1.25C6.37891 1.25 6.625 1.49609 6.625 1.8125V3.5H13.375V1.8125C13.375 1.49609 13.6211 1.25 13.9375 1.25C14.2539 1.25 14.5 1.49609 14.5 1.8125V3.5H15.625C16.8555 3.5 17.875 4.51953 17.875 5.75V15.875C17.875 17.1055 16.8555 18.125 15.625 18.125H4.375C3.14453 18.125 2.125 17.1055 2.125 15.875V5.75C2.125 4.51953 3.14453 3.5 4.375 3.5H5.5V1.8125C5.5 1.49609 5.74609 1.25 6.0625 1.25ZM15.625 4.625H4.375C3.74219 4.625 3.25 5.11719 3.25 5.75V6.875H16.75V5.75C16.75 5.11719 16.2578 4.625 15.625 4.625ZM16.75 8H13.375V10.25H16.75V8ZM16.75 11.375H13.375V13.625H16.75V11.375ZM16.75 14.75H13.375V17H15.625C16.2578 17 16.75 16.5078 16.75 15.875V14.75ZM12.25 13.625V11.375H7.75V13.625H12.25ZM7.75 14.75V17H12.25V14.75H7.75ZM6.625 13.625V11.375H3.25V13.625H6.625ZM3.25 14.75V15.875C3.25 16.5078 3.74219 17 4.375 17H6.625V14.75H3.25ZM3.25 10.25H6.625V8H3.25V10.25ZM7.75 10.25H12.25V8H7.75V10.25Z" fill="#8B91A3"/></svg><select class="dt-field dt-select" id="pm-freq-date"></select></div>' +
-            '<div class="dt-cell"><svg class="dt-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.875 10.25C17.875 5.89062 14.3594 2.375 10 2.375C5.64062 2.375 2.125 5.89062 2.125 10.25C2.125 14.6094 5.64062 18.125 10 18.125C14.3594 18.125 17.875 14.6094 17.875 10.25ZM1 10.25C1 5.29297 5.04297 1.25 10 1.25C14.957 1.25 19 5.29297 19 10.25C19 15.207 14.957 19.25 10 19.25C5.04297 19.25 1 15.207 1 10.25ZM9.4375 5.1875C9.4375 4.87109 9.68359 4.625 10 4.625C10.3164 4.625 10.5625 4.87109 10.5625 5.1875V9.93359L13.6914 12.043C13.9375 12.2188 14.0078 12.5703 13.832 12.8164C13.6562 13.0625 13.3398 13.1328 13.0586 12.957L9.68359 10.707C9.54297 10.6016 9.4375 10.4258 9.4375 10.25V5.1875Z" fill="#8B91A3"/></svg><select class="dt-field dt-select" id="pm-freq-time-from"></select></div>' +
-            '<div class="dt-cell"><svg class="dt-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.875 10.25C17.875 5.89062 14.3594 2.375 10 2.375C5.64062 2.375 2.125 5.89062 2.125 10.25C2.125 14.6094 5.64062 18.125 10 18.125C14.3594 18.125 17.875 14.6094 17.875 10.25ZM1 10.25C1 5.29297 5.04297 1.25 10 1.25C14.957 1.25 19 5.29297 19 10.25C19 15.207 14.957 19.25 10 19.25C5.04297 19.25 1 15.207 1 10.25ZM10.5625 5.1875V10.25C10.5625 10.5664 10.3164 10.8125 10 10.8125H6.0625C5.74609 10.8125 5.5 10.5664 5.5 10.25C5.5 9.93359 5.74609 9.6875 6.0625 9.6875H9.4375V5.1875C9.4375 4.87109 9.68359 4.625 10 4.625C10.3164 4.625 10.5625 4.87109 10.5625 5.1875Z" fill="#8B91A3"/></svg><select class="dt-field dt-select" id="pm-freq-time-to"></select></div>' +
-          '</div>' +
-        '</div>' +
-        '<div id="pm-freq-overnight-mode" style="display:' + (_daysTimesState.overnight ? '' : 'none') + ';">' +
-          '<div class="datetime-row" style="margin-bottom:6px;">' +
-            '<div class="dt-cell" style="flex:0 0 52px; justify-content:center; background:#f7f8fa;"><span style="font-size:13px;color:#8b91a3;font-family:\'soleil\',\'Inter\',sans-serif;">od</span></div>' +
-            '<div class="dt-cell" style="flex:1.2;"><svg class="dt-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.0625 1.25C6.37891 1.25 6.625 1.49609 6.625 1.8125V3.5H13.375V1.8125C13.375 1.49609 13.6211 1.25 13.9375 1.25C14.2539 1.25 14.5 1.49609 14.5 1.8125V3.5H15.625C16.8555 3.5 17.875 4.51953 17.875 5.75V15.875C17.875 17.1055 16.8555 18.125 15.625 18.125H4.375C3.14453 18.125 2.125 17.1055 2.125 15.875V5.75C2.125 4.51953 3.14453 3.5 4.375 3.5H5.5V1.8125C5.5 1.49609 5.74609 1.25 6.0625 1.25ZM15.625 4.625H4.375C3.74219 4.625 3.25 5.11719 3.25 5.75V6.875H16.75V5.75C16.75 5.11719 16.2578 4.625 15.625 4.625ZM16.75 8H13.375V10.25H16.75V8ZM16.75 11.375H13.375V13.625H16.75V11.375ZM16.75 14.75H13.375V17H15.625C16.2578 17 16.75 16.5078 16.75 15.875V14.75ZM12.25 13.625V11.375H7.75V13.625H12.25ZM7.75 14.75V17H12.25V14.75H7.75ZM6.625 13.625V11.375H3.25V13.625H6.625ZM3.25 14.75V15.875C3.25 16.5078 3.74219 17 4.375 17H6.625V14.75H3.25ZM3.25 10.25H6.625V8H3.25V10.25ZM7.75 10.25H12.25V8H7.75V10.25Z" fill="#8B91A3"/></svg><select class="dt-field dt-select" id="pm-overnight-date-from"></select></div>' +
-            '<div class="dt-cell"><svg class="dt-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.875 10.25C17.875 5.89062 14.3594 2.375 10 2.375C5.64062 2.375 2.125 5.89062 2.125 10.25C2.125 14.6094 5.64062 18.125 10 18.125C14.3594 18.125 17.875 14.6094 17.875 10.25ZM1 10.25C1 5.29297 5.04297 1.25 10 1.25C14.957 1.25 19 5.29297 19 10.25C19 15.207 14.957 19.25 10 19.25C5.04297 19.25 1 15.207 1 10.25ZM9.4375 5.1875C9.4375 4.87109 9.68359 4.625 10 4.625C10.3164 4.625 10.5625 4.87109 10.5625 5.1875V9.93359L13.6914 12.043C13.9375 12.2188 14.0078 12.5703 13.832 12.8164C13.6562 13.0625 13.3398 13.1328 13.0586 12.957L9.68359 10.707C9.54297 10.6016 9.4375 10.4258 9.4375 10.25V5.1875Z" fill="#8B91A3"/></svg><select class="dt-field dt-select" id="pm-overnight-time-from"></select></div>' +
-          '</div>' +
-          '<div class="datetime-row">' +
-            '<div class="dt-cell" style="flex:0 0 52px; justify-content:center; background:#f7f8fa;"><span style="font-size:13px;color:#8b91a3;font-family:\'soleil\',\'Inter\',sans-serif;">do</span></div>' +
-            '<div class="dt-cell" style="flex:1.2;"><svg class="dt-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.0625 1.25C6.37891 1.25 6.625 1.49609 6.625 1.8125V3.5H13.375V1.8125C13.375 1.49609 13.6211 1.25 13.9375 1.25C14.2539 1.25 14.5 1.49609 14.5 1.8125V3.5H15.625C16.8555 3.5 17.875 4.51953 17.875 5.75V15.875C17.875 17.1055 16.8555 18.125 15.625 18.125H4.375C3.14453 18.125 2.125 17.1055 2.125 15.875V5.75C2.125 4.51953 3.14453 3.5 4.375 3.5H5.5V1.8125C5.5 1.49609 5.74609 1.25 6.0625 1.25ZM15.625 4.625H4.375C3.74219 4.625 3.25 5.11719 3.25 5.75V6.875H16.75V5.75C16.75 5.11719 16.2578 4.625 15.625 4.625ZM16.75 8H13.375V10.25H16.75V8ZM16.75 11.375H13.375V13.625H16.75V11.375ZM16.75 14.75H13.375V17H15.625C16.2578 17 16.75 16.5078 16.75 15.875V14.75ZM12.25 13.625V11.375H7.75V13.625H12.25ZM7.75 14.75V17H12.25V14.75H7.75ZM6.625 13.625V11.375H3.25V13.625H6.625ZM3.25 14.75V15.875C3.25 16.5078 3.74219 17 4.375 17H6.625V14.75H3.25ZM3.25 10.25H6.625V8H3.25V10.25ZM7.75 10.25H12.25V8H7.75V10.25Z" fill="#8B91A3"/></svg><select class="dt-field dt-select" id="pm-overnight-date-to"></select></div>' +
-            '<div class="dt-cell"><svg class="dt-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.875 10.25C17.875 5.89062 14.3594 2.375 10 2.375C5.64062 2.375 2.125 5.89062 2.125 10.25C2.125 14.6094 5.64062 18.125 10 18.125C14.3594 18.125 17.875 14.6094 17.875 10.25ZM1 10.25C1 5.29297 5.04297 1.25 10 1.25C14.957 1.25 19 5.29297 19 10.25C19 15.207 14.957 19.25 10 19.25C5.04297 19.25 1 15.207 1 10.25ZM10.5625 5.1875V10.25C10.5625 10.5664 10.3164 10.8125 10 10.8125H6.0625C5.74609 10.8125 5.5 10.5664 5.5 10.25C5.5 9.93359 5.74609 9.6875 6.0625 9.6875H9.4375V5.1875C9.4375 4.87109 9.68359 4.625 10 4.625C10.3164 4.625 10.5625 4.87109 10.5625 5.1875Z" fill="#8B91A3"/></svg><select class="dt-field dt-select" id="pm-overnight-time-to"></select></div>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="mt14">' +
-        '<div class="check-opt' + (_daysTimesState.longterm ? ' checked' : '') + '" id="pm-longterm" onclick="togglePillLongterm()" style="display:' + (_daysTimesState.mode === 'regularly' ? '' : 'none') + ';">' +
-          '<div class="check-box">' + (_daysTimesState.longterm ? '<svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3 6L8 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') + '</div>' +
-          '<span class="check-lbl">' + t('frequency.longterm') + '</span>' +
-        '</div>' +
-      '</div>';
-  }
 
   function renderDogAgeBody() {
     var extraLabel = '';
@@ -6928,147 +6401,23 @@
     '</div>';
   }
 
-  function renderScheduleBody() {
-    var s = STRINGS.review.schedule;
-    return '<div class="pm-check-section">' +
-      '<p class="pm-check-label">' + s.sectionLabel + '</p>' +
-      '<div class="pm-date-select-wrap">' +
-        '<select class="dt-field dt-select dt-selected" id="pm-schedule-date"></select>' +
-        '<div class="dt-arrows" aria-hidden="true">' +
-          '<svg width="13" height="8" viewBox="0 0 13 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.75 1.5L6.5 6.25L11.25 1.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="pm-check-section">' +
-      '<p class="pm-check-label"><span>' + s.timeLabel + '</span> <span class="label-optional">' + s.optional + '</span></p>' +
-    '</div>' +
-    renderSelectorGrid('schedule');
-  }
 
-  function initDaysTimesModal() {
-    var regularTextarea = document.getElementById('pm-freq-textarea');
-    if (regularTextarea) {
-      regularTextarea.placeholder = t('frequency.datePlaceholder');
-      regularTextarea.value = _daysTimesState.regularText;
-    }
-    var dateSelect = document.getElementById('pm-freq-date');
-    var timeFromSelect = document.getElementById('pm-freq-time-from');
-    var timeToSelect = document.getElementById('pm-freq-time-to');
-    var overnightDateFrom = document.getElementById('pm-overnight-date-from');
-    var overnightTimeFrom = document.getElementById('pm-overnight-time-from');
-    var overnightDateTo = document.getElementById('pm-overnight-date-to');
-    var overnightTimeTo = document.getElementById('pm-overnight-time-to');
 
-    if (dateSelect) {
-      dateSelect.innerHTML = buildDateOptions(0);
-      if (_daysTimesState.date) {
-        dateSelect.value = _daysTimesState.date;
-        dateSelect.classList.add('dt-selected');
-      }
-    }
-    if (timeFromSelect) {
-      timeFromSelect.innerHTML = buildTimeOptions(_daysTimesState.timeFrom);
-      timeFromSelect.value = _daysTimesState.timeFrom;
-      timeFromSelect.classList.add('dt-selected');
-    }
-    if (timeToSelect) {
-      timeToSelect.innerHTML = buildTimeOptions(_daysTimesState.timeTo);
-      timeToSelect.value = _daysTimesState.timeTo;
-      timeToSelect.classList.add('dt-selected');
-    }
-    if (overnightDateFrom) {
-      overnightDateFrom.innerHTML = buildDateOptions(0);
-      if (_daysTimesState.overnightDateFrom) {
-        overnightDateFrom.value = _daysTimesState.overnightDateFrom;
-        overnightDateFrom.classList.add('dt-selected');
-      }
-    }
-    if (overnightTimeFrom) {
-      overnightTimeFrom.innerHTML = buildTimeOptions(_daysTimesState.overnightTimeFrom);
-      overnightTimeFrom.value = _daysTimesState.overnightTimeFrom;
-      overnightTimeFrom.classList.add('dt-selected');
-    }
-    if (overnightDateTo) {
-      overnightDateTo.innerHTML = buildDateOptions(1);
-      if (_daysTimesState.overnightDateTo) {
-        overnightDateTo.value = _daysTimesState.overnightDateTo;
-        overnightDateTo.classList.add('dt-selected');
-      }
-    }
-    if (overnightTimeTo) {
-      overnightTimeTo.innerHTML = buildTimeOptions(_daysTimesState.overnightTimeTo);
-      overnightTimeTo.value = _daysTimesState.overnightTimeTo;
-      overnightTimeTo.classList.add('dt-selected');
-    }
 
-    document.querySelectorAll('#pm-body .dt-select').forEach(function(sel) {
-      sel.addEventListener('change', function() {
-        sel.classList.add('dt-selected');
-      });
-    });
-  }
 
-  function initScheduleModal() {
-    var scheduleSelect = document.getElementById('pm-schedule-date');
-    if (!scheduleSelect) return;
-    scheduleSelect.innerHTML = buildDateOptions(0, 14, true);
-    scheduleSelect.value = _scheduleState.date || '0';
-    scheduleSelect.classList.add('dt-selected');
-    scheduleSelect.addEventListener('change', function() {
-      _scheduleState.date = this.value;
-      this.classList.add('dt-selected');
-    });
-  }
 
-  function selectPillFreq(val, el) {
-    document.querySelectorAll('#pm-freq-radios .radio-opt').forEach(function(r) {
-      r.classList.remove('selected');
-      const dot = r.querySelector('.radio-dot');
-      if (dot) dot.remove();
-    });
-    el.classList.add('selected');
-    const circle = el.querySelector('.radio-circle');
-    if (circle && !circle.querySelector('.radio-dot')) {
-      const dot = document.createElement('div');
-      dot.className = 'radio-dot';
-      circle.appendChild(dot);
-    }
-    document.getElementById('pm-freq-regular').style.display = val === 'regularly' ? '' : 'none';
-    document.getElementById('pm-freq-onetime').style.display = val === 'onetime' ? '' : 'none';
-    document.getElementById('pm-longterm').style.display = val === 'regularly' ? '' : 'none';
-  }
-
-  function togglePillOvernight() {
-    const isOvernight = document.getElementById('pm-freq-overnight-mode').style.display !== 'none';
-    document.getElementById('pm-freq-day-mode').style.display = isOvernight ? '' : 'none';
-    document.getElementById('pm-freq-overnight-mode').style.display = isOvernight ? 'none' : '';
-    document.getElementById('pm-icon-night-wrap').style.display = isOvernight ? '' : 'none';
-    document.getElementById('pm-icon-day-wrap').style.display = isOvernight ? 'none' : '';
-  }
-
-  function togglePillLongterm() {
-    var node = document.getElementById('pm-longterm');
-    node.classList.toggle('checked');
-    node.querySelector('.check-box').innerHTML = node.classList.contains('checked')
-      ? '<svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3 6L8 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      : '';
-  }
 
   function openPillModal(type) {
     _currentPill = type;
     const cfg = PILL_CONFIG[type];
-    const icon = (type === 'children' && isTutoringChildrenVariant())
-      ? '/doodles/doodle-graduation-hat.svg'
-      : (type === 'needs' && selectedServices.has('tutoring') && !selectedServices.has('babysitting'))
+    const icon = (type === 'needs' && selectedServices.has('tutoring') && !selectedServices.has('babysitting'))
         ? '/doodles/tutoring-special-requirements-doodle.svg'
         : cfg.icon;
     document.getElementById('pm-icon').innerHTML = '<img src="' + resolveEmbedAssetPath(icon) + '" width="42" height="42" alt="">';
     document.getElementById('pm-title').textContent = getPillModalTitle(type);
 
     const body = document.getElementById('pm-body');
-    if (type === 'children') {
-      body.innerHTML = renderChildrenBody();
-    } else if (type === 'dogAge') {
+    if (type === 'dogAge') {
       body.innerHTML = renderDogAgeBody();
     } else if (type === 'dogPersonality') {
       body.innerHTML = renderDogPersonalityBody();
@@ -7080,18 +6429,10 @@
       body.innerHTML = renderGradeLevelsBody();
     } else if (type === 'entranceExams') {
       body.innerHTML = renderEntranceExamsBody();
-    } else if (type === 'schedule') {
-      body.innerHTML = renderScheduleBody();
-      initScheduleModal();
-    } else if (type === 'daysTimes') {
-      body.innerHTML = renderDaysTimesBody();
-      initDaysTimesModal();
     } else if (type === 'skillsTalents') {
       body.innerHTML = renderSkillsTalentsBody();
     } else if (type === 'transport') {
       body.innerHTML = renderTransportBody();
-    } else if (type === 'price') {
-      body.innerHTML = renderPriceBody();
     } else {
       const sectionLabelKey = getPillI18nBase(type) + '.sectionLabel';
       const labelText = t(sectionLabelKey);
@@ -7246,12 +6587,6 @@
         }
       }
     }
-    if (_currentPill === 'schedule') {
-      var scheduleKey = el.dataset.key;
-      var scheduleIdx = _scheduleState.slots.indexOf(scheduleKey);
-      if (scheduleIdx === -1) _scheduleState.slots.push(scheduleKey);
-      else _scheduleState.slots.splice(scheduleIdx, 1);
-    }
     el.classList.toggle('selected');
     const chk = el.querySelector('.pm-selector-check');
     if (chk) chk.innerHTML = selectorIndicatorMarkup(_currentPill, el.classList.contains('selected'));
@@ -7345,22 +6680,6 @@
     const ta = document.getElementById('review-text');
     let appendText = '';
 
-    if (_currentPill === 'children') {
-      var s = getChildrenStrings();
-      var descs = [];
-      for (var ci = 0; ci < _childCount; ci++) {
-        var cd = _childData[ci] || {gender:'girl', age:(isTutoringChildrenVariant() ? 'y8' : 'y3')};
-        var ageLabel = formatChildAgeLabel(cd.age);
-        var summaryTpl = cd.gender === 'girl' ? (s.summaryGirl || s.girl.toLowerCase() + ' ({ageLabel})') : (s.summaryBoy || s.boy.toLowerCase() + ' ({ageLabel})');
-        descs.push(summaryTpl.replace('{ageLabel}', ageLabel));
-      }
-      appendText = ' ' + s.appendText.replace('{desc}', joinLocalizedList(descs, s.and || 'and'));
-      var pill = document.getElementById('pill-children');
-      typeAppend(ta, appendText);
-      pill.style.display = 'none';
-      closePillModal();
-      return;
-    }
     if (_currentPill === 'transport') {
       var selectedKeys = Array.from(document.querySelectorAll('#pm-body .pm-check-item.selected')).map(function(el) {
         return el.dataset.transportKey;
@@ -7410,55 +6729,6 @@
           appendText = ' ' + cs.appendNoPreferenceText;
         } else {
           appendText = ' ' + cs.appendText.replace('{provider}', cs[selectedSupplyKey + 'Summary'] || cs[selectedSupplyKey]);
-        }
-      }
-    }
-    if (_currentPill === 'daysTimes') {
-      const selectedModeNode = document.querySelector('#pm-freq-radios .radio-opt.selected');
-      const mode = selectedModeNode ? selectedModeNode.dataset.value : 'notsure';
-      const regularText = document.getElementById('pm-freq-textarea') ? document.getElementById('pm-freq-textarea').value.trim() : '';
-      const overnight = document.getElementById('pm-freq-overnight-mode') && document.getElementById('pm-freq-overnight-mode').style.display !== 'none';
-      const longterm = document.getElementById('pm-longterm') && document.getElementById('pm-longterm').classList.contains('checked');
-      const date = document.getElementById('pm-freq-date') ? document.getElementById('pm-freq-date').value : '';
-      const timeFrom = document.getElementById('pm-freq-time-from') ? document.getElementById('pm-freq-time-from').value : '16:00';
-      const timeTo = document.getElementById('pm-freq-time-to') ? document.getElementById('pm-freq-time-to').value : '19:00';
-      const overnightDateFromVal = document.getElementById('pm-overnight-date-from') ? document.getElementById('pm-overnight-date-from').value : '';
-      const overnightTimeFromVal = document.getElementById('pm-overnight-time-from') ? document.getElementById('pm-overnight-time-from').value : '20:00';
-      const overnightDateToVal = document.getElementById('pm-overnight-date-to') ? document.getElementById('pm-overnight-date-to').value : '';
-      const overnightTimeToVal = document.getElementById('pm-overnight-time-to') ? document.getElementById('pm-overnight-time-to').value : '07:00';
-
-      _daysTimesState = {
-        mode: mode,
-        regularText: regularText,
-        date: date,
-        timeFrom: timeFrom,
-        timeTo: timeTo,
-        overnight: overnight,
-        overnightDateFrom: overnightDateFromVal,
-        overnightTimeFrom: overnightTimeFromVal,
-        overnightDateTo: overnightDateToVal,
-        overnightTimeTo: overnightTimeToVal,
-        longterm: !!longterm
-      };
-
-      const dts = STRINGS.review.daysTimes;
-      if (mode === 'notsure') {
-        appendText = ' ' + dts.appendNotSureText;
-      } else if (mode === 'regularly') {
-        appendText = ' ' + (regularText ? dts.appendRegularWithDetails.replace('{details}', regularText) : dts.appendRegularText);
-        if (longterm) appendText += ' ' + dts.appendLongtermText;
-      } else if (mode === 'onetime') {
-        if (overnight) {
-          appendText = ' ' + dts.appendOneTimeOvernightText
-            .replace('{fromDate}', overnightDateFromVal)
-            .replace('{fromTime}', overnightTimeFromVal)
-            .replace('{toDate}', overnightDateToVal)
-            .replace('{toTime}', overnightTimeToVal);
-        } else {
-          appendText = ' ' + dts.appendOneTimeText
-            .replace('{date}', date)
-            .replace('{fromTime}', timeFrom)
-            .replace('{toTime}', timeTo);
         }
       }
     }
@@ -7518,39 +6788,21 @@
         appendText = ' ' + ees.appendText.replace('{exams}', selectedExams.join(', '));
       }
     }
-    if (_currentPill === 'schedule') {
-      const ss = STRINGS.review.schedule;
-      const dateSelect = document.getElementById('pm-schedule-date');
-      const dateLabel = dateSelect && dateSelect.selectedIndex >= 0 ? dateSelect.options[dateSelect.selectedIndex].text : '';
-      const selectedSlots = ss.items
-        .filter(function(item) { return Array.from(document.querySelectorAll('#pm-body .pm-selector.selected')).some(function(el) { return el.dataset.key === item.key; }); })
-        .map(function(item) { return item.label.toLowerCase(); });
-      appendText = ' ' + (selectedSlots.length > 0 ? ss.appendTextWithTimes : ss.appendText)
-        .replace('{date}', dateLabel || '')
-        .replace('{times}', selectedSlots.join(', '));
-    }
-    if (_currentPill === 'language' || _currentPill === 'needs' || _currentPill === 'specialRequirements' || _currentPill === 'specialOccasions' || _currentPill === 'parentingStyle' || _currentPill === 'teachingStyle' || _currentPill === 'extraTasks' || _currentPill === 'dogSize') {
+    if (_currentPill === 'language' || _currentPill === 'needs' || _currentPill === 'specialRequirements' || _currentPill === 'specialOccasions' || _currentPill === 'parentingStyle' || _currentPill === 'teachingStyle' || _currentPill === 'extraTasks') {
       const selected = Array.from(document.querySelectorAll('#pm-body .pm-selector.selected'))
         .map(function(el) { return el.dataset.label; });
       if (selected.length > 0) {
         const tpl = t(getPillI18nBase(_currentPill) + '.appendText');
         const key = _currentPill === 'language'
           ? '{langs}'
-          : (_currentPill === 'dogSize'
-            ? '{sizes}'
           : (_currentPill === 'specialRequirements'
             ? '{requirements}'
           : (_currentPill === 'specialOccasions'
             ? '{occasions}'
             : (_currentPill === 'parentingStyle' || _currentPill === 'teachingStyle'
               ? '{styles}'
-              : (_currentPill === 'extraTasks' ? '{tasks}' : '{needs}')))));
+              : (_currentPill === 'extraTasks' ? '{tasks}' : '{needs}'))));
         appendText = ' ' + tpl.replace(key, selected.join(', '));
-      }
-    } else if (_currentPill === 'price') {
-      const sel = document.getElementById('pm-price-select');
-      if (sel && sel.value) {
-        appendText = ' ' + t('review.price.appendText').replace('{price}', sel.value);
       }
     }
 
@@ -7647,33 +6899,7 @@
   applyStrings();
   replaceFooterChevronIcons();
   // Populate date selects with next 14 days
-  const DAY_NAMES = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
-  const DAY_NAMES_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  function buildDateOptions(selectedOffset, totalDays, verboseEnglish) {
-    const count = typeof totalDays === 'number' ? totalDays : 14;
-    const opts = [];
-    for (let i = 0; i < count; i++) {
-      const d = new Date();
-      d.setDate(d.getDate() + i);
-      const label = verboseEnglish
-        ? d.getDate() + '.' + (d.getMonth() + 1) + '. (' + DAY_NAMES_EN[d.getDay()] + ')'
-        : DAY_NAMES[d.getDay()] + ' ' + d.getDate() + '. ' + (d.getMonth() + 1) + '.';
-      opts.push(`<option value="${i}"${i === selectedOffset ? ' selected' : ''}>${label}</option>`);
-    }
-    return opts.join('');
-  }
 
-  function buildTimeOptions(defaultTime) {
-    const opts = [];
-    for (let h = 6; h <= 24; h++) {
-      for (let m = 0; m < 60; m += 30) {
-        if (h === 24 && m > 0) break;
-        const label = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
-        opts.push(`<option${label === defaultTime ? ' selected' : ''}>${label}</option>`);
-      }
-    }
-    return opts.join('');
-  }
 
   document.querySelectorAll('.dt-select').forEach(sel => {
     sel.addEventListener('change', () => sel.classList.add('dt-selected'));

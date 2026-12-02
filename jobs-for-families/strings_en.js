@@ -123,18 +123,6 @@
     "error": "Please choose an option",
     "notePlaceholder": "Anything else to describe your care specifics..."
   },
-  "frequencyPet": {
-    "heroTitle": "When and where?",
-    "heroSub": "💡 Tap the purple tags to add more details:",
-    "howOftenLabel": "How often do you need help?",
-    "notSureYet": "not sure yet",
-    "onetime": "One-time (e.g. during holidays)",
-    "regularly": "regularly",
-    "whereLabel": "Where do you need the care?",
-    "atMyHome": "At my home",
-    "atSitterHome": "At the sitter's home",
-    "dontCare": "I don't mind"
-  },
   "frequency": {
     "heroTitle": "When and how often?",
     "heroSub": "This helps sitters see if they’re free when you need them.",
@@ -184,6 +172,7 @@
   },
   "when": {
     "howOften": "How often do you need help?",
+    "pet": {"heroTitle": "When and where?", "heroSub": "Include any final details for the job post.", "whereLabel": "Where do you need help?", "where": {"home": "At my home", "sitter": "At sitter's home", "notsure": "Not sure yet"}, "error": "Please choose an option"},
     "errors": {"freq": "Please select one of the options above", "date": "Please specify date", "days": "Please specify days"},
     "freq": {
       "onetime": "One-time",
