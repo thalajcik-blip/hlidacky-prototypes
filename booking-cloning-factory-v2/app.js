@@ -521,7 +521,7 @@
   // ---------- date sheet: "Select booking dates" ----------
   // 'many': toggle any number of days (from the single-day form or the
   // list). 'one': pick the start or end of a several-days booking. Two
-  // views: a week strip (default) and month blocks with "Show more weeks".
+  // views: month blocks with "Show more weeks" (default) and a week strip.
 
   const sheet = $('[data-sheet]');
   const sheetTitle = $('[data-sheet-title]');
@@ -539,7 +539,7 @@
   let dateTarget = 'start'; // 'one' mode: 'start' | 'end'
   let opener = null;
   let selected = new Set();
-  let view = 'week';
+  let view = 'month'; // the sheet opens on the month blocks
   let anchor = null; // Monday of the week under the strip's centre
   let weeksStart = null; // month view: Monday of the first shown week
   let weekCount = INITIAL_WEEKS;
