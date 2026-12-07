@@ -27,7 +27,12 @@
           <header class="nav-bar">
             <button class="nav-bar__back" type="button" aria-label="Back"><i class="fa-light fa-chevron-left" aria-hidden="true"></i></button>
             <span class="nav-bar__title">New booking</span>
-            <span aria-hidden="true"></span>
+            <div class="nav-bar__end">
+              <!-- Prototype only: opens the settings on phones, where the notes are hidden. -->
+              <button class="settings-pill" type="button" data-settings-pill aria-haspopup="dialog" aria-label="Prototype settings">
+                <i class="fa-regular fa-gear" aria-hidden="true"></i><span>Settings</span>
+              </button>
+            </div>
           </header>
 
           <div class="booking" data-booking>
@@ -254,6 +259,21 @@
       </div>
 
       <aside class="notes">
+        <section class="notes__card" aria-labelledby="settings-title">
+          <h2 id="settings-title">Prototype settings</h2>
+          <p>What Jolana's calendar holds, and so which conflict sheets show up when you send.</p>
+          <label class="setting">
+            <input type="checkbox" name="d-hours" data-setting="hours" role="switch">
+            <span class="setting__switch" aria-hidden="true"></span>
+            <span class="setting__text"><strong>Usual hours conflicts</strong><small>Mon–Wed and Fri 14:00–19:00, Thu 14:00–17:00, no weekends. Off: every time works.</small></span>
+          </label>
+          <label class="setting">
+            <input type="checkbox" name="d-timeoff" data-setting="timeOff" role="switch">
+            <span class="setting__switch" aria-hidden="true"></span>
+            <span class="setting__text"><strong>Time off conflicts</strong><small>Away 15–19 December. Off: every date works.</small></span>
+          </label>
+        </section>
+
         <section class="notes__card">
           <h2>What to try</h2>
           <ul>
@@ -262,7 +282,7 @@
             <li><strong>Tap the date</strong> or <strong>+ Add more dates</strong> for <em>Select booking dates</em>: month blocks with <em>Show more weeks</em>, or <em>Show weekly view</em> for a week strip. Tap days to pick several; tap a weekday heading in the month view to pick every one of them.</li>
             <li><strong>Two or more dates</strong> are listed in the form, each with <em>Edit time</em> and <em>×</em>. <em>Add more</em> reopens the calendar; <em>Remove all</em> keeps the first date.</li>
             <li><strong>Overnight:</strong> set <em>To</em> before <em>From</em> (22:00 → 08:00) and it's marked <em>next day</em>.</li>
-            <li><strong>Before sending</strong>, every date is checked against Jolana's week. Her usual hours: Mon–Wed and Fri 14:00–19:00, Thu 14:00–17:00, no weekends. Time off: 15–19 December.
+            <li><strong>Before sending</strong>, every date is checked against Jolana's week. Her usual hours: Mon–Wed and Fri 14:00–19:00, Thu 14:00–17:00, no weekends. Time off: 15–19 December. Turn either off in <em>Prototype settings</em> (on phones: <em>Settings</em> in the top bar).
               <ul>
                 <li>one date outside her hours (a Thursday, a Saturday, or 20:00 on) → <em>usually not available</em>, with <em>Change time</em>;</li>
                 <li>one date in her time off → <em>away on this date</em>, with <em>Change date</em>;</li>
@@ -275,6 +295,26 @@
       </aside>
     </div>
   </main>
+
+  <!-- Prototype only: the same settings for phones, opened from the pill. -->
+  <dialog class="settings-dialog" data-settings-dialog aria-labelledby="settings-dialog-title">
+    <form method="dialog" class="settings-dialog__card">
+      <div class="settings-dialog__head">
+        <h2 id="settings-dialog-title">Prototype settings</h2>
+        <button class="settings-dialog__close" value="cancel" aria-label="Close"><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <label class="setting">
+        <input type="checkbox" name="m-hours" data-setting="hours" role="switch">
+        <span class="setting__switch" aria-hidden="true"></span>
+        <span class="setting__text"><strong>Usual hours conflicts</strong><small>Mon–Wed and Fri 14:00–19:00, Thu 14:00–17:00, no weekends. Off: every time works.</small></span>
+      </label>
+      <label class="setting">
+        <input type="checkbox" name="m-timeoff" data-setting="timeOff" role="switch">
+        <span class="setting__switch" aria-hidden="true"></span>
+        <span class="setting__text"><strong>Time off conflicts</strong><small>Away 15–19 December. Off: every date works.</small></span>
+      </label>
+    </form>
+  </dialog>
 
   <script src="./app.js"></script>
 </body>

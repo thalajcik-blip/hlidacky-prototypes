@@ -105,9 +105,15 @@
   // ---------- availability ----------
   // 'ok' | 'hours' (outside her usual hours) | 'away' (her time off).
 
-  const isAway = (d) => d >= SITTER.timeOff[0] && d <= SITTER.timeOff[1];
+  // Prototype settings: which of her conflicts exist at all. On by
+  // default; ?hours=off and/or ?timeoff=off in the URL turn them off.
+  const params = new URLSearchParams(location.search);
+  const settings = { hours: params.get('hours') !== 'off', timeOff: params.get('timeoff') !== 'off' };
+
+  const isAway = (d) => settings.timeOff && d >= SITTER.timeOff[0] && d <= SITTER.timeOff[1];
   function issueOf(it) {
     if (isAway(it.date)) return 'away';
+    if (!settings.hours) return 'ok';
     const hours = SITTER.hours[it.date.getDay()];
     if (!hours || itemOvernight(it)) return 'hours';
     return toMinutes(it.start) >= toMinutes(hours[0]) && toMinutes(it.end) <= toMinutes(hours[1]) ? 'ok' : 'hours';
@@ -1127,5 +1133,28 @@
   backdrop.addEventListener('click', closeTopSheet);
   screen.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTopSheet(); });
 
+  // ---------- prototype settings ----------
+  // The page card (desktop) and the pill + dialog (phones) share the
+  // switches; they stay in sync and in the URL, so a link keeps them.
+
+  const settingInputs = [...document.querySelectorAll('[data-setting]')];
+  const settingsDialog = $('[data-settings-dialog]');
+
+  function syncSettings() {
+    settingInputs.forEach((input) => { input.checked = settings[input.dataset.setting]; });
+    const url = new URL(location.href);
+    if (settings.hours) url.searchParams.delete('hours'); else url.searchParams.set('hours', 'off');
+    if (settings.timeOff) url.searchParams.delete('timeoff'); else url.searchParams.set('timeoff', 'off');
+    history.replaceState(null, '', url);
+  }
+  settingInputs.forEach((input) => input.addEventListener('change', () => {
+    settings[input.dataset.setting] = input.checked;
+    syncSettings();
+    if (listed()) renderList(); // conflict marks after "Review dates"
+  }));
+  $('[data-settings-pill]').addEventListener('click', () => settingsDialog.showModal());
+  settingsDialog.addEventListener('click', (e) => { if (e.target === settingsDialog) settingsDialog.close(); });
+
+  syncSettings();
   resetForm();
 })();
