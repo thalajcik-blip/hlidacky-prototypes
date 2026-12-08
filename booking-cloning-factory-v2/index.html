@@ -13,7 +13,7 @@
   <main class="page">
     <header class="page__head">
       <h1>Booking Cloning Factory 2.0</h1>
-      <p>Repeat a past booking with the same sitter, aligned with the New booking flow: one date or many, each with its own time, and a check against the sitter's usual hours and time off before anything is sent. Designed in <a href="https://www.figma.com/design/raUmcbNHC2LHYY50eHOuy1/Bookings?node-id=5540-100789">Bookings · Repeat booking – cloning factory v2</a>; builds on <a href="/recurrent-bookings/?variant=3">Recurrent bookings, Variant 3</a>.</p>
+      <p>Repeat a past booking with the same sitter and services, aligned with the New booking flow: one date or many, each with its own time, and a check against the sitter's usual hours and time off before anything is sent. Designed in <a href="https://www.figma.com/design/raUmcbNHC2LHYY50eHOuy1/Bookings?node-id=5540-100789">Bookings · Repeat booking – cloning factory v2</a>; builds on <a href="/recurrent-bookings/?variant=3">Recurrent bookings, Variant 3</a>.</p>
     </header>
 
     <div class="layout">
@@ -38,12 +38,12 @@
           <div class="booking" data-booking>
             <section class="booking__hero">
               <span class="avatar">
-                <img src="./assets/avatar-jolana.jpg" alt="" width="32" height="32">
-                <img class="avatar__badge" src="./assets/verified-shield.svg" alt="" width="16" height="16">
+                <img src="./assets/avatar-jolana.jpg" alt="" width="48" height="48">
+                <img class="avatar__badge" src="./assets/verified-shield.svg" alt="" width="20" height="20">
               </span>
               <h2>Repeat booking with<br>Jolana Novotná</h2>
-              <div class="hero-services" data-hero-services role="img"></div>
-              <button class="edit-link" type="button" data-edit-services>Edit services</button>
+              <p>unique insurance and secure payments</p>
+              <img class="booking__protect" src="./assets/protect-logo.svg" alt="Hlídačky Protect" width="127" height="23">
             </section>
 
             <section class="booking__section when-section" data-when data-time-host>
@@ -173,24 +173,6 @@
 
           <div class="sheet-backdrop" data-backdrop hidden></div>
 
-          <!-- Bottom sheet: edit services -->
-          <section class="sheet services-sheet" data-services-sheet role="dialog" aria-modal="true" aria-labelledby="services-title" hidden>
-            <div class="sheet__grip" data-services-grip><span class="sheet__handle"></span></div>
-            <div class="sheet__body">
-              <h2 class="sheet__title" id="services-title">Edit booking services</h2>
-              <h3 class="services-label" id="services-label">Services</h3>
-              <div class="tiles" role="group" aria-labelledby="services-label">
-                <label class="tile" title="Babysitting"><input type="checkbox" value="babysitting" aria-label="Babysitting"><i class="fa-light fa-child-reaching" aria-hidden="true"></i></label>
-                <label class="tile" title="Cleaning"><input type="checkbox" value="cleaning" aria-label="Cleaning"><i class="fa-light fa-broom" aria-hidden="true"></i></label>
-                <label class="tile" title="Pet care"><input type="checkbox" value="pets" aria-label="Pet care"><i class="fa-light fa-paw" aria-hidden="true"></i></label>
-                <label class="tile" title="Senior care"><input type="checkbox" value="senior" aria-label="Senior care"><i class="fa-light fa-person-walking-with-cane" aria-hidden="true"></i></label>
-                <label class="tile" title="Tutoring"><input type="checkbox" value="tutoring" aria-label="Tutoring"><i class="fa-light fa-user-graduate" aria-hidden="true"></i></label>
-              </div>
-              <p class="services-error" data-services-error role="alert" hidden><i class="fa-regular fa-circle-exclamation" aria-hidden="true"></i>Please choose at least one option</p>
-              <button class="cta cta--sheet" type="button" data-services-confirm>Confirm</button>
-            </div>
-          </section>
-
           <!-- Bottom sheet: edit one listed booking's times. Comes before
                the date sheet, which can open on top of it. -->
           <section class="sheet edit-sheet" data-edit-sheet role="dialog" aria-modal="true" aria-labelledby="edit-title" hidden>
@@ -278,7 +260,6 @@
           <h2>What to try</h2>
           <ul>
             <li><strong>The form opens as a copy</strong> of Jolana's last booking (Wed 16:00–19:00), on the next Wednesday. The demo's today is Mon 7. 12. 2026.</li>
-            <li><strong>Edit services</strong> opens a sheet with the service tiles. <em>Confirm</em> with none picked shows <em>Please choose at least one option</em>.</li>
             <li><strong>Tap the date</strong> or <strong>+ Add more dates</strong> for <em>Select booking dates</em>: month blocks with <em>Show more weeks</em>, or <em>Show weekly view</em> for a week strip. Tap days to pick several; tap a weekday heading in the month view to pick every one of them.</li>
             <li><strong>Two or more dates</strong> are listed in the form, each with <em>Edit time</em> and <em>×</em>. <em>Add more</em> reopens the calendar; <em>Remove all</em> keeps the first date.</li>
             <li><strong>Overnight:</strong> set <em>To</em> before <em>From</em> (22:00 → 08:00) and it's marked <em>next day</em>.</li>

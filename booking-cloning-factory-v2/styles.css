@@ -132,25 +132,6 @@ button { font: inherit; color: inherit; }
 
 .icon-button { border: 0; background: none; padding: 0; color: var(--gray-500); font-size: 20px; cursor: pointer; }
 
-/* Icon-only service tiles */
-.tiles { display: flex; gap: 12px; }
-.tile {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border: 1px solid var(--gray-400);
-  border-radius: 4px;
-  color: var(--gray-800);
-  font-size: 22px;
-  cursor: pointer;
-  transition: border-color .15s ease, color .15s ease;
-}
-.tile input { position: absolute; opacity: 0; pointer-events: none; }
-/* Each service has its own accent (--accent, set per service below). */
-.tile:has(input:checked) { border-color: var(--accent, var(--pink-400)); color: var(--accent, var(--pink-400)); }
-.tile:has(input:checked) i { --fa-style: 900; }
-.tile:has(input:focus-visible) { outline: 2px solid var(--pink-400); outline-offset: 2px; }
 
 
 /* ---------- When: shared field ---------- */
@@ -992,64 +973,15 @@ body[data-listed] .when-section > .when { display: none; }
    Booking cloning factory 2.0 additions (Figma 5540:100789)
    ====================================================================== */
 
-/* Hero: "Repeat booking with Jolana", her services, Edit services */
-.booking__hero { padding: 16px 20px; gap: 2px; }
-.booking__hero h2 { margin: 6px 0 0; font-size: 20px; font-weight: 450; line-height: 1.4; letter-spacing: -0.2px; }
-.avatar { width: 32px; height: 32px; }
+/* Hero, per Figma 5582:9555: 48px avatar, title, the insurance line and
+   the Hlídačky Protect logo. The booking's services carry over unchanged. */
+.booking__hero { padding: 8px 20px 16px; gap: 4px; }
+.booking__hero h2 { margin: 0; font-size: 20px; font-weight: 450; line-height: 1.4; letter-spacing: -0.2px; }
+.booking__hero p { max-height: none; padding-bottom: 4px; color: var(--gray-800); font-size: 12px; font-weight: 350; line-height: 1.5; letter-spacing: -0.16px; }
+.booking__protect { width: 126.7px; height: 22.8px; max-height: none; margin: 0; }
+.avatar { width: 48px; height: 48px; }
 .avatar > img:first-child { border-width: 1px; box-shadow: 0 4px 8px -4px rgba(42, 53, 57, .2); }
-.avatar__badge { right: -6px; bottom: -2px; width: 16px; height: 16px; }
-.hero-services { display: flex; gap: 2px; padding-top: 4px; min-height: 22px; }
-.hero-services i { width: 18px; font-size: 16px; line-height: 18px; text-align: center; }
-.edit-link {
-  border: 0;
-  background: none;
-  padding: 0;
-  color: var(--gray-600);
-  font-size: 14px;
-  line-height: 1.4;
-  text-decoration: underline;
-  text-decoration-color: var(--gray-400);
-  text-underline-offset: 3px;
-  opacity: .8;
-  cursor: pointer;
-}
-.edit-link:hover { opacity: 1; }
-.edit-link:focus-visible { outline: 2px solid #6aafff; outline-offset: 2px; border-radius: 4px; }
-
-/* Service colours, as on the hero (pink babysitting, violet tutoring) */
-/* Service accents (Hlídačky colour tokens), on the hero icons and the
-   picked tiles in Edit booking services. */
-:root {
-  --teal-500: #00bd79;
-  --cyan-500: #00b8d8;
-  --orange-500: #ed7000;
-  --violet-500: #a533ff;
-}
-.svc-babysitting, .tile:has(input[value="babysitting"]) { --accent: var(--pink-400); }
-.svc-cleaning, .tile:has(input[value="cleaning"]) { --accent: var(--cyan-500); }
-.svc-pets, .tile:has(input[value="pets"]) { --accent: var(--teal-500); }
-.svc-senior, .tile:has(input[value="senior"]) { --accent: var(--orange-500); }
-.svc-tutoring, .tile:has(input[value="tutoring"]) { --accent: var(--violet-500); }
-.hero-services i { color: var(--accent); }
-.tile:has(input:focus-visible) { outline-color: var(--accent, var(--pink-400)); }
-
-/* Services sheet */
-.services-label { margin: 0 0 12px; font-size: 18px; font-weight: 600; }
-.services-error {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 12px 0 0;
-  padding: 12px;
-  border: 1px solid #ffb3bd;
-  border-radius: 4px;
-  background: #ffe9ec;
-  color: var(--gray-800);
-  font-size: 14px;
-}
-.services-error i { color: #ea2323; }
-.services-error[hidden] { display: none; }
-.services-sheet .cta--sheet { margin-top: 56px; }
+.avatar__badge { right: -4px; bottom: 0; width: 20px; height: 20px; }
 
 /* Price, now without the total underneath */
 .booking__section:has(.price) { padding-bottom: 16px; }

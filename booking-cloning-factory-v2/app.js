@@ -46,15 +46,9 @@
     timeOff: [day(2026, 11, 15), day(2026, 11, 19)], // 15–19 December
   };
   // The booking being cloned: Wed 2.12., 16:00–19:00, babysitting + tutoring.
-  const CLONE = { date: day(2026, 11, 2), start: '16:00', end: '19:00', services: ['babysitting', 'tutoring'] };
+  // Its services carry over as they were; they can't be changed here.
+  const CLONE = { date: day(2026, 11, 2), start: '16:00', end: '19:00' };
 
-  const SERVICES = {
-    babysitting: { name: 'Babysitting', icon: 'fa-child-reaching' },
-    cleaning: { name: 'Cleaning', icon: 'fa-broom' },
-    pets: { name: 'Pet care', icon: 'fa-paw' },
-    senior: { name: 'Senior care', icon: 'fa-person-walking-with-cane' },
-    tutoring: { name: 'Tutoring', icon: 'fa-user-graduate' },
-  };
 
   // ---------- state ----------
 
@@ -65,7 +59,6 @@
     endDate: null, // multi mode only
     endTime: CLONE.end,
     items: [], // two or more dates: [{ date, start, end }], sorted
-    services: new Set(CLONE.services),
     showIssues: false, // after "Review dates": conflicts marked in the list
   };
   const listed = () => state.mode === 'single' && state.items.length >= 2;
@@ -140,17 +133,6 @@
 
   function setText(sel, text) { $$(sel).forEach((el) => { el.textContent = text; }); }
 
-  function renderServices() {
-    const hero = $('[data-hero-services]');
-    const picked = Object.keys(SERVICES).filter((s) => state.services.has(s));
-    hero.replaceChildren(...picked.map((s) => {
-      const i = document.createElement('i');
-      i.className = `fa-solid ${SERVICES[s].icon} svc-${s}`;
-      i.setAttribute('aria-hidden', 'true');
-      return i;
-    }));
-    hero.setAttribute('aria-label', `Services: ${picked.map((s) => SERVICES[s].name).join(', ')}`);
-  }
 
   // The CTA says what gets sent.
   function setSendLabel() {
@@ -201,7 +183,6 @@
     addDatesLink.hidden = isListed;
     if (isListed) renderList();
 
-    renderServices();
     setSendLabel();
     requestAnimationFrame(updateFooterEdge);
   }
@@ -920,38 +901,6 @@
   });
   editSave.addEventListener('click', () => closeEdit({ apply: true }));
 
-  // ---------- services sheet ----------
-  // Confirm with nothing picked shows the error instead of closing.
-
-  const servicesSheet = $('[data-services-sheet]');
-  const serviceInputs = [...servicesSheet.querySelectorAll('.tile input')];
-  const servicesError = $('[data-services-error]');
-  const editServicesBtn = $('[data-edit-services]');
-
-  function openServices() {
-    closeTimePicker({ refocus: false });
-    serviceInputs.forEach((input) => { input.checked = state.services.has(input.value); });
-    servicesError.hidden = true;
-    showSheet(servicesSheet);
-    (serviceInputs.find((i) => i.checked) || serviceInputs[0]).focus({ preventScroll: true, focusVisible: false });
-  }
-  function closeServices({ apply = false } = {}) {
-    if (servicesSheet.hidden) return;
-    if (apply) {
-      const picked = serviceInputs.filter((i) => i.checked).map((i) => i.value);
-      if (!picked.length) { servicesError.hidden = false; return; }
-      state.services = new Set(picked);
-      renderServices();
-    }
-    hideSheet(servicesSheet);
-    editServicesBtn.focus({ preventScroll: true, focusVisible: false });
-  }
-  serviceInputs.forEach((input) => input.addEventListener('change', () => {
-    if (serviceInputs.some((i) => i.checked)) servicesError.hidden = true;
-  }));
-  editServicesBtn.addEventListener('click', openServices);
-  $('[data-services-confirm]').addEventListener('click', () => closeServices({ apply: true }));
-
   // ---------- pre-submission conflict check ----------
   // a) one date outside her usual hours, b) one date in her time off,
   // c) several dates, any of them with a conflict. No conflict: send.
@@ -1112,7 +1061,7 @@
     const next = addDays(today, ((CLONE.date.getDay() - today.getDay() + 7) % 7) || 7);
     Object.assign(state, {
       mode: 'single', startDate: next, endDate: next, startTime: CLONE.start, endTime: CLONE.end,
-      items: [], services: new Set(CLONE.services), showIssues: false,
+      items: [], showIssues: false,
     });
     keptItems = [];
     renderForm();
@@ -1123,12 +1072,10 @@
   function closeTopSheet() {
     if (isOpen(sheet)) { closeSheet(); return; }
     if (isOpen(conflictSheet)) { closeConflict(); sendBtn.focus({ preventScroll: true, focusVisible: false }); return; }
-    if (isOpen(servicesSheet)) { closeServices(); return; }
     closeEdit();
   }
   draggable(sheet, $('[data-grip]'), () => closeSheet());
   draggable(editSheet, $('[data-edit-grip]'), () => closeEdit());
-  draggable(servicesSheet, $('[data-services-grip]'), () => closeServices());
   draggable(conflictSheet, $('[data-conflict-grip]'), () => closeConflict());
   backdrop.addEventListener('click', closeTopSheet);
   screen.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTopSheet(); });
