@@ -310,17 +310,21 @@ body[data-mode="multi"] [data-only="single"] { display: none !important; }
   cursor: pointer;
   transition: background-color .12s ease, color .12s ease;
 }
-.mcell.is-weekend { background: #feecee; }
+.mcell.is-weekend { background: #edebff; }
 .mcell:hover { background: var(--gray-100); }
-.mcell.is-weekend:hover { background: #fde0e4; }
+.mcell.is-weekend:hover { background: #e2deff; }
 /* Past days */
 .mcell.is-past { color: var(--gray-600); font-weight: 300; }
 .mcell--blank { cursor: default; }
 .mcell--blank,
 .mcell--blank:hover { background: transparent; }
 /* Today: a thin pink frame and a tag on the top edge, picked or not */
-.mcell.is-today { box-shadow: inset 0 0 0 1px #ffd5da; background: #fff; font-weight: 700; }
-.mcell.is-today.is-weekend { background: #feecee; }
+.mcell.is-today { box-shadow: inset 0 0 0 1px #ff9ba7; background: #fff; font-weight: 700; }
+.mcell.is-today.is-weekend { background: #edebff; }
+/* Booked (Figma "Monthdate Select Item", is booked=true): a grey frame and
+   a Booked tag; still pickable, since she can take another time that day. */
+.mcell.has-booking:not(.is-today) { box-shadow: inset 0 0 0 1px var(--gray-300); font-weight: 700; }
+.mcell.has-booking.is-past { font-weight: 300; }
 .mcell__today {
   position: absolute;
   top: -5px;
@@ -1003,22 +1007,31 @@ body[data-listed] .when-section > .when { display: none; }
 }
 .issue-pill i { font-size: 11px; }
 .issue-pill.issue-pill--ok { background: #eff9ef; color: #0ba825; }
-.issue-pill.issue-pill--hours { background: #fff1e5; color: #e8590c; }
-.issue-pill.issue-pill--away { background: #ffe9ec; color: #ea2323; }
+.issue-pill.issue-pill--ok i { color: #22bf1e; }
+.issue-pill.issue-pill--hours { background: #fff1e5; color: #ed7000; }
+.issue-pill.issue-pill--away { background: #feecee; color: #e6213a; }
 
 /* Conflict sheet (pre-submission) */
-.conflict-head { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; }
-.conflict-head .sheet__title { margin: 0; font-size: 24px; line-height: 1.32; letter-spacing: -0.2px; }
+.conflict-head { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0 16px; }
+.conflict-head .sheet__title { margin: 0; padding-top: 4px; font-size: 24px; line-height: 1.32; letter-spacing: -0.2px; }
 .doodle { position: relative; flex: 0 0 42px; width: 42px; height: 42px; overflow: hidden; }
 .doodle img { position: absolute; display: block; max-width: none; }
-.conflict-text { margin: 0; font-size: 16px; line-height: 1.5; }
-.conflict-text strong { font-weight: 600; }
-.conflict-list { margin: 12px 0 0; padding: 0; list-style: none; }
-.conflict-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; }
+.conflict-text { margin: 0; color: #4a5a61; font-size: 16px; font-weight: 300; line-height: 1.5; letter-spacing: -0.24px; }
+.conflict-text strong { font-weight: 700; }
+/* Figma "booking item": bordered card(s), date + times left, pill right */
+.conflict-card,
+.conflict-list { border: 1px solid var(--gray-300); border-radius: 8px; }
+.conflict-card { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 8px 12px; }
+.conflict-card__text { display: flex; flex: 1; flex-direction: column; min-width: 0; padding-left: 2px; }
+.conflict-card__caption { color: #fd8b25; font-size: 12px; line-height: 1.5; letter-spacing: -0.16px; }
+.conflict-card strong,
+.conflict-list strong { display: block; color: #2a3539; font-size: 16px; font-weight: 400; line-height: 1.5; letter-spacing: -0.24px; }
+.conflict-card .times,
+.conflict-list span.times { color: var(--gray-600); font-size: 12px; line-height: 1.5; letter-spacing: -0.16px; font-variant-numeric: tabular-nums; }
+.conflict-list { margin: 0; padding: 2px 12px; list-style: none; }
+.conflict-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 6px 2px; }
 .conflict-list li + li { border-top: 1px solid var(--gray-300); }
-.conflict-list strong { display: block; font-size: 16px; font-weight: 400; line-height: 1.5; }
-.conflict-list span.times { color: var(--gray-600); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
-.conflict-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.conflict-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 .btn-secondary {
   width: 100%;
   min-height: 52px;
@@ -1041,7 +1054,21 @@ body[data-listed] .when-section > .when { display: none; }
 /* Past days can't be picked */
 .mcell:disabled { color: var(--gray-400); cursor: default; }
 .mcell:disabled:hover { background: transparent; }
-.mcell.is-weekend:disabled, .mcell.is-weekend:disabled:hover { background: #fdf3f4; }
+.mcell.is-weekend:disabled, .mcell.is-weekend:disabled:hover { background: #edebff; }
+.mcell.is-past:disabled { color: var(--gray-600); }
+/* The Today / Booked tag: pink, grey while the request is pending */
+.mcell .mcell__today { color: #f96073; }
+.mcell.is-pending .mcell__today { color: var(--gray-600); }
+
+/* Week strip: a day already booked with her */
+.day.has-booking:not(.is-today):not(.is-selected) .day__band { background: var(--gray-200); color: #f96073; }
+
+/* Under the calendar: picked days that already have a booking (Alert legacy) */
+.cal-alert { display: flex; gap: 6px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid #ff8282; border-radius: 4px; background: #ffe8e8; }
+.cal-alert[hidden] { display: none; }
+.cal-alert i { flex: 0 0 20px; color: #f96073; font-size: 14px; line-height: 20px; text-align: center; }
+.cal-alert p { margin: 0; color: #2a3539; font-size: 14px; line-height: 1.4; letter-spacing: -0.32px; }
+.cal-alert strong { font-weight: 700; }
 span.mcal__dow { display: flex; align-items: center; justify-content: center; cursor: default; }
 
 /* ---------- prototype settings (desktop card + phone dialog) ---------- */

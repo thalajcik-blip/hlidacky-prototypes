@@ -33,6 +33,8 @@
   const key = (d) => d.getTime();
   const label = (d) => `${DOW_SHORT[d.getDay()]} ${short(d)}`;
   const longDate = (d) => `${DOW_LONG[d.getDay()]} ${d.getDate()}. ${d.getMonth() + 1}.`;
+  const gridDate = (d) => `${DOW_SHORT[d.getDay()]} ${d.getDate()}. ${d.getMonth() + 1}.`;
+  const dash = (x) => `${x.start}–${x.end}`;
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
   // ---------- demo data ----------
@@ -48,6 +50,13 @@
   // The booking being cloned: Wed 2.12., 16:00–19:00, babysitting + tutoring.
   // Its services carry over as they were; they can't be changed here.
   const CLONE = { date: day(2026, 11, 2), start: '16:00', end: '19:00' };
+  // What the parent already has with her: the cloned booking, one more
+  // confirmed booking and a request she hasn't answered yet.
+  const BOOKINGS = [
+    { date: CLONE.date, start: CLONE.start, end: CLONE.end, status: 'confirmed' },
+    { date: day(2026, 11, 10), start: '15:00', end: '18:00', status: 'confirmed' },
+    { date: day(2026, 11, 14), start: '16:00', end: '19:00', status: 'pending' },
+  ];
 
 
   // ---------- state ----------
@@ -96,15 +105,32 @@
   const itemPrice = (it) => Math.round((itemMinutes(it) / 60) * Number(rateSelect.value));
 
   // ---------- availability ----------
-  // 'ok' | 'hours' (outside her usual hours) | 'away' (her time off).
+  // Her usual hours, her time off and what's already booked with her.
 
   // Prototype settings: which of her conflicts exist at all. On by
   // default; ?hours=off and/or ?timeoff=off in the URL turn them off.
   const params = new URLSearchParams(location.search);
-  const settings = { hours: params.get('hours') !== 'off', timeOff: params.get('timeoff') !== 'off' };
+  const settings = {
+    hours: params.get('hours') !== 'off',
+    timeOff: params.get('timeoff') !== 'off',
+    bookings: params.get('bookings') !== 'off',
+  };
 
   const isAway = (d) => settings.timeOff && d >= SITTER.timeOff[0] && d <= SITTER.timeOff[1];
+  const bookingOn = (d) => (settings.bookings ? BOOKINGS.find((b) => sameDay(b.date, d)) : null);
+  // Same day and the times overlap (an overnight end counts as midnight+).
+  const span = (x) => [toMinutes(x.start), toMinutes(x.end) + (itemOvernight(x) ? 1440 : 0)];
+  function overlapping(it) {
+    const b = bookingOn(it.date);
+    if (!b) return null;
+    const [a1, a2] = span(it);
+    const [b1, b2] = span(b);
+    return a1 < b2 && b1 < a2 ? b : null;
+  }
+  // 'booked' | 'pending' (overlaps a booking or request) | 'away' | 'hours' | 'ok'
   function issueOf(it) {
+    const b = overlapping(it);
+    if (b) return b.status === 'pending' ? 'pending' : 'booked';
     if (isAway(it.date)) return 'away';
     if (!settings.hours) return 'ok';
     const hours = SITTER.hours[it.date.getDay()];
@@ -112,9 +138,12 @@
     return toMinutes(it.start) >= toMinutes(hours[0]) && toMinutes(it.end) <= toMinutes(hours[1]) ? 'ok' : 'hours';
   }
   const ISSUE_PILL = {
-    ok: { cls: 'ok', icon: 'fa-check', text: 'Works' },
+    ok: { cls: 'ok', icon: 'fa-check', text: 'Available' },
     hours: { cls: 'hours', icon: 'fa-clock', text: 'Outside usual hours' },
     away: { cls: 'away', icon: 'fa-calendar-xmark', text: `${SITTER.first} is away` },
+    booked: { cls: 'away', icon: 'fa-calendar-check', text: 'Already booked' },
+    pending: { cls: 'hours', icon: 'fa-clock', text: 'Request pending' },
+    confirmed: { cls: 'ok', icon: 'fa-check', text: 'Booking confirmed' },
   };
   function issuePill(issue) {
     const p = ISSUE_PILL[issue];
@@ -562,11 +591,12 @@
     btn.type = 'button';
     btn.className = 'day';
     btn.classList.toggle('is-today', sameDay(d, today));
+    btn.classList.toggle('has-booking', !!bookingOn(d));
     btn.disabled = isBlocked(d);
     btn.setAttribute('aria-label', `${dayName(d)}${btn.disabled ? ', not available' : ''}`);
     btn.dataset.time = String(key(d));
     btn.innerHTML = `
-      <span class="day__band">${sameDay(d, today) ? 'Today' : '–––'}</span>
+      <span class="day__band">${sameDay(d, today) ? 'Today' : bookingOn(d) ? 'Booked' : '–––'}</span>
       <span class="day__month">${MONTHS[d.getMonth()].slice(0, 3)}</span>
       <span class="day__num">${d.getDate()}</span>
       <span class="day__dow">${DOW_SHORT[d.getDay()]}</span>`;
@@ -716,8 +746,13 @@
           btn.classList.toggle('is-today', sameDay(d, today));
           btn.classList.toggle('is-past', d < today);
           btn.classList.toggle('is-weekend', i >= 5);
-          btn.setAttribute('aria-label', `${dayName(d)}${btn.disabled ? ', not available' : ''}`);
-          btn.innerHTML = `${sameDay(d, today) ? '<span class="mcell__today">Today</span>' : ''}${d.getDate()}`;
+          btn.setAttribute('aria-label', `${dayName(d)}${bookingOn(d) ? ', already booked' : ''}${btn.disabled ? ', not available' : ''}`);
+          // Today wins the tag; otherwise a day she's booked (pending: grey).
+          const booking = bookingOn(d);
+          btn.classList.toggle('has-booking', !!booking);
+          btn.classList.toggle('is-pending', booking?.status === 'pending');
+          const tag = sameDay(d, today) ? 'Today' : booking ? 'Booked' : '';
+          btn.innerHTML = `${tag ? `<span class="mcell__today">${tag}</span>` : ''}${d.getDate()}`;
           btn.addEventListener('click', () => tap(d));
           week.append(btn);
         }
@@ -754,6 +789,7 @@
     });
     const dates = selectedDates();
     const n = dates.length;
+    renderBookedAlert(dates);
     const main = $('[data-use-main]');
     const sub = $('[data-use-sub]');
     if (pickMode === 'one') {
@@ -770,6 +806,25 @@
       main.textContent = listed() ? `Keep ${state.items.length} dates` : `Keep ${label(state.startDate)}`;
       sub.textContent = 'No dates picked';
     }
+  }
+
+  // Under the calendar: the picked days that already have a booking with
+  // her. She can still take another one, at a different time.
+  const bookedAlert = $('[data-booked-alert]');
+  function renderBookedAlert(dates) {
+    const hits = dates.map(bookingOn).filter(Boolean);
+    bookedAlert.hidden = !hits.length;
+    if (!hits.length) return;
+    const who = SITTER.first;
+    let html;
+    if (hits.length === 1) {
+      const [b] = hits;
+      html = `You already have ${b.status === 'pending' ? 'a pending booking invitation' : 'a booking'} with ${who} on <strong>${gridDate(b.date)}, ${dash(b)}.</strong> You can add another one at a different time.`;
+    } else {
+      const names = hits.map((b) => `<strong>${gridDate(b.date)}</strong>`);
+      html = `You already have bookings with ${who} on ${names.slice(0, -1).join(', ')} and ${names.at(-1)} You can add more at a different time.`;
+    }
+    bookedAlert.querySelector('[data-booked-alert-text]').innerHTML = html;
   }
 
   function setView(v) {
@@ -903,7 +958,8 @@
 
   // ---------- pre-submission conflict check ----------
   // a) one date outside her usual hours, b) one date in her time off,
-  // c) several dates, any of them with a conflict. No conflict: send.
+  // c) several dates, any of them with a conflict, d) one date that
+  // overlaps a booking or request she already has. No conflict: send.
 
   const conflictSheet = $('[data-conflict-sheet]');
   const conflictBody = $('[data-conflict-body]');
@@ -914,6 +970,7 @@
   const DOODLES = {
     hours: [['hours-2', '17.87% 9.74% 19.62% 13.27%'], ['hours-3', '17.94% 13.51% 12.31% 16.26%'], ['hours-1', '5.76% 7.93% 7.83% 8.71%', '-1.13% -1.17%']],
     away: [['away-2', '18.06% 9.94% 19.45% 13.08%'], ['away-3', '17.2% 14.17% 16.67% 13.75%'], ['away-1', '7.73% 7.24% 8.8% 8.61%', '-1.17% -1.16%']],
+    booked: [['booked-2', '18.81% 12.06% 18.32% 11.56%'], ['booked-1', '9.16% 10.47% 10.77% 15.01%', '-1.21% -1.3%']],
     dates: [['dates-2', '17.04% 9.25% 18% 9.24%'], ['dates-3', '17.83% 9.75% 15.42% 16.83%'], ['dates-1', '6.35% 6.43% 5.49% 5.31%', '-1.1%']],
   };
   // Each layer sits at its inset; Layer 1 bleeds 1% past its box.
@@ -947,44 +1004,74 @@
     return 'ok';
   }
 
+
+  // One booking in a bordered card: an orange caption, the date, the
+  // times and a status pill (the Figma "booking item").
+  function bookingCard(caption, it, issue) {
+    const card = document.createElement('div');
+    card.className = 'conflict-card';
+    card.innerHTML = '<span class="conflict-card__text"><span class="conflict-card__caption"></span><strong></strong><span class="times"></span></span>';
+    card.querySelector('.conflict-card__caption').textContent = caption;
+    const days = it.endDate && !sameDay(it.endDate, it.date);
+    card.querySelector('strong').textContent = days ? `${label(it.date)} – ${label(it.endDate)}` : longDate(it.date);
+    card.querySelector('.times').textContent = days ? dash(it) : itemTimes(it);
+    card.append(issuePill(issue));
+    return card;
+  }
+
   function openConflict(items) {
     const issues = items.map((it) => (it.endDate ? spanIssue(it) : issueOf(it)));
     if (issues.every((x) => x === 'ok')) { send(items); return; }
     closeTimePicker({ refocus: false });
     const title = $('[data-conflict-title]');
     const p = (html) => { const el = document.createElement('p'); el.className = 'conflict-text'; el.innerHTML = html; return el; };
+    const only = items.length === 1 ? items[0] : null;
+    const timeField = '.when [data-time-field="start"]';
+    const dateField = state.mode === 'multi' ? '.span [data-date-field="start"]' : '.when [data-date-field="start"]';
 
-    if (items.length === 1 && issues[0] === 'away') {
+    if (only && (issues[0] === 'booked' || issues[0] === 'pending')) {
+      // d) It overlaps a booking (or a request) she already has.
+      const b = overlapping(only);
+      const pending = b.status === 'pending';
+      renderDoodle('booked');
+      title.textContent = pending
+        ? `You already have a booking request with ${SITTER.first} at this time`
+        : `You already have a booking with ${SITTER.first} at this time`;
+      conflictBody.replaceChildren(
+        p(`This booking <strong>(${dash(only)})</strong> overlaps with the ${pending ? 'request you already sent' : 'one you already have'} on <strong>${longDate(b.date)}</strong> She’ll most likely decline it.`),
+        bookingCard(pending ? 'Your pending request' : 'Your existing booking', b, pending ? 'pending' : 'confirmed'),
+      );
+      conflictFix.textContent = 'Change time';
+      conflictFixAction = () => $(timeField).click();
+    } else if (only && issues[0] === 'away') {
+      // b) Her time off.
       renderDoodle('away');
       title.textContent = `${SITTER.first} is away on this date`;
-      conflictBody.replaceChildren(p(`She has marked <strong>${timeOffLabel(true)}</strong> as time off, so she’ll most likely decline this booking.`));
+      conflictBody.replaceChildren(
+        p(`${SITTER.first} has marked <strong>${timeOffLabel(true)}</strong> as time off, so she’ll most likely decline this booking.`),
+        bookingCard('Your suggested date & time', only, 'away'),
+      );
       conflictFix.textContent = 'Change date';
-      conflictFixAction = () => $(state.mode === 'multi' ? '.span [data-date-field="start"]' : '.when [data-date-field="start"]').click();
-    } else if (items.length === 1) {
-      const d = items[0].date;
+      conflictFixAction = () => $(dateField).click();
+    } else if (only) {
+      // a) Outside her usual hours.
+      const d = only.date;
       const h = hoursText(d);
       renderDoodle('hours');
       title.textContent = `${SITTER.first} is usually not available at this time`;
-      conflictBody.replaceChildren(p(h
-        ? `Her regular hours on ${DOW_LONG[d.getDay()]}s are <strong>${h}.</strong> Bookings outside these hours are often declined.`
-        : `She doesn’t usually work on <strong>${DOW_LONG[d.getDay()]}s.</strong> Bookings outside her usual days are often declined.`));
+      conflictBody.replaceChildren(
+        p(h
+          ? `${SITTER.first}’s regular hours on ${DOW_LONG[d.getDay()]}s are <strong>${h}.</strong> Bookings outside these hours are often declined.`
+          : `${SITTER.first} doesn’t usually work on <strong>${DOW_LONG[d.getDay()]}s.</strong> Bookings outside her usual days are often declined.`),
+        bookingCard('Your suggested date & time', only, 'hours'),
+      );
       // On a day she doesn't work, no time fixes it: offer the date.
       conflictFix.textContent = h ? 'Change time' : 'Change date';
-      conflictFixAction = () => $(h ? '.when [data-time-field="start"]' : '.when [data-date-field="start"]').click();
+      conflictFixAction = () => $(h ? timeField : '.when [data-date-field="start"]').click();
     } else {
+      // c) Several dates: every one listed with its status.
       renderDoodle('dates');
       title.textContent = `Some dates & times may not work for ${SITTER.first}`;
-      // One line per weekday with an hours conflict, then the time off.
-      const lines = [];
-      const seen = new Set();
-      items.forEach((it, i) => {
-        const dow = it.date.getDay();
-        if (issues[i] !== 'hours' || seen.has(dow)) return;
-        seen.add(dow);
-        const h = hoursText(it.date);
-        lines.push(h ? `– Her usual hours on ${DOW_SHORT[dow]}: <strong>${h}</strong>` : `– She doesn’t usually work on <strong>${DOW_SHORT[dow]}</strong>`);
-      });
-      if (issues.includes('away')) lines.push(`– Time off: <strong>${timeOffLabel(false)}</strong>`);
       const list = document.createElement('ul');
       list.className = 'conflict-list';
       list.replaceChildren(...items.map((it, i) => {
@@ -995,7 +1082,7 @@
         li.append(issuePill(issues[i]));
         return li;
       }));
-      conflictBody.replaceChildren(p(lines.join('<br>')), list);
+      conflictBody.replaceChildren(list);
       conflictFix.textContent = 'Review dates';
       conflictFixAction = () => {
         state.showIssues = true;
@@ -1092,12 +1179,14 @@
     const url = new URL(location.href);
     if (settings.hours) url.searchParams.delete('hours'); else url.searchParams.set('hours', 'off');
     if (settings.timeOff) url.searchParams.delete('timeoff'); else url.searchParams.set('timeoff', 'off');
+    if (settings.bookings) url.searchParams.delete('bookings'); else url.searchParams.set('bookings', 'off');
     history.replaceState(null, '', url);
   }
   settingInputs.forEach((input) => input.addEventListener('change', () => {
     settings[input.dataset.setting] = input.checked;
     syncSettings();
     if (listed()) renderList(); // conflict marks after "Review dates"
+    if (!sheet.hidden) setView(view); // Booked tags in an open date sheet
   }));
   $('[data-settings-pill]').addEventListener('click', () => settingsDialog.showModal());
   settingsDialog.addEventListener('click', (e) => { if (e.target === settingsDialog) settingsDialog.close(); });
