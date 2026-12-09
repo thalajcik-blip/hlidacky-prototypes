@@ -194,23 +194,14 @@
             </div>
           </section>
 
-          <!-- Bottom sheet: select booking dates (week strip or month blocks) -->
+          <!-- Bottom sheet: select booking dates (month blocks) -->
           <section class="sheet" data-sheet role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
             <div class="sheet__grip" data-grip><span class="sheet__handle"></span></div>
             <div class="sheet__body" data-sheet-body>
               <h2 class="sheet__title" id="sheet-title" data-sheet-title>Select booking dates</h2>
 
-              <div class="cal-nav" data-week-nav>
-                <button class="cal-nav__btn" type="button" data-prev aria-label="Previous week"><i class="fa-regular fa-arrow-left" aria-hidden="true"></i></button>
-                <span class="cal-nav__label" data-period aria-live="polite"></span>
-                <button class="cal-nav__btn" type="button" data-next aria-label="Next week"><i class="fa-regular fa-arrow-right" aria-hidden="true"></i></button>
-              </div>
-              <div class="week" data-week role="group" aria-label="Days"></div>
-
-              <div class="mcal" data-mcal hidden></div>
-              <button class="view-toggle" type="button" data-more-weeks hidden>Show more weeks</button>
-
-              <button class="view-toggle" type="button" data-toggle-view>Show monthly view</button>
+              <div class="mcal" data-mcal></div>
+              <button class="view-toggle" type="button" data-more-weeks>Show more weeks</button>
 
               <div class="cal-alert" data-booked-alert role="status" hidden>
                 <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
@@ -270,7 +261,7 @@
           <h2>What to try</h2>
           <ul>
             <li><strong>The form opens as a copy</strong> of Jolana's last booking (Wed 16:00–19:00), on the next Wednesday. The demo's today is Mon 7. 12. 2026.</li>
-            <li><strong>Tap the date</strong> or <strong>+ Add more dates</strong> for <em>Select booking dates</em>: month blocks with <em>Show more weeks</em>, or <em>Show weekly view</em> for a week strip. Tap days to pick several; tap a weekday heading in the month view to pick every one of them. Weekends are lavender; days already booked with Jolana carry a <em>Booked</em> tag (grey while the request is pending), and picking one shows a note under the calendar.</li>
+            <li><strong>Tap the date</strong> or <strong>+ Add more dates</strong> for <em>Select booking dates</em>: month blocks with <em>Show more weeks</em>. Tap days to pick several; tap a weekday heading in the month view to pick every one of them. Weekends are lavender; days already booked with Jolana carry a <em>Booked</em> tag (grey while the request is pending), and picking one shows a note under the calendar.</li>
             <li><strong>Two or more dates</strong> are listed in the form, each with <em>Edit time</em> and <em>×</em>. <em>Add more</em> reopens the calendar; <em>Remove all</em> keeps the first date.</li>
             <li><strong>Overnight:</strong> set <em>To</em> before <em>From</em> (22:00 → 08:00) and it's marked <em>next day</em>.</li>
             <li><strong>Before sending</strong>, every date is checked against Jolana's week. Her usual hours: Mon–Wed and Fri 14:00–19:00, Thu 14:00–17:00, no weekends. Time off: 15–19 December. Already booked: Thu 10. 12. 15:00–18:00; request pending: Mon 14. 12. 16:00–19:00. Turn any of them off in <em>Prototype settings</em> (on phones: <em>Settings</em> in the top bar).

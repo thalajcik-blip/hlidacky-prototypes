@@ -1049,7 +1049,7 @@ body[data-listed] .when-section > .when { display: none; }
 .conflict-actions .cta { min-height: 52px; }
 
 /* Parts the date sheet hides per view */
-.cal-nav[hidden], .mcal[hidden], .view-toggle[hidden] { display: none; }
+.view-toggle[hidden] { display: none; }
 .cta[data-use] { min-height: 56px; padding-bottom: 5px; }
 /* Past days can't be picked */
 .mcell:disabled { color: var(--gray-400); cursor: default; }
@@ -1059,9 +1059,6 @@ body[data-listed] .when-section > .when { display: none; }
 /* The Today / Booked tag: pink, grey while the request is pending */
 .mcell .mcell__today { color: #f96073; }
 .mcell.is-pending .mcell__today { color: var(--gray-600); }
-
-/* Week strip: a day already booked with her */
-.day.has-booking:not(.is-today):not(.is-selected) .day__band { background: var(--gray-200); color: #f96073; }
 
 /* Under the calendar: picked days that already have a booking (Alert legacy) */
 .cal-alert { display: flex; gap: 6px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid #ff8282; border-radius: 4px; background: #ffe8e8; }

@@ -5,7 +5,7 @@
 // every date is checked against the sitter's usual hours and time off.
 //
 // Forked from /recurrent-bookings/ (app.js + v5.js, Variant 3): the time
-// picker, the week strip, the month blocks, the sheets and the edit sheet
+// picker, the month blocks, the sheets and the edit sheet
 // come from there. All dates are local midnights; times are "HH:MM".
 
 (() => {
@@ -536,17 +536,13 @@
 
   // ---------- date sheet: "Select booking dates" ----------
   // 'many': toggle any number of days (from the single-day form or the
-  // list). 'one': pick the start or end of a several-days booking. Two
-  // views: month blocks with "Show more weeks" (default) and a week strip.
+  // list). 'one': pick the start or end of a several-days booking. Month
+  // blocks only, with "Show more weeks" (no week strip in this flow).
 
   const sheet = $('[data-sheet]');
   const sheetTitle = $('[data-sheet-title]');
-  const weekNav = $('[data-week-nav]');
-  const weekEl = $('[data-week]');
   const mcalEl = $('[data-mcal]');
-  const periodEl = $('[data-period]');
   const moreWeeksBtn = $('[data-more-weeks]');
-  const toggleBtn = $('[data-toggle-view]');
   const useBtn = $('[data-use]');
 
   const INITIAL_WEEKS = 5;
@@ -555,8 +551,6 @@
   let dateTarget = 'start'; // 'one' mode: 'start' | 'end'
   let opener = null;
   let selected = new Set();
-  let view = 'month'; // the sheet opens on the month blocks
-  let anchor = null; // Monday of the week under the strip's centre
   let weeksStart = null; // month view: Monday of the first shown week
   let weekCount = INITIAL_WEEKS;
   let shown = []; // month view: the tappable days
@@ -572,126 +566,6 @@
     else selected.add(key(d));
     updateSelection();
   }
-
-  // Week strip, rendered STRIP_WEEKS either side and grown near the ends.
-  const STRIP_WEEKS = 8;
-  const EDGE_WEEKS = 2;
-  let stripStart = null;
-  let stripEnd = null;
-  let navLock = null;
-
-  function periodLabel() {
-    const end = addDays(anchor, 6);
-    if (anchor.getMonth() === end.getMonth()) return `${MONTHS[anchor.getMonth()]} ${anchor.getDate()}–${end.getDate()}`;
-    return `${MONTHS[anchor.getMonth()].slice(0, 3)} ${anchor.getDate()} – ${MONTHS[end.getMonth()].slice(0, 3)} ${end.getDate()}`;
-  }
-
-  function dayCard(d) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'day';
-    btn.classList.toggle('is-today', sameDay(d, today));
-    btn.classList.toggle('has-booking', !!bookingOn(d));
-    btn.disabled = isBlocked(d);
-    btn.setAttribute('aria-label', `${dayName(d)}${btn.disabled ? ', not available' : ''}`);
-    btn.dataset.time = String(key(d));
-    btn.innerHTML = `
-      <span class="day__band">${sameDay(d, today) ? 'Today' : bookingOn(d) ? 'Booked' : '–––'}</span>
-      <span class="day__month">${MONTHS[d.getMonth()].slice(0, 3)}</span>
-      <span class="day__num">${d.getDate()}</span>
-      <span class="day__dow">${DOW_SHORT[d.getDay()]}</span>`;
-    btn.addEventListener('click', () => tap(d));
-    return btn;
-  }
-  function dayCards(from, to) {
-    const cards = [];
-    for (let d = from; d <= to; d = addDays(d, 1)) cards.push(dayCard(d));
-    return cards;
-  }
-  function renderWeek() {
-    stripStart = addDays(anchor, -7 * STRIP_WEEKS);
-    stripEnd = addDays(anchor, 7 * STRIP_WEEKS + 6);
-    weekEl.replaceChildren(...dayCards(stripStart, stripEnd));
-  }
-  const inStrip = (d) => !!stripStart && d >= stripStart && d <= stripEnd;
-  function cardStep() {
-    const first = weekEl.firstElementChild;
-    return first ? first.offsetWidth + parseFloat(getComputedStyle(weekEl).columnGap || 0) : 64;
-  }
-  function extendStrip() {
-    const edge = cardStep() * 7 * EDGE_WEEKS;
-    if (weekEl.scrollLeft < edge) {
-      const from = addDays(stripStart, -7 * STRIP_WEEKS);
-      const ref = weekEl.firstElementChild;
-      const onScreen = ref.offsetLeft - weekEl.scrollLeft;
-      weekEl.prepend(...dayCards(from, addDays(stripStart, -1)));
-      stripStart = from;
-      weekEl.scrollLeft = ref.offsetLeft - onScreen;
-      updateSelection();
-    }
-    if (weekEl.scrollLeft + weekEl.clientWidth > weekEl.scrollWidth - edge) {
-      const to = addDays(stripEnd, 7 * STRIP_WEEKS);
-      weekEl.append(...dayCards(addDays(stripEnd, 1), to));
-      stripEnd = to;
-      updateSelection();
-    }
-  }
-  function centreDay() {
-    const mid = weekEl.scrollLeft + weekEl.clientWidth / 2;
-    const step = cardStep();
-    const first = weekEl.firstElementChild;
-    if (!first) return anchor;
-    const firstLeft = first.offsetLeft - weekEl.offsetLeft;
-    return addDays(stripStart, Math.max(0, Math.floor((mid - firstLeft + (step - first.offsetWidth) / 2) / step)));
-  }
-  function syncWeekLabel() {
-    const monday = mondayOf(centreDay());
-    if (sameDay(monday, anchor)) return;
-    anchor = monday;
-    periodEl.textContent = periodLabel();
-  }
-  function scrollStripTo(d, { centreOn = d, smooth = true } = {}) {
-    if (!inStrip(addDays(d, -7 * EDGE_WEEKS)) || !inStrip(addDays(d, 7 * EDGE_WEEKS))) {
-      anchor = mondayOf(d);
-      renderWeek();
-      updateSelection();
-      smooth = false;
-    }
-    anchor = mondayOf(d);
-    periodEl.textContent = periodLabel();
-    const target = weekEl.querySelector(`[data-time="${key(centreOn)}"]`);
-    if (!target) return;
-    const left = target.offsetLeft - weekEl.offsetLeft - (weekEl.clientWidth - target.offsetWidth) / 2;
-    if (Math.abs(weekEl.scrollLeft - left) < 1) return;
-    clearTimeout(navLock);
-    navLock = setTimeout(() => { navLock = null; }, 700);
-    weekEl.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
-  }
-  // Opens with today as the first whole card (a sliver of yesterday
-  // peeking in), unless that leaves the first picked day off screen.
-  function openStripAt(d) {
-    scrollStripTo(d, { smooth: false });
-    const first = weekEl.querySelector(`[data-time="${key(today)}"]`);
-    const picked = weekEl.querySelector(`[data-time="${key(d)}"]`);
-    if (!first || !picked || d < today) return;
-    const left = first.offsetLeft - weekEl.offsetLeft - 30;
-    if (picked.offsetLeft - weekEl.offsetLeft + picked.offsetWidth - left > weekEl.clientWidth) return;
-    weekEl.scrollLeft = left;
-    anchor = mondayOf(centreDay());
-    periodEl.textContent = periodLabel();
-  }
-  weekEl.addEventListener('scroll', () => {
-    if (view !== 'week' || sheet.hidden) return;
-    extendStrip();
-    if (navLock) {
-      clearTimeout(navLock);
-      navLock = setTimeout(() => { navLock = null; syncWeekLabel(); }, 150);
-      return;
-    }
-    syncWeekLabel();
-  }, { passive: true });
-  $('[data-prev]').addEventListener('click', () => { const m = addDays(anchor, -7); scrollStripTo(m, { centreOn: addDays(m, 3) }); });
-  $('[data-next]').addEventListener('click', () => { const m = addDays(anchor, 7); scrollStripTo(m, { centreOn: addDays(m, 3) }); });
 
   // Month blocks: a heading, the weekday row (tap one to pick every such
   // day shown, from today on), then the month's own weeks.
@@ -775,7 +649,7 @@
 
   // Selection states in place, so focus stays put; then the CTA.
   function updateSelection() {
-    sheet.querySelectorAll('.day[data-time], .mcell[data-time]').forEach((btn) => {
+    sheet.querySelectorAll('.mcell[data-time]').forEach((btn) => {
       const on = selected.has(Number(btn.dataset.time));
       btn.classList.toggle('is-selected', on);
       btn.setAttribute('aria-pressed', String(on));
@@ -827,27 +701,13 @@
     bookedAlert.querySelector('[data-booked-alert-text]').innerHTML = html;
   }
 
-  function setView(v) {
-    view = v;
-    weekNav.hidden = v !== 'week';
-    weekEl.hidden = v !== 'week';
-    mcalEl.hidden = v !== 'month';
-    moreWeeksBtn.hidden = v !== 'month';
-    toggleBtn.textContent = v === 'week' ? 'Show monthly view' : 'Show weekly view';
-    const first = selectedDates()[0] || state.startDate;
-    if (v === 'week') {
-      anchor = mondayOf(first);
-      renderWeek();
-      updateSelection();
-      openStripAt(first);
-    } else {
-      const last = selectedDates().at(-1) || first;
-      weeksStart = mondayOf(today);
-      weekCount = Math.max(INITIAL_WEEKS, Math.ceil((mondayOf(last) - weeksStart) / (7 * 86400000)) + 1);
-      renderMonths();
-    }
+  // From today's week, long enough to show the last picked day.
+  function showMonths() {
+    const last = selectedDates().at(-1) || state.startDate;
+    weeksStart = mondayOf(today);
+    weekCount = Math.max(INITIAL_WEEKS, Math.ceil((mondayOf(last) - weeksStart) / (7 * 86400000)) + 1);
+    renderMonths();
   }
-  toggleBtn.addEventListener('click', () => setView(view === 'week' ? 'month' : 'week'));
 
   function openSheet(mode, field, target = 'start') {
     closeTimePicker({ refocus: false });
@@ -862,7 +722,7 @@
       sheetTitle.textContent = 'Select booking dates';
     }
     sheet.hidden = false; // measurable before the strip scrolls
-    setView(view);
+    showMonths();
     showSheet(sheet);
     (sheet.querySelector('.is-selected') || useBtn).focus({ preventScroll: true, focusVisible: false });
   }
@@ -1186,7 +1046,7 @@
     settings[input.dataset.setting] = input.checked;
     syncSettings();
     if (listed()) renderList(); // conflict marks after "Review dates"
-    if (!sheet.hidden) setView(view); // Booked tags in an open date sheet
+    if (!sheet.hidden) showMonths(); // Booked tags in an open date sheet
   }));
   $('[data-settings-pill]').addEventListener('click', () => settingsDialog.showModal());
   settingsDialog.addEventListener('click', (e) => { if (e.target === settingsDialog) settingsDialog.close(); });
