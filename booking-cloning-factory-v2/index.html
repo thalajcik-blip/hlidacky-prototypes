@@ -203,15 +203,17 @@
               <div class="mcal" data-mcal></div>
               <button class="view-toggle" type="button" data-more-weeks>Show more weeks</button>
 
-              <div class="cal-alert" data-booked-alert role="status" hidden>
-                <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
-                <p data-booked-alert-text></p>
+              <!-- Sticky: the booked alert stays in view right above the CTA. -->
+              <div class="sheet-foot">
+                <div class="cal-alert" data-booked-alert role="status" hidden>
+                  <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
+                  <p data-booked-alert-text></p>
+                </div>
+                <button class="cta cta--sheet" type="button" data-use>
+                  <span class="cta__main" data-use-main></span>
+                  <span class="cta__sub" data-use-sub></span>
+                </button>
               </div>
-
-              <button class="cta cta--sheet" type="button" data-use>
-                <span class="cta__main" data-use-main></span>
-                <span class="cta__sub" data-use-sub></span>
-              </button>
             </div>
           </section>
 

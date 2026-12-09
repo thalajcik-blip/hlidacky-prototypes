@@ -943,6 +943,21 @@ body[data-listed] .when-section > .when { display: none; }
 }
 .cta--sheet:active { box-shadow: 0 0 0 28px #fff; }
 .cta--sheet:disabled { box-shadow: 0 0 0 28px #fff; }
+/* Date sheet: the booked alert and the Use button stick together to the
+   bottom, so a conflict can't scroll out of sight. The footer is the
+   sticky box; its white spread covers the body's padding as above. */
+.sheet-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: 32px;
+  background: #fff;
+  box-shadow: 0 0 0 28px #fff;
+}
+.sheet-foot .cta--sheet { position: static; margin-top: 0; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18); }
+.sheet-foot .cta--sheet:active,
+.sheet-foot .cta--sheet:disabled { box-shadow: none; }
+.sheet-foot .cal-alert { margin: 0 0 12px; }
 
 
 /* ---------- notes (prototype only) ---------- */
