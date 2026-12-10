@@ -20,7 +20,9 @@ body {
   background: linear-gradient(180deg, #dce2e8 0%, var(--bg) 100%);
   color: var(--text);
   display: flex;
-  align-items: center;
+  /* Top-aligned: centring made the header jump whenever filtering or
+     search changed the list's height. */
+  align-items: flex-start;
   justify-content: center;
 }
 
@@ -117,13 +119,24 @@ body {
 .search-input {
   width: 100%;
   min-height: 48px;
-  padding: 12px 44px 12px 16px;
+  padding: 12px 44px 12px 44px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: #fff;
   color: var(--text);
   font: inherit;
   font-size: 16px;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
 }
 
 .search-input:focus {
