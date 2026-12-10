@@ -120,10 +120,18 @@
       line-height: 1.2;
     }
 
-    .meta {
-      margin-top: 16px;
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
       color: var(--accent-dark);
       font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back:hover,
+    .back:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     @media (max-width: 640px) {
@@ -141,6 +149,7 @@
 </head>
 <body>
   <main class="wrap">
+    <a class="back" href="/">← All prototypes</a>
     <h1>Components</h1>
     <p>Static UI component prototypes for quick sharing and review.</p>
 
@@ -151,11 +160,10 @@
             <span class="eyebrow">Prototype</span>
             <h2 class="title">Animated Maps</h2>
             <p>An editable regional map with sequential colour fills and animated values.</p>
-            <div class="meta">Open /components/animated-maps/</div>
           </div>
           <div class="card__qr" aria-hidden="true">
             <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=184x184&data=https%3A%2F%2Fhlidacky-prototypes.vercel.app%2Fcomponents%2Fanimated-maps%2F"
+              src="/qr/components-animated-maps.svg"
               alt="QR code for the Animated Maps prototype"
             >
           </div>
@@ -168,11 +176,10 @@
             <span class="eyebrow">Prototype</span>
             <h2 class="title">Animated Charts</h2>
             <p>Editable bar, line and pie charts with staggered entry animations and video export.</p>
-            <div class="meta">Open /components/animated-charts/</div>
           </div>
           <div class="card__qr" aria-hidden="true">
             <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=184x184&data=https%3A%2F%2Fhlidacky-prototypes.vercel.app%2Fcomponents%2Fanimated-charts%2F"
+              src="/qr/components-animated-charts.svg"
               alt="QR code for the Animated Charts prototype"
             >
           </div>
@@ -185,11 +192,10 @@
             <span class="eyebrow">Prototype</span>
             <h2 class="title">Range Filter</h2>
             <p>A range filter with a histogram and a pair of slider thumbs.</p>
-            <div class="meta">Open /components/range-filter/</div>
           </div>
           <div class="card__qr" aria-hidden="true">
             <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=184x184&data=https%3A%2F%2Fhlidacky-prototypes.vercel.app%2Fcomponents%2Frange-filter%2F"
+              src="/qr/components-range-filter.svg"
               alt="QR code for the Range Filter prototype"
             >
           </div>
@@ -202,11 +208,10 @@
             <span class="eyebrow">Prototype</span>
             <h2 class="title">Doodle Icon Animation</h2>
             <p>A preset tuner for animating all 195 doodle icons — strokes draw, accents pop, fills fade. Includes the engineering handoff.</p>
-            <div class="meta">Open /components/doodle-animation/</div>
           </div>
           <div class="card__qr" aria-hidden="true">
             <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=184x184&data=https%3A%2F%2Fhlidacky-prototypes.vercel.app%2Fcomponents%2Fdoodle-animation%2F"
+              src="/qr/components-doodle-animation.svg"
               alt="QR code for the Doodle Icon Animation prototype"
             >
           </div>
@@ -219,11 +224,10 @@
             <span class="eyebrow">Prototype</span>
             <h2 class="title">Booking Time Picker</h2>
             <p>A desktop time picker for bookings built on LOLA: an hour grid with quarter-hour chips, the end time by duration, and the current list for comparison. Mobile keeps the native picker.</p>
-            <div class="meta">Open /components/booking-time-picker/</div>
           </div>
           <div class="card__qr" aria-hidden="true">
             <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=184x184&data=https%3A%2F%2Fhlidacky-prototypes.vercel.app%2Fcomponents%2Fbooking-time-picker%2F"
+              src="/qr/components-booking-time-picker.svg"
               alt="QR code for the Booking Time Picker prototype"
             >
           </div>
@@ -236,11 +240,10 @@
             <span class="eyebrow">Prototype</span>
             <h2 class="title">Input content AI generation</h2>
             <p>A textarea that drafts its content with AI, with every state on the way: writing, taking longer, stuck, done and stopped. From the sitter profile wizard.</p>
-            <div class="meta">Open /components/input-content-ai-generation/</div>
           </div>
           <div class="card__qr" aria-hidden="true">
             <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=184x184&data=https%3A%2F%2Fhlidacky-prototypes.vercel.app%2Fcomponents%2Finput-content-ai-generation%2F"
+              src="/qr/components-input-content-ai-generation.svg"
               alt="QR code for the Input content AI generation prototype"
             >
           </div>
@@ -253,11 +256,10 @@
             <span class="eyebrow">Prototype</span>
             <h2 class="title">Booking Date Picker</h2>
             <p>Four ways to offer the parent's usual days with the sitter: as pills on the form, or inside a bottom sheet with a weekly strip and a full month for any other day, its suggestions as a list or as pills.</p>
-            <div class="meta">Open /components/booking-date-picker/</div>
           </div>
           <div class="card__qr" aria-hidden="true">
             <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=184x184&data=https%3A%2F%2Fhlidacky-prototypes.vercel.app%2Fcomponents%2Fbooking-date-picker%2F"
+              src="/qr/components-booking-date-picker.svg"
               alt="QR code for the Booking Date Picker prototype"
             >
           </div>
@@ -267,14 +269,13 @@
       <a class="card" href="/components/pill-badge/">
         <div class="card__layout">
           <div class="card__content">
-            <span class="eyebrow">Component</span>
+            <span class="eyebrow">Design system</span>
             <h2 class="title">Pill Badge</h2>
             <p>Overview of every Pill Badge state from the design system: 3 sizes, icons on either side, 21 colours, hover and the pulsing ring, plus a playground to combine them.</p>
-            <div class="meta">Open /components/pill-badge/</div>
           </div>
           <div class="card__qr" aria-hidden="true">
             <img
-              src="https://api.qrserver.com/v1/create-qr-code/?size=184x184&data=https%3A%2F%2Fhlidacky-prototypes.vercel.app%2Fcomponents%2Fpill-badge%2F"
+              src="/qr/components-pill-badge.svg"
               alt="QR code for the Pill Badge component"
             >
           </div>
