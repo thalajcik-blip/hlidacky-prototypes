@@ -67,11 +67,26 @@ body {
 }
 
 .hub-tabs a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   padding: 6px 16px;
   border-radius: 999px;
   color: var(--text);
   font-size: 15px;
   text-decoration: none;
+}
+
+/* An invisible bold copy of the label reserves the active tab's width,
+   so switching tabs does not resize them. */
+.hub-tabs a::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+  pointer-events: none;
+  user-select: none;
 }
 
 .hub-tabs a:hover {
