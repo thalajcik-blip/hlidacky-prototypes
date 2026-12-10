@@ -37,8 +37,15 @@ body {
 
 .hero {
   padding: 40px 32px 28px;
-  background: linear-gradient(180deg, #f6f7fb 0%, #eef2f7 100%);
-  border-bottom: 1px solid var(--border);
+  /* Illustration on the right; its flat colour is #f05a6b, so the fallback
+     colour matches it while the image loads. 1520px wide for 2x screens.
+     JPEG, not AVIF: macOS sips writes AVIF that Chrome draws transparent. */
+  background-color: #f05a6b;
+  background-image: url("/assets/hub-hero.jpg");
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #fff;
 }
 
 .hero h1 {
@@ -51,7 +58,7 @@ body {
 .hero p {
   margin: 0;
   max-width: 520px;
-  color: var(--muted);
+  color: #fff;
   font-size: 18px;
   line-height: 1.45;
 }
@@ -63,7 +70,7 @@ body {
   margin-bottom: 20px;
   padding: 4px;
   border-radius: 999px;
-  background: #e1e7ee;
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .hub-tabs a {
@@ -72,7 +79,7 @@ body {
   align-items: center;
   padding: 6px 16px;
   border-radius: 999px;
-  color: var(--text);
+  color: #fff;
   font-size: 15px;
   text-decoration: none;
 }
@@ -90,13 +97,14 @@ body {
 }
 
 .hub-tabs a:hover {
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .hub-tabs a[aria-current="page"] {
   background: #fff;
+  color: var(--text);
   font-weight: 700;
-  box-shadow: 0 1px 3px rgba(49, 72, 87, 0.16);
+  box-shadow: 0 1px 3px rgba(122, 22, 36, 0.24);
 }
 
 .content {
@@ -460,6 +468,9 @@ body {
 @media (max-width: 640px) {
   body { padding: 16px; }
   .hero, .content { padding-left: 20px; padding-right: 20px; }
+  /* Smaller illustration tucked into the bottom-right corner, so it does
+     not sit behind the whole heading on narrow screens. */
+  .hero { background-size: auto 150px; background-position: right bottom; }
   .actions { flex-direction: column; }
   .card-head { flex-direction: column; gap: 4px; }
   .actions { align-items: stretch; }
