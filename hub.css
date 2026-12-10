@@ -1,13 +1,14 @@
 /* Shared styles for the hub (/) and the components page (/components/). */
 
 :root {
-  --bg: #edf2f7;
+  --bg: #fff8f7;
   --card: #ffffff;
-  --text: #27363c;
-  --muted: #6f7b81;
-  --border: #dde2e5;
-  --green: #22BF1E;
-  --purple: #5f3dff;
+  --text: #352b30;
+  --muted: #76666e;
+  --border: #efdee2;
+  --accent: #b93650;
+  --accent-hover: #a52c44;
+  --accent-soft: #fff0f2;
 }
 
 * { box-sizing: border-box; }
@@ -17,7 +18,7 @@ body {
   min-height: 100vh;
   padding: 32px 20px;
   font-family: soleil, Inter, system-ui, sans-serif;
-  background: linear-gradient(180deg, #dce2e8 0%, var(--bg) 100%);
+  background: linear-gradient(180deg, #f8e6e9 0%, var(--bg) 640px);
   color: var(--text);
   display: flex;
   /* Top-aligned: centring made the header jump whenever filtering or
@@ -28,10 +29,10 @@ body {
 
 .hub {
   width: min(760px, 100%);
-  background: var(--card);
-  border: 1px solid rgba(221, 226, 229, 0.9);
+  background: var(--bg);
+  border: 1px solid rgba(218, 173, 183, 0.45);
   border-radius: 20px;
-  box-shadow: 0 18px 50px rgba(49, 72, 87, 0.12);
+  box-shadow: 0 18px 60px rgba(104, 45, 61, 0.09);
   overflow: hidden;
 }
 
@@ -120,6 +121,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 16px;
   background: #fff;
+  box-shadow: 0 3px 12px rgba(104, 45, 61, 0.035);
 }
 
 .card-head {
@@ -164,8 +166,8 @@ body {
 
 .search-input:focus {
   outline: none;
-  border-color: var(--purple);
-  box-shadow: 0 0 0 3px rgba(95, 61, 255, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(185, 54, 80, 0.14);
 }
 
 .search-key {
@@ -177,7 +179,7 @@ body {
   padding: 1px 6px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: #f6f7fb;
+  background: var(--accent-soft);
   color: var(--muted);
   font: inherit;
   font-size: 13px;
@@ -220,12 +222,12 @@ body {
 }
 
 .filter:hover {
-  background: #f7f7f7;
+  background: var(--accent-soft);
 }
 
 .filter[aria-pressed="true"] {
-  border-color: var(--purple);
-  background: var(--purple);
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -255,7 +257,7 @@ body {
 }
 
 .archive .card {
-  background: #fbfcfd;
+  background: #fffafa;
 }
 
 .eyebrow {
@@ -263,7 +265,10 @@ body {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--purple);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 4px 8px;
 }
 
 .card h2 {
@@ -301,7 +306,7 @@ body {
   padding: 10px 16px 10px 10px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #f9fbfd;
+  background: var(--accent-soft);
 }
 
 /* Filtering and the QR toggle use the hidden attribute; the display
@@ -317,7 +322,7 @@ body {
   display: block;
   border-radius: 8px;
   background: #fff;
-  border: 1px solid #e5e5ea;
+  border: 1px solid var(--border);
 }
 
 .qr-label {
@@ -332,8 +337,8 @@ body {
   justify-content: center;
   min-height: 52px;
   padding: 14px 24px 16px;
-  border-radius: 4px;
-  border: 1px solid #e5e5ea;
+  border-radius: 10px;
+  border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
   font-family: soleil, Inter, system-ui, sans-serif;
@@ -342,37 +347,38 @@ body {
   line-height: 22px;
   white-space: nowrap;
   background: #fff;
-  box-shadow: inset 0 -3px 0 #e5e5ea;
+  box-shadow: 0 1px 2px rgba(104, 45, 61, 0.04);
   transition: background 0.15s, opacity 0.15s;
 }
 
 .btn:hover {
-  background: #f7f7f7;
+  background: var(--accent-soft);
 }
 
 .btn.primary {
   color: #fff;
-  background: #0ba825;
-  border-color: #0ba825;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 3px 8px rgba(185, 54, 80, 0.14);
 }
 
 .btn.primary:hover {
-  background: #0a8c20;
+  background: var(--accent-hover);
 }
 
 .text-link {
   border: 0;
   padding: 0;
   background: transparent;
-  color: var(--purple);
+  color: var(--accent);
   font: inherit;
   font-size: 15px;
   font-weight: 700;
   line-height: 1.4;
   cursor: pointer;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: #e7b5c0;
+  text-underline-offset: 4px;
 }
 
 .lang-modal[hidden] {
@@ -387,7 +393,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(30, 40, 46, 0.35);
+  background: rgba(59, 30, 42, 0.35);
   backdrop-filter: blur(4px);
 }
 
@@ -395,9 +401,9 @@ body {
   width: min(440px, 100%);
   padding: 24px;
   border-radius: 24px;
-  border: 1px solid rgba(221, 226, 229, 0.95);
+  border: 1px solid var(--border);
   background: #fff;
-  box-shadow: 0 18px 50px rgba(49, 72, 87, 0.18);
+  box-shadow: 0 18px 50px rgba(104, 45, 61, 0.18);
 }
 
 .lang-head {
@@ -424,7 +430,7 @@ body {
 .lang-close {
   width: 40px;
   height: 40px;
-  border: 1px solid #e5e5ea;
+  border: 1px solid var(--border);
   border-radius: 999px;
   background: #fff;
   color: var(--text);
@@ -432,7 +438,7 @@ body {
   font-size: 24px;
   line-height: 1;
   cursor: pointer;
-  box-shadow: inset 0 -3px 0 #e5e5ea;
+  box-shadow: 0 1px 2px rgba(104, 45, 61, 0.04);
 }
 
 .lang-list {
@@ -447,18 +453,18 @@ body {
   gap: 12px;
   min-height: 52px;
   padding: 14px 16px 16px;
-  border: 1px solid #e5e5ea;
-  border-radius: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   background: #fff;
   color: var(--text);
   text-decoration: none;
   font-size: 16px;
   line-height: 22px;
-  box-shadow: inset 0 -3px 0 #e5e5ea;
+  box-shadow: 0 1px 2px rgba(104, 45, 61, 0.04);
 }
 
 .lang-item:hover {
-  background: #f7f7f7;
+  background: var(--accent-soft);
 }
 
 .lang-item strong {
@@ -484,3 +490,15 @@ body {
 @media (hover: none) {
   .search-key { display: none; }
 }
+
+/* Keep keyboard navigation visible throughout the shared hub. */
+:where(a, button, summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.text-link:hover {
+  color: var(--accent-hover);
+  text-decoration-color: currentColor;
+}
+.filter:hover { border-color: #d7a2af; }
+.card h2 { letter-spacing: -0.025em; line-height: 1.2; }
