@@ -18,6 +18,10 @@
       <p>Single UI components and design-system references, for quick sharing and review.</p>
     </section>
     <section class="content">
+      <div class="search">
+        <input class="search-input" id="search" type="search" placeholder="Search components" aria-label="Search components" autocomplete="off" spellcheck="false">
+        <kbd class="search-key" aria-hidden="true">/</kbd>
+      </div>
       <div class="card-list" id="card-list">
         <article class="card" data-updated="2026-09-11">
           <div class="card-head">
@@ -172,6 +176,7 @@
           </div>
         </article>
       </div>
+      <p class="empty" id="empty" hidden>Nothing matches your search.</p>
     </section>
   </main>
   <script src="/hub.js"></script>

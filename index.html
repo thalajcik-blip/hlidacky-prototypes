@@ -18,6 +18,10 @@
       <p>Internal hub for active prototype flows and their translation workspace.</p>
     </section>
     <section class="content">
+      <div class="search">
+        <input class="search-input" id="search" type="search" placeholder="Search prototypes" aria-label="Search prototypes" autocomplete="off" spellcheck="false">
+        <kbd class="search-key" aria-hidden="true">/</kbd>
+      </div>
       <nav class="filters" aria-label="Filter prototypes by area">
         <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
         <button class="filter" type="button" data-filter="jobs" aria-pressed="false">Jobs</button>
@@ -471,6 +475,7 @@
         </div>
       </article>
       </div>
+      <p class="empty" id="empty" hidden>Nothing matches your search.</p>
       <details class="archive" id="archive" hidden>
         <summary>Not updated in the last 3 months <span class="archive-count"></span></summary>
         <div class="card-list" id="archive-list"></div>
