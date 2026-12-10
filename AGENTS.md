@@ -173,3 +173,12 @@ QR codes are local SVGs in `/qr/`, not a third-party QR service. Write the new
 card's `<img>` with an `api.qrserver.com/...&data=<encoded prod URL>` src, then
 run `node scripts/generate-qr.js`: it writes `/qr/<slug>.svg` and rewrites the src.
 Commit the SVG with the card. The same applies to `components/index.html`.
+
+Hub cards carry `data-area` (the filter chip they belong to: `jobs`, `bookings`,
+`app`, `ai` or `other`) and a `data-updated` date that drives the newest-first
+order and the "Not updated in the last 3 months" fold; `data-keep` keeps a card
+out of that fold. Copy an existing card for the markup, then run
+`node scripts/update-hub-dates.js`, which fills the dates from git history
+(ignoring sweeps that touched more than 3 prototypes). It reads committed history
+only: run it after a prototype commit and commit `index.html` on its own, or the
+card keeps showing its old date.

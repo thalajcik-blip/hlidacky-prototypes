@@ -75,18 +75,74 @@
       background: #fff;
     }
 
-    .card-layout {
+    .card-head {
       display: flex;
-      align-items: flex-start;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 20px;
+      gap: 12px;
     }
 
-    .card-copy {
-      min-width: 0;
-      flex: 1 1 auto;
+    .updated {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter {
+      min-height: 36px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .filter:hover {
+      background: #f7f7f7;
+    }
+
+    .filter[aria-pressed="true"] {
+      border-color: var(--purple);
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .filter-count {
+      margin-left: 6px;
+      opacity: 0.7;
+    }
+
+    .card-list {
       display: grid;
-      gap: 12px;
+      gap: 18px;
+    }
+
+    .archive {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .archive summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .archive[open] summary {
+      margin-bottom: 18px;
+    }
+
+    .archive .card {
+      background: #fbfcfd;
     }
 
     .eyebrow {
@@ -99,7 +155,7 @@
 
     .card h2 {
       margin: 0;
-      font-size: 28px;
+      font-size: 24px;
       line-height: 1.1;
     }
 
@@ -112,32 +168,36 @@
     .actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
       margin-top: 4px;
     }
 
-    .card-meta {
+    .card-links {
       display: flex;
-      align-items: center;
-      gap: 16px;
       flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-left: 8px;
     }
 
     .qr-card {
-      flex: 0 0 auto;
-      width: 120px;
-      display: grid;
-      gap: 8px;
-      justify-items: center;
-      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: fit-content;
+      padding: 10px 16px 10px 10px;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: #f9fbfd;
     }
 
+    .qr-card[hidden] {
+      display: none;
+    }
+
     .qr-image {
-      width: 92px;
-      height: 92px;
+      width: 120px;
+      height: 120px;
       display: block;
       border-radius: 8px;
       background: #fff;
@@ -146,7 +206,6 @@
 
     .qr-label {
       color: var(--muted);
-      text-align: center;
       font-size: 12px;
       line-height: 1.35;
     }
@@ -294,9 +353,9 @@
       body { padding: 16px; }
       .hero, .content { padding-left: 20px; padding-right: 20px; }
       .actions { flex-direction: column; }
-      .card-meta { align-items: flex-start; }
-      .card-layout { flex-direction: column; }
-      .qr-card { width: 100%; justify-items: start; }
+      .card-head { flex-direction: column; gap: 4px; }
+      .actions { align-items: stretch; }
+      .card-links { margin: 4px 0 0; }
       .btn { width: 100%; }
       .lang-modal { padding: 16px; }
       .lang-dialog { padding: 20px; }
@@ -310,403 +369,482 @@
       <p>Internal hub for active prototype flows and their translation workspace.</p>
     </section>
     <section class="content">
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Component library</div>
-            <h2>Components</h2>
-            <p>Single UI components on their own: date and time pickers, the AI-drafted textarea, range filter, animated charts and maps, doodle icon animation and the Pill Badge overview.</p>
-            <div class="actions">
-              <a class="btn primary" href="/components/">Open components</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/components.svg" alt="QR code for the Components page">
-            <div class="qr-label">Scan to open on mobile</div>
+      <nav class="filters" aria-label="Filter prototypes by area">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-filter="jobs" aria-pressed="false">Jobs</button>
+        <button class="filter" type="button" data-filter="bookings" aria-pressed="false">Bookings</button>
+        <button class="filter" type="button" data-filter="app" aria-pressed="false">Mobile app</button>
+        <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button>
+        <button class="filter" type="button" data-filter="other" aria-pressed="false">Other</button>
+      </nav>
+      <div class="card-list" id="card-list">
+      <article class="card" data-area="components" data-updated="2026-12-10">
+        <div class="card-head">
+          <div class="eyebrow">Component library</div>
+          <time class="updated" datetime="2026-12-10">Updated 10 Dec 2026</time>
+        </div>
+        <h2>Components</h2>
+        <p>Single UI components on their own: date and time pickers, the AI-drafted textarea, range filter, animated charts and maps, doodle icon animation and the Pill Badge overview.</p>
+        <div class="actions">
+          <a class="btn primary" href="/components/">Open components</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-components">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Jobs for families</h2>
-            <p>The current family job-posting prototype, including single-vertical and multi-vertical flows.</p>
-            <div class="actions">
-              <a class="btn primary" href="/jobs-for-families/">Open prototype</a>
-              <a class="btn" href="/strings/?prototype=jobs">Open strings editor</a>
-            </div>
-            <div class="card-meta">
-              <button class="text-link" type="button" data-language-picker="jobs">Choose language</button>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/jobs-for-families.svg" alt="QR code for Jobs for families prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-components" hidden>
+          <img class="qr-image" src="/qr/components.svg" alt="QR code for the Components page">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Jobs for sitters</h2>
-            <p>The current job-search screen prototype for sitters.</p>
-            <div class="actions">
-              <a class="btn primary" href="/jobs/jobs-for-sitters/">Open prototype</a>
-              <a class="btn" href="/strings/?prototype=sitters">Open strings editor</a>
-            </div>
-            <div class="card-meta">
-              <button class="text-link" type="button" data-language-picker="sitters">Choose language</button>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/jobs-jobs-for-sitters.svg" alt="QR code for Jobs for sitters prototype">
-            <div class="qr-label">Scan to open on mobile</div>
+      <article class="card" data-keep data-area="jobs" data-updated="2026-12-02">
+        <div class="card-head">
+          <div class="eyebrow">Jobs</div>
+          <time class="updated" datetime="2026-12-02">Updated 2 Dec 2026</time>
+        </div>
+        <h2>Jobs for families</h2>
+        <p>The current family job-posting prototype, including single-vertical and multi-vertical flows.</p>
+        <div class="actions">
+          <a class="btn primary" href="/jobs-for-families/">Open prototype</a>
+          <a class="btn" href="/strings/?prototype=jobs">Open strings editor</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-language-picker="jobs">Choose language</button>
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-jobs-for-families">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Jobs for sitters v2</h2>
-            <p>A standalone copy of the sitter job-search prototype for the next iteration.</p>
-            <div class="actions">
-              <a class="btn primary" href="/jobs/jobs-for-sitters-v2/">Open prototype</a>
-              <a class="btn" href="/strings/?prototype=sitters-v2">Open strings editor</a>
-            </div>
-            <div class="card-meta">
-              <button class="text-link" type="button" data-language-picker="sitters-v2">Choose language</button>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/jobs-jobs-for-sitters-v2.svg" alt="QR code for Jobs for sitters v2 prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-jobs-for-families" hidden>
+          <img class="qr-image" src="/qr/jobs-for-families.svg" alt="QR code for Jobs for families prototype">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
-
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Jobs for sitters - Tinder UI</h2>
-            <p>Mobile concept for Phase 3: one job per screen. Tap a card for the full description, tap Reply to answer with an AI-drafted message, swipe or tap Skip to pass on a job.</p>
-            <div class="actions">
-              <a class="btn primary" href="/jobs/jobs-for-sitters-tinder/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/jobs-jobs-for-sitters-tinder.svg" alt="QR code for Jobs for sitters - Tinder UI prototype">
-            <div class="qr-label">Scan to open on mobile</div>
+      <article class="card" data-keep data-area="jobs" data-updated="2026-06-05">
+        <div class="card-head">
+          <div class="eyebrow">Jobs</div>
+          <time class="updated" datetime="2026-06-05">Updated 5 Jun 2026</time>
+        </div>
+        <h2>Jobs for sitters</h2>
+        <p>The current job-search screen prototype for sitters.</p>
+        <div class="actions">
+          <a class="btn primary" href="/jobs/jobs-for-sitters/">Open prototype</a>
+          <a class="btn" href="/strings/?prototype=sitters">Open strings editor</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-language-picker="sitters">Choose language</button>
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-jobs-jobs-for-sitters">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Availability Calendar</h2>
-            <p>Availability setup and weekly schedule prototype for sitters.</p>
-            <div class="actions">
-              <a class="btn primary" href="/availability-calendar/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/availability-calendar.svg" alt="QR code for Availability Calendar prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-jobs-jobs-for-sitters" hidden>
+          <img class="qr-image" src="/qr/jobs-jobs-for-sitters.svg" alt="QR code for Jobs for sitters prototype">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Notification Center</h2>
-            <p>Starting point for the new notification hub prototype.</p>
-            <div class="actions">
-              <a class="btn primary" href="/notification-center/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/notification-center.svg" alt="QR code for Notification Center prototype">
-            <div class="qr-label">Scan to open on mobile</div>
+      <article class="card" data-keep data-area="jobs" data-updated="2026-04-14">
+        <div class="card-head">
+          <div class="eyebrow">Jobs</div>
+          <time class="updated" datetime="2026-04-14">Updated 14 Apr 2026</time>
+        </div>
+        <h2>Jobs for sitters v2</h2>
+        <p>A standalone copy of the sitter job-search prototype for the next iteration.</p>
+        <div class="actions">
+          <a class="btn primary" href="/jobs/jobs-for-sitters-v2/">Open prototype</a>
+          <a class="btn" href="/strings/?prototype=sitters-v2">Open strings editor</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-language-picker="sitters-v2">Choose language</button>
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-jobs-jobs-for-sitters-v2">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Sitter Approval Workflow</h2>
-            <p>Admin entrypoint for reviewing sitter approvals.</p>
-            <div class="actions">
-              <a class="btn primary" href="/sitter-approval-workflow/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/sitter-approval-workflow.svg" alt="QR code for Sitter Approval Workflow prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-jobs-jobs-for-sitters-v2" hidden>
+          <img class="qr-image" src="/qr/jobs-jobs-for-sitters-v2.svg" alt="QR code for Jobs for sitters v2 prototype">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Bookings Rejection Flow</h2>
-            <p>Responsive desktop and mobile prototype for rejecting a pending booking from the bookings overview.</p>
-            <div class="actions">
-              <a class="btn primary" href="/bookings-rejection-flow/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/bookings-rejection-flow.svg" alt="QR code for Bookings Rejection Flow prototype">
-            <div class="qr-label">Scan to open on mobile</div>
+      <article class="card" data-area="jobs" data-updated="2026-11-30">
+        <div class="card-head">
+          <div class="eyebrow">Jobs</div>
+          <time class="updated" datetime="2026-11-30">Updated 30 Nov 2026</time>
+        </div>
+        <h2>Jobs for sitters - Tinder UI</h2>
+        <p>Mobile concept for Phase 3: one job per screen. Tap a card for the full description, tap Reply to answer with an AI-drafted message, swipe or tap Skip to pass on a job.</p>
+        <div class="actions">
+          <a class="btn primary" href="/jobs/jobs-for-sitters-tinder/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-jobs-jobs-for-sitters-tinder">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Booking Rejection Flow v2</h2>
-            <p>Updated rejection flow with find-a-replacement wizard — tinder-style sitter selection, shortlist overview, and automated message sending.</p>
-            <div class="actions">
-              <a class="btn primary" href="/bookings-rejection-flow-v2/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/bookings-rejection-flow-v2.svg" alt="QR code for Booking Rejection Flow v2 prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-jobs-jobs-for-sitters-tinder" hidden>
+          <img class="qr-image" src="/qr/jobs-jobs-for-sitters-tinder.svg" alt="QR code for Jobs for sitters - Tinder UI prototype">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Booking Rejection Flow v3</h2>
-            <p>Standalone copy of the updated rejection flow for the next iteration.</p>
-            <div class="actions">
-              <a class="btn primary" href="/bookings-rejection-flow-v3/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/bookings-rejection-flow-v3.svg" alt="QR code for Booking Rejection Flow v3 prototype">
-            <div class="qr-label">Scan to open on mobile</div>
+      <article class="card" data-area="other" data-updated="2026-06-08">
+        <div class="card-head">
+          <div class="eyebrow">Other</div>
+          <time class="updated" datetime="2026-06-08">Updated 8 Jun 2026</time>
+        </div>
+        <h2>Availability Calendar</h2>
+        <p>Availability setup and weekly schedule prototype for sitters.</p>
+        <div class="actions">
+          <a class="btn primary" href="/availability-calendar/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-availability-calendar">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Booking Feedback</h2>
-            <p>Booking overview for families and sitters with the after-booking feedback flow: star rating, checklist modals, sending negative feedback to support, and toasts with undo.</p>
-            <div class="actions">
-              <a class="btn primary" href="/booking-feedback/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/booking-feedback.svg" alt="QR code for Booking Feedback prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-availability-calendar" hidden>
+          <img class="qr-image" src="/qr/availability-calendar.svg" alt="QR code for Availability Calendar prototype">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Booking Filtering</h2>
-            <p>Family bookings overview with All / Unpaid / Upcoming / Past filter pills, pay and mark-as-paid actions, and an unpaid bookings banner in Messages.</p>
-            <div class="actions">
-              <a class="btn primary" href="/booking-filtering/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/booking-filtering.svg" alt="QR code for Booking Filtering prototype">
-            <div class="qr-label">Scan to open on mobile</div>
+      <article class="card" data-area="other" data-updated="2026-06-07">
+        <div class="card-head">
+          <div class="eyebrow">Other</div>
+          <time class="updated" datetime="2026-06-07">Updated 7 Jun 2026</time>
+        </div>
+        <h2>Notification Center</h2>
+        <p>Starting point for the new notification hub prototype.</p>
+        <div class="actions">
+          <a class="btn primary" href="/notification-center/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-notification-center">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>AI-Assisted Search</h2>
-            <p>Mobile-only babysitter search results with a floating AI assistant entry point that opens a full-screen conversational helper for guided, requirement-based matching.</p>
-            <div class="actions">
-              <a class="btn primary" href="/ai-assisted-search/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/ai-assisted-search.svg" alt="QR code for AI-Assisted Search prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-notification-center" hidden>
+          <img class="qr-image" src="/qr/notification-center.svg" alt="QR code for Notification Center prototype">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>AI-Assisted Search v2</h2>
-            <p>Standalone copy of the AI-assisted babysitter search prototype for the next iteration and UI experiments.</p>
-            <div class="actions">
-              <a class="btn primary" href="/ai-assisted-search-v2/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/ai-assisted-search-v2.svg" alt="QR code for AI-Assisted Search v2 prototype">
-            <div class="qr-label">Scan to open on mobile</div>
+      <article class="card" data-area="other" data-updated="2026-06-07">
+        <div class="card-head">
+          <div class="eyebrow">Other</div>
+          <time class="updated" datetime="2026-06-07">Updated 7 Jun 2026</time>
+        </div>
+        <h2>Sitter Approval Workflow</h2>
+        <p>Admin entrypoint for reviewing sitter approvals.</p>
+        <div class="actions">
+          <a class="btn primary" href="/sitter-approval-workflow/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-sitter-approval-workflow">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Mobile App redesign</h2>
-            <p>Redesign of the Hlídačky mobile app for families and sitters: login carousel, search with filters, favourites, messages, bookings, jobs, registration and the profile setup wizards.</p>
-            <div class="actions">
-              <a class="btn primary" href="/mobile-app-redesign/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/mobile-app-redesign.svg" alt="QR code for Mobile App redesign prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-sitter-approval-workflow" hidden>
+          <img class="qr-image" src="/qr/sitter-approval-workflow.svg" alt="QR code for Sitter Approval Workflow prototype">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Mobile App Redesign v2</h2>
-            <p>Next iteration of the Mobile App redesign: the sitter profile and conversation open inside one presentation from a booking, and the sitter About me step drafts with AI.</p>
-            <div class="actions">
-              <a class="btn primary" href="/mobile-app-redesign-v2/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/mobile-app-redesign-v2.svg" alt="QR code for Mobile App Redesign v2 prototype">
-            <div class="qr-label">Scan to open on mobile</div>
+      <article class="card" data-area="bookings" data-updated="2026-07-30">
+        <div class="card-head">
+          <div class="eyebrow">Bookings</div>
+          <time class="updated" datetime="2026-07-30">Updated 30 Jul 2026</time>
+        </div>
+        <h2>Bookings Rejection Flow</h2>
+        <p>Responsive desktop and mobile prototype for rejecting a pending booking from the bookings overview.</p>
+        <div class="actions">
+          <a class="btn primary" href="/bookings-rejection-flow/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-bookings-rejection-flow">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Messages filtering</h2>
-            <p>Sitter inbox with filters and categories: active chats, job replies and archived conversations, plus Needs reply and Unread toggles.</p>
-            <div class="actions">
-              <a class="btn primary" href="/messages-filtering/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/messages-filtering.svg" alt="QR code for Messages filtering prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-bookings-rejection-flow" hidden>
+          <img class="qr-image" src="/qr/bookings-rejection-flow.svg" alt="QR code for Bookings Rejection Flow prototype">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Mobile App Login Carousel</h2>
-            <p>Interactive mobile login carousel for the Hlídačky app welcome and authentication experience.</p>
-            <div class="actions">
-              <a class="btn primary" href="/mobile-app-login-carousel/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/mobile-app-login-carousel.svg" alt="QR code for Mobile App Login Carousel prototype">
-            <div class="qr-label">Scan to open on mobile</div>
+      <article class="card" data-area="bookings" data-updated="2026-07-30">
+        <div class="card-head">
+          <div class="eyebrow">Bookings</div>
+          <time class="updated" datetime="2026-07-30">Updated 30 Jul 2026</time>
+        </div>
+        <h2>Booking Rejection Flow v2</h2>
+        <p>Updated rejection flow with find-a-replacement wizard — tinder-style sitter selection, shortlist overview, and automated message sending.</p>
+        <div class="actions">
+          <a class="btn primary" href="/bookings-rejection-flow-v2/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-bookings-rejection-flow-v2">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Hlidacky Wrapped</h2>
-            <p>Personalized annual sitter activity recap inspired by Wrapped stories, with scroll-driven cards and shifting gradients.</p>
-            <div class="actions">
-              <a class="btn primary" href="/hlidacky-wrapped/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/hlidacky-wrapped.svg" alt="QR code for Hlidacky Wrapped prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-bookings-rejection-flow-v2" hidden>
+          <img class="qr-image" src="/qr/bookings-rejection-flow-v2.svg" alt="QR code for Booking Rejection Flow v2 prototype">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Footer for logged in users</h2>
-            <p>Workspace for the new footer experience for signed-in users.</p>
-            <div class="actions">
-              <a class="btn primary" href="/footer-for-logged-in-users/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/footer-for-logged-in-users.svg" alt="QR code for Footer for logged in users prototype">
-            <div class="qr-label">Scan to open on mobile</div>
+      <article class="card" data-area="bookings" data-updated="2026-07-30">
+        <div class="card-head">
+          <div class="eyebrow">Bookings</div>
+          <time class="updated" datetime="2026-07-30">Updated 30 Jul 2026</time>
+        </div>
+        <h2>Booking Rejection Flow v3</h2>
+        <p>Standalone copy of the updated rejection flow for the next iteration.</p>
+        <div class="actions">
+          <a class="btn primary" href="/bookings-rejection-flow-v3/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-bookings-rejection-flow-v3">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Recurrent bookings</h2>
-            <p>The new booking page with a bottom-sheet date picker (weekly or monthly) and a custom time picker, for a single day, overnight or several days in a row.</p>
-            <div class="actions">
-              <a class="btn primary" href="/recurrent-bookings/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/recurrent-bookings.svg" alt="QR code for Recurrent bookings prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-bookings-rejection-flow-v3" hidden>
+          <img class="qr-image" src="/qr/bookings-rejection-flow-v3.svg" alt="QR code for Booking Rejection Flow v3 prototype">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>Booking Cloning Factory 2.0</h2>
-            <p>Repeat a past booking with the same sitter: pick one date or many, give each its own time, and get warned about the sitter's usual hours and time off before sending.</p>
-            <div class="actions">
-              <a class="btn primary" href="/booking-cloning-factory-v2/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/booking-cloning-factory-v2.svg" alt="QR code for Booking Cloning Factory 2.0 prototype">
-            <div class="qr-label">Scan to open on mobile</div>
+      <article class="card" data-area="bookings" data-updated="2026-09-17">
+        <div class="card-head">
+          <div class="eyebrow">Bookings</div>
+          <time class="updated" datetime="2026-09-17">Updated 17 Sept 2026</time>
+        </div>
+        <h2>Booking Feedback</h2>
+        <p>Booking overview for families and sitters with the after-booking feedback flow: star rating, checklist modals, sending negative feedback to support, and toasts with undo.</p>
+        <div class="actions">
+          <a class="btn primary" href="/booking-feedback/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-booking-feedback">Show QR code</button>
           </div>
         </div>
-      </article>
-      <article class="card">
-        <div class="card-layout">
-          <div class="card-copy">
-            <div class="eyebrow">Prototype</div>
-            <h2>AI Generated About you with extra questions</h2>
-            <p>The sitter answers three quick questions and AI drafts the About me text from them. Two versions: the questions in a bottom sheet, or one at a time in a dynamic section under the field.</p>
-            <div class="actions">
-              <a class="btn primary" href="/ai-about-you-extra-questions/">Open prototype</a>
-            </div>
-          </div>
-          <div class="qr-card">
-            <img class="qr-image" src="/qr/ai-about-you-extra-questions.svg" alt="QR code for AI Generated About you with extra questions prototype">
-            <div class="qr-label">Scan to open on mobile</div>
-          </div>
+        <div class="qr-card" id="qr-booking-feedback" hidden>
+          <img class="qr-image" src="/qr/booking-feedback.svg" alt="QR code for Booking Feedback prototype">
+          <div class="qr-label">Scan to open on mobile</div>
         </div>
       </article>
+      <article class="card" data-area="bookings" data-updated="2026-11-25">
+        <div class="card-head">
+          <div class="eyebrow">Bookings</div>
+          <time class="updated" datetime="2026-11-25">Updated 25 Nov 2026</time>
+        </div>
+        <h2>Booking Filtering</h2>
+        <p>Family bookings overview with All / Unpaid / Upcoming / Past filter pills, pay and mark-as-paid actions, and an unpaid bookings banner in Messages.</p>
+        <div class="actions">
+          <a class="btn primary" href="/booking-filtering/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-booking-filtering">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-booking-filtering" hidden>
+          <img class="qr-image" src="/qr/booking-filtering.svg" alt="QR code for Booking Filtering prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      <article class="card" data-area="ai" data-updated="2026-07-30">
+        <div class="card-head">
+          <div class="eyebrow">AI</div>
+          <time class="updated" datetime="2026-07-30">Updated 30 Jul 2026</time>
+        </div>
+        <h2>AI-Assisted Search</h2>
+        <p>Mobile-only babysitter search results with a floating AI assistant entry point that opens a full-screen conversational helper for guided, requirement-based matching.</p>
+        <div class="actions">
+          <a class="btn primary" href="/ai-assisted-search/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-ai-assisted-search">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-ai-assisted-search" hidden>
+          <img class="qr-image" src="/qr/ai-assisted-search.svg" alt="QR code for AI-Assisted Search prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      <article class="card" data-area="ai" data-updated="2026-07-30">
+        <div class="card-head">
+          <div class="eyebrow">AI</div>
+          <time class="updated" datetime="2026-07-30">Updated 30 Jul 2026</time>
+        </div>
+        <h2>AI-Assisted Search v2</h2>
+        <p>Standalone copy of the AI-assisted babysitter search prototype for the next iteration and UI experiments.</p>
+        <div class="actions">
+          <a class="btn primary" href="/ai-assisted-search-v2/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-ai-assisted-search-v2">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-ai-assisted-search-v2" hidden>
+          <img class="qr-image" src="/qr/ai-assisted-search-v2.svg" alt="QR code for AI-Assisted Search v2 prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      <article class="card" data-area="app" data-updated="2026-08-17">
+        <div class="card-head">
+          <div class="eyebrow">Mobile app</div>
+          <time class="updated" datetime="2026-08-17">Updated 17 Aug 2026</time>
+        </div>
+        <h2>Mobile App redesign</h2>
+        <p>Redesign of the Hlídačky mobile app for families and sitters: login carousel, search with filters, favourites, messages, bookings, jobs, registration and the profile setup wizards.</p>
+        <div class="actions">
+          <a class="btn primary" href="/mobile-app-redesign/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-mobile-app-redesign">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-mobile-app-redesign" hidden>
+          <img class="qr-image" src="/qr/mobile-app-redesign.svg" alt="QR code for Mobile App redesign prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      <article class="card" data-area="app" data-updated="2026-10-09">
+        <div class="card-head">
+          <div class="eyebrow">Mobile app</div>
+          <time class="updated" datetime="2026-10-09">Updated 9 Oct 2026</time>
+        </div>
+        <h2>Mobile App Redesign v2</h2>
+        <p>Next iteration of the Mobile App redesign: the sitter profile and conversation open inside one presentation from a booking, and the sitter About me step drafts with AI.</p>
+        <div class="actions">
+          <a class="btn primary" href="/mobile-app-redesign-v2/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-mobile-app-redesign-v2">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-mobile-app-redesign-v2" hidden>
+          <img class="qr-image" src="/qr/mobile-app-redesign-v2.svg" alt="QR code for Mobile App Redesign v2 prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      <article class="card" data-area="other" data-updated="2026-10-06">
+        <div class="card-head">
+          <div class="eyebrow">Other</div>
+          <time class="updated" datetime="2026-10-06">Updated 6 Oct 2026</time>
+        </div>
+        <h2>Messages filtering</h2>
+        <p>Sitter inbox with filters and categories: active chats, job replies and archived conversations, plus Needs reply and Unread toggles.</p>
+        <div class="actions">
+          <a class="btn primary" href="/messages-filtering/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-messages-filtering">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-messages-filtering" hidden>
+          <img class="qr-image" src="/qr/messages-filtering.svg" alt="QR code for Messages filtering prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      <article class="card" data-area="app" data-updated="2026-07-30">
+        <div class="card-head">
+          <div class="eyebrow">Mobile app</div>
+          <time class="updated" datetime="2026-07-30">Updated 30 Jul 2026</time>
+        </div>
+        <h2>Mobile App Login Carousel</h2>
+        <p>Interactive mobile login carousel for the Hlídačky app welcome and authentication experience.</p>
+        <div class="actions">
+          <a class="btn primary" href="/mobile-app-login-carousel/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-mobile-app-login-carousel">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-mobile-app-login-carousel" hidden>
+          <img class="qr-image" src="/qr/mobile-app-login-carousel.svg" alt="QR code for Mobile App Login Carousel prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      <article class="card" data-area="other" data-updated="2026-10-30">
+        <div class="card-head">
+          <div class="eyebrow">Other</div>
+          <time class="updated" datetime="2026-10-30">Updated 30 Oct 2026</time>
+        </div>
+        <h2>Hlidacky Wrapped</h2>
+        <p>Personalized annual sitter activity recap inspired by Wrapped stories, with scroll-driven cards and shifting gradients.</p>
+        <div class="actions">
+          <a class="btn primary" href="/hlidacky-wrapped/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-hlidacky-wrapped">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-hlidacky-wrapped" hidden>
+          <img class="qr-image" src="/qr/hlidacky-wrapped.svg" alt="QR code for Hlidacky Wrapped prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      <article class="card" data-area="other" data-updated="2026-09-08">
+        <div class="card-head">
+          <div class="eyebrow">Other</div>
+          <time class="updated" datetime="2026-09-08">Updated 8 Sept 2026</time>
+        </div>
+        <h2>Footer for logged in users</h2>
+        <p>Workspace for the new footer experience for signed-in users.</p>
+        <div class="actions">
+          <a class="btn primary" href="/footer-for-logged-in-users/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-footer-for-logged-in-users">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-footer-for-logged-in-users" hidden>
+          <img class="qr-image" src="/qr/footer-for-logged-in-users.svg" alt="QR code for Footer for logged in users prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      <article class="card" data-area="bookings" data-updated="2026-10-27">
+        <div class="card-head">
+          <div class="eyebrow">Bookings</div>
+          <time class="updated" datetime="2026-10-27">Updated 27 Oct 2026</time>
+        </div>
+        <h2>Recurrent bookings</h2>
+        <p>The new booking page with a bottom-sheet date picker (weekly or monthly) and a custom time picker, for a single day, overnight or several days in a row.</p>
+        <div class="actions">
+          <a class="btn primary" href="/recurrent-bookings/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-recurrent-bookings">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-recurrent-bookings" hidden>
+          <img class="qr-image" src="/qr/recurrent-bookings.svg" alt="QR code for Recurrent bookings prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      <article class="card" data-area="bookings" data-updated="2026-12-09">
+        <div class="card-head">
+          <div class="eyebrow">Bookings</div>
+          <time class="updated" datetime="2026-12-09">Updated 9 Dec 2026</time>
+        </div>
+        <h2>Booking Cloning Factory 2.0</h2>
+        <p>Repeat a past booking with the same sitter: pick one date or many, give each its own time, and get warned about the sitter's usual hours and time off before sending.</p>
+        <div class="actions">
+          <a class="btn primary" href="/booking-cloning-factory-v2/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-booking-cloning-factory-v2">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-booking-cloning-factory-v2" hidden>
+          <img class="qr-image" src="/qr/booking-cloning-factory-v2.svg" alt="QR code for Booking Cloning Factory 2.0 prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      <article class="card" data-area="ai" data-updated="2026-10-29">
+        <div class="card-head">
+          <div class="eyebrow">AI</div>
+          <time class="updated" datetime="2026-10-29">Updated 29 Oct 2026</time>
+        </div>
+        <h2>AI Generated About you with extra questions</h2>
+        <p>The sitter answers three quick questions and AI drafts the About me text from them. Two versions: the questions in a bottom sheet, or one at a time in a dynamic section under the field.</p>
+        <div class="actions">
+          <a class="btn primary" href="/ai-about-you-extra-questions/">Open prototype</a>
+          <div class="card-links">
+            <button class="text-link" type="button" data-copy-link>Copy link</button>
+            <button class="text-link" type="button" data-qr-toggle aria-expanded="false" aria-controls="qr-ai-about-you-extra-questions">Show QR code</button>
+          </div>
+        </div>
+        <div class="qr-card" id="qr-ai-about-you-extra-questions" hidden>
+          <img class="qr-image" src="/qr/ai-about-you-extra-questions.svg" alt="QR code for AI Generated About you with extra questions prototype">
+          <div class="qr-label">Scan to open on mobile</div>
+        </div>
+      </article>
+      </div>
+      <details class="archive" id="archive" hidden>
+        <summary>Not updated in the last 3 months <span class="archive-count"></span></summary>
+        <div class="card-list" id="archive-list"></div>
+      </details>
     </section>
   </main>
   <div class="lang-modal" id="language-modal" hidden>
@@ -783,6 +921,90 @@
       });
       document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+    })();
+  </script>
+  <script>
+    // Hub list: newest first, filter by area, older cards collapsed,
+    // QR codes on demand and a copy-link button on every card.
+    (function() {
+      var PROD = 'https://hlidacky-prototypes.vercel.app';
+      var STALE_DAYS = 90;
+      var list = document.getElementById('card-list');
+      var archive = document.getElementById('archive');
+      var archiveList = document.getElementById('archive-list');
+      var archiveCount = archive.querySelector('.archive-count');
+      var filters = document.querySelectorAll('[data-filter]');
+      var cards = Array.prototype.slice.call(list.querySelectorAll('.card'));
+
+      // Newest first; the Components card stays on top.
+      cards.sort(function(a, b) {
+        var pinA = a.dataset.area === 'components';
+        var pinB = b.dataset.area === 'components';
+        if (pinA !== pinB) return pinA ? -1 : 1;
+        return (b.dataset.updated || '').localeCompare(a.dataset.updated || '');
+      });
+      var cutoff = new Date(Date.now() - STALE_DAYS * 864e5).toISOString().slice(0, 10);
+      cards.forEach(function(card) {
+        var stale = card.dataset.updated && card.dataset.updated < cutoff && !card.hasAttribute('data-keep');
+        (stale ? archiveList : list).appendChild(card);
+      });
+
+      filters.forEach(function(btn) {
+        var area = btn.dataset.filter;
+        var n = cards.filter(function(c) { return area === 'all' ? c.dataset.area !== 'components' : c.dataset.area === area; }).length;
+        var count = document.createElement('span');
+        count.className = 'filter-count';
+        count.textContent = n;
+        btn.appendChild(count);
+      });
+
+      function applyFilter(area) {
+        if (!document.querySelector('[data-filter="' + area + '"]')) area = 'all';
+        filters.forEach(function(btn) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.filter === area));
+        });
+        cards.forEach(function(card) {
+          card.hidden = area !== 'all' && card.dataset.area !== area;
+        });
+        var archived = archiveList.querySelectorAll('.card:not([hidden])').length;
+        archive.hidden = archived === 0;
+        archiveCount.textContent = '(' + archived + ')';
+      }
+
+      filters.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var area = btn.dataset.filter;
+          history.replaceState(null, '', area === 'all' ? location.pathname : '#' + area);
+          applyFilter(area);
+        });
+      });
+      applyFilter(location.hash.slice(1) || 'all');
+      window.addEventListener('hashchange', function() {
+        applyFilter(location.hash.slice(1) || 'all');
+      });
+
+      document.addEventListener('click', function(e) {
+        var qrBtn = e.target.closest('[data-qr-toggle]');
+        if (qrBtn) {
+          var panel = document.getElementById(qrBtn.getAttribute('aria-controls'));
+          var open = panel.hidden;
+          panel.hidden = !open;
+          qrBtn.setAttribute('aria-expanded', String(open));
+          qrBtn.textContent = open ? 'Hide QR code' : 'Show QR code';
+          return;
+        }
+        var copyBtn = e.target.closest('[data-copy-link]');
+        if (copyBtn) {
+          var href = copyBtn.closest('.card').querySelector('.btn.primary').getAttribute('href');
+          navigator.clipboard.writeText(PROD + href).then(function() {
+            copyBtn.textContent = 'Copied';
+          }, function() {
+            copyBtn.textContent = 'Copy failed';
+          }).then(function() {
+            setTimeout(function() { copyBtn.textContent = 'Copy link'; }, 1500);
+          });
+        }
       });
     })();
   </script>
