@@ -185,3 +185,24 @@ out of that fold. Copy an existing card for the markup, then run
 (ignoring sweeps that touched more than 3 prototypes). It reads committed history
 only: run it after a prototype commit and commit `index.html` on its own, or the
 card keeps showing its old date.
+
+## Directories that are not prototypes
+
+These have no hub card on purpose. Don't add one, and don't delete them as
+orphans:
+
+- `doodles/` is the shared library of illustrations and sitter photos.
+  Jobs for families, Jobs, Mobile App redesign and Booking Cloning Factory
+  load from it by absolute `/doodles/…` paths.
+- `cz/`, `en/`, `sk/`, `hu/`, `at/` and `hr/` at the repo root redirect the
+  old `/<lang>/` URLs to `/jobs-for-families/<lang>/`, from when the site root
+  was the Jobs prototype. Old links and QR codes still point there.
+- `sitters/` redirects to `/jobs/jobs-for-sitters/` (per language too). It was
+  the first scaffold of that prototype and now holds only the redirects.
+- `sitters-test/` and `sitters-test-v2/` are April 2026 language pickers for
+  mobile testing that redirect into `/jobs/jobs-for-sitters(-v2)/<lang>/`.
+  The hub's Choose language replaced them, but their links may still be in use.
+- `strings/` is the translation editor, `api/` holds the serverless endpoints
+  for strings and feedback, `supabase/` their database schema, and the root
+  `strings-runtime.js` and `strings*.js` files are loaded by the translated
+  prototypes.
