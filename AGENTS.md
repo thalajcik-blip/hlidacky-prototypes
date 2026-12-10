@@ -168,3 +168,8 @@ The new directory and its hub card in the root `index.html` go in the **same com
 an `Open prototype` button plus a QR image pointing at
 `https://hlidacky-prototypes.vercel.app/<dir>/`. A prototype with no hub card is
 invisible; a card with no directory is a 404.
+
+QR codes are local SVGs in `/qr/`, not a third-party QR service. Write the new
+card's `<img>` with an `api.qrserver.com/...&data=<encoded prod URL>` src, then
+run `node scripts/generate-qr.js`: it writes `/qr/<slug>.svg` and rewrites the src.
+Commit the SVG with the card. The same applies to `components/index.html`.
