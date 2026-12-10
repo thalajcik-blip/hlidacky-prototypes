@@ -174,6 +174,9 @@ card's `<img>` with an `api.qrserver.com/...&data=<encoded prod URL>` src, then
 run `node scripts/generate-qr.js`: it writes `/qr/<slug>.svg` and rewrites the src.
 Commit the SVG with the card. The same applies to `components/index.html`.
 
+The hub (`/`) and the components page (`/components/`) share `/hub.css` and
+`/hub.js` and use the same card markup; change both together.
+
 Hub cards carry `data-area` (the filter chip they belong to: `jobs`, `bookings`,
 `app`, `ai` or `other`) and a `data-updated` date that drives the newest-first
 order and the "Not updated in the last 3 months" fold; `data-keep` keeps a card
