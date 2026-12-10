@@ -191,6 +191,9 @@
       background: #f9fbfd;
     }
 
+    /* Filtering and the QR toggle use the hidden attribute; the display
+       values above would otherwise override it. */
+    .card[hidden],
     .qr-card[hidden] {
       display: none;
     }
