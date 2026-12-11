@@ -1090,6 +1090,10 @@ svg{display:block;flex:none}
         <span><b>Language</b><small>The app, the jobs and the generated replies.</small></span>
         <select id="langSelect" aria-label="Language"></select>
       </label>
+      <label class="ver-row ver-lang">
+        <span><b>Illustration style</b><small>The pictures at the top of the job cards.</small></span>
+        <select id="artSelect" aria-label="Illustration style"></select>
+      </label>
       <label class="ver-row">
         <span><b>Job description while replying</b><small>The photo shrinks and the job description stays above your reply, so you don't have to switch back to it.</small></span>
         <input type="checkbox" role="switch" id="verSwitch"><i class="sw" aria-hidden="true"></i>
@@ -1391,6 +1395,26 @@ const VERT = {
   tutor:  { label:"Tutoring",           color:"#a533ff", icon:ICON('<path d="M12 1.6 2.8 5.2 12 8.8l6.4-2.5v4.4a.95.95 0 0 0 1.9 0V5.6l.9-.4L12 1.6Z"/><path d="M7 8.1v1.8a5 5 0 0 0 10 0V8.1l-5 1.9-5-1.9Z"/><path d="M5.6 22.4c-1 0-1.8-.9-1.6-1.9.6-3.2 3.4-5.6 6.7-5.6h2.6c3.3 0 6.1 2.4 6.7 5.6.2 1-.6 1.9-1.6 1.9H5.6Z"/>') }
 };
 // each job carries its own photo (img) and the face position for the compact reply strip (stripY)
+
+/* Illustration styles (prototype versions modal; ?art=minimalistic). The 3D pictures are the jobs' own
+   img; another style keeps the same file names in assets/styles/<id>/ and may move the strip that the
+   open sheet shows (stripY), since its faces sit elsewhere in the picture. */
+const ART = {
+  "3d": { label:"3D (original)" },
+  minimalistic: { label:"Minimalistic", stripY:{ baby:"22%", baby2:"38%", baby3:"24%", pet:"43%", pet2:"23%", pet3:"48%",
+    senior:"5%", senior2:"5%", senior3:"9%", tutor:"0%", tutor2:"0%", tutor3:"1%" } },
+  watercolor: { label:"Watercolor", stripY:{ baby:"16%", baby2:"21%", baby3:"16%", pet:"41%", pet2:"19%", pet3:"41%",
+    senior:"2%", senior2:"0%", senior3:"12%", tutor:"16%", tutor2:"16%", tutor3:"12%" } }
+};
+const ART_DEF = "3d", ART_KEY = "jobs-tinder-art";
+let art = (() => {
+  const q = new URLSearchParams(location.search).get("art");
+  if (ART[q]) return q;
+  try { const v = localStorage.getItem(ART_KEY); if (ART[v]) return v; } catch(_){}
+  return ART_DEF;
+})();
+const artImg = j => art === ART_DEF ? j.img : `assets/styles/${art}/${j.img.split("/").pop()}`;
+const artStrip = j => (ART[art].stripY || {})[j.id] || j.stripY;
 
 const JOBS = [
   { id:"baby", v:"baby", img:"assets/hero-babysitting.jpg", stripY:"35%", chips:["2 hours ago","2.5 km away"], addr:"Jandáskova, Praha 2",
@@ -1839,7 +1863,7 @@ function showPeeks(animate){
   [peek1, peek2].forEach((p, i) => {
     p.style.opacity = rem > i ? "" : "0";
     const j = JOBS[idx + 1 + i];
-    if (j) p.firstElementChild.style.backgroundImage = `url(${j.img})`;
+    if (j) p.firstElementChild.style.backgroundImage = `url(${artImg(j)})`;
   });
   if (animate){
     const sx = (G.W - 2*peekInset(1)) / (G.W - 2*peekInset(0));
@@ -1851,8 +1875,8 @@ function showPeeks(animate){
 /* ---------------- card content ---------------- */
 function fillCard(src){
   const v = VERT[src.v], j = jt(src);
-  heroImg.src = j.img;
-  heroImg.style.setProperty("--strip-y", j.stripY);
+  heroImg.src = artImg(j);
+  heroImg.style.setProperty("--strip-y", artStrip(j));
   chipsEl.innerHTML = chipsHTML(j);
   badgeEl.style.backgroundColor = v.color;
   badgeEl.innerHTML = v.icon + T("vert." + j.v);
@@ -2267,7 +2291,7 @@ function buildNewFeed(){
     const j = jt(src), v = VERT[j.v];
     return `<article class="f-card is-new" data-id="${j.id}" aria-label="${T("aria.job", { title:j.title })}">
       <div class="f-hero">
-        <img src="${j.img}" alt="">
+        <img src="${artImg(j)}" alt="">
         <div class="chips">${chipsHTML(j)}</div>
         <button class="f-dots" aria-label="${T("aria.more")}">${DOTS}</button>
         <span class="badge" style="background:${v.color}">${v.icon}${T("vert." + j.v)}</span>
@@ -2326,7 +2350,7 @@ function buildFeed(cat){
     const j = jt(JOBS.find(x => x.id === id)), v = VERT[j.v];
     return `<article class="f-card${archived ? " is-archived" : ""}" data-id="${id}" aria-label="${T("feed.aria", { flag, title:j.title })}">
       <div class="f-hero">
-        <img src="${j.img}" alt="">
+        <img src="${artImg(j)}" alt="">
         <div class="chips">${chipsHTML(j)}</div>
         <button class="f-dots" aria-label="${T("aria.more")}">${DOTS}</button>
         <span class="badge" style="background:${v.color}">${v.icon}${T("vert." + j.v)}</span>
@@ -2515,7 +2539,7 @@ function initialSetting(st){
 function applySetting(st, on){
   phone.classList.toggle(st.cls, on);
   st.input.checked = on;
-  phone.classList.toggle("v-custom", SETTINGS.some(x => x.input.checked !== x.def));
+  syncCustom();
 }
 function openVersions(){
   verModal.classList.add("open"); verModal.setAttribute("aria-hidden", "false");
@@ -2534,6 +2558,28 @@ SETTINGS.forEach(st => st.input.addEventListener("change", () => {
   if (!busy) placeStatic();
   try { localStorage.setItem(st.key, st.input.checked ? st.on : st.off); } catch(_){}
 }));
+
+// the gear's dot: any switch, or the illustration style, differs from its default
+function syncCustom(){
+  phone.classList.toggle("v-custom", SETTINGS.some(x => x.input.checked !== x.def) || art !== ART_DEF);
+}
+
+/* ---------------- illustration style (prototype versions modal) ---------------- */
+const artSelect = $("#artSelect");
+artSelect.innerHTML = Object.entries(ART).map(([id, a]) => `<option value="${id}">${a.label}</option>`).join("");
+artSelect.value = art;
+// swaps the pictures in place: the open job, the cards peeking behind it and the list
+artSelect.addEventListener("change", () => {
+  art = artSelect.value;
+  try { localStorage.setItem(ART_KEY, art); } catch(_){}
+  if (mode !== "gone"){ heroImg.src = artImg(job()); heroImg.style.setProperty("--strip-y", artStrip(job())); }
+  showPeeks(false);
+  feedEl.querySelectorAll(".f-card[data-id]").forEach(c => {
+    const j = JOBS.find(x => x.id === c.dataset.id);
+    if (j) c.querySelector(".f-hero > img").src = artImg(j);
+  });
+  syncCustom();
+});
 
 /* ---------------- language (prototype versions modal) ---------------- */
 // Remembered per device like the switches; ?lang=sk (en, cs, sk, hu, hr, de) wins over both.
