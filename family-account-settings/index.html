@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Hlídačky.cz — Family Account Settings</title>
+  <link rel="icon" type="image/svg+xml" href="/hlidacky-logo_small.svg">
+  <link rel="stylesheet" href="/vendor/font-awesome/css/fa.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="phone-frame" id="phone">
+    <div class="status-bar">
+      <div class="notch-pill"></div>
+      <div class="status-time">9:41</div>
+      <div class="status-icons" aria-label="Phone status">
+        <img src="./assets/mobile-signal.svg" alt="" width="17" height="11">
+        <img src="./assets/wifi.svg" alt="" width="16" height="11">
+        <img src="./assets/battery.svg" alt="" width="25" height="12">
+      </div>
+    </div>
+
+    <!-- Account (root) — Figma 608:6521 -->
+    <section class="screen screen--root is-open" id="screen-account" data-screen="account" aria-label="Account">
+      <header class="screen-header">
+        <button class="screen-header__back" type="button" aria-label="Back" disabled><i class="fa-regular fa-chevron-left" aria-hidden="true"></i></button>
+        <h1 class="screen-header__title"><i class="fa-light fa-house" aria-hidden="true"></i><span>Account</span></h1>
+        <div class="screen-header__placeholder" aria-hidden="true"></div>
+      </header>
+      <div class="screen-body">
+        <div class="account-user">
+          <img class="account-user__avatar" src="./assets/avatar-eva.jpg" alt="Eva Nováková" data-avatar>
+          <div class="account-user__details">
+            <p class="account-user__name" data-user-name>Eva Nováková</p>
+            <span class="pill-badge"><i class="fa-regular fa-coins" aria-hidden="true"></i>200 Kč in credits</span>
+          </div>
+        </div>
+        <nav class="settings-list" aria-label="Account">
+          <button class="settings-item" type="button" data-open="basic"><i class="settings-item__icon fa-light fa-circle-info" aria-hidden="true"></i><span class="settings-item__label">Basic information</span><i class="settings-item__chevron fa-regular fa-chevron-right" aria-hidden="true"></i></button>
+          <button class="settings-item" type="button" data-open="credits"><i class="settings-item__icon fa-light fa-gift-card" aria-hidden="true"></i><span class="settings-item__label">Get credits</span><i class="settings-item__chevron fa-regular fa-chevron-right" aria-hidden="true"></i></button>
+          <button class="settings-item" type="button" data-open="membership"><i class="settings-item__icon fa-light fa-star" aria-hidden="true"></i><span class="settings-item__label">Membership</span><i class="settings-item__chevron fa-regular fa-chevron-right" aria-hidden="true"></i></button>
+        </nav>
+        <div class="spacer"></div>
+        <div class="text-links">
+          <!-- Available only to admins impersonating a family. -->
+          <button class="text-link text-link--pink" type="button" data-toast="Switched back to your admin account"><i class="fa-regular fa-arrows-rotate" aria-hidden="true"></i><span>Switch back</span></button>
+          <button class="text-link" type="button" data-confirm="logout"><i class="fa-regular fa-arrow-right-from-bracket" aria-hidden="true"></i><span>Log out</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Basic information — Figma 608:5878 (confirmed) / 608:6706 (unconfirmed phone) -->
+    <section class="screen" id="screen-basic" data-screen="basic" aria-label="Basic information" aria-hidden="true">
+      <header class="screen-header">
+        <button class="screen-header__back" type="button" aria-label="Back to Account" data-back><i class="fa-regular fa-chevron-left" aria-hidden="true"></i></button>
+        <h1 class="screen-header__title"><i class="fa-light fa-circle-info" aria-hidden="true"></i><span>Basic information</span></h1>
+        <div class="screen-header__placeholder" aria-hidden="true"></div>
+      </header>
+      <form class="screen-body" id="basicForm" data-save-form>
+        <section class="account-photo-panel" aria-label="Profile photo">
+          <img class="account-photo-panel__avatar" src="./assets/avatar-eva.jpg" alt="Eva Nováková" data-avatar>
+          <div class="account-photo-panel__actions">
+            <button class="account-upload-button" type="button" data-toast="Photo upload isn’t part of this prototype"><i class="fa-regular fa-arrow-up-from-bracket" aria-hidden="true"></i>Upload photo</button>
+            <button class="account-remove-photo" type="button" data-remove-photo><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Remove photo</span></button>
+          </div>
+        </section>
+        <label class="account-field"><span class="account-field__label">Full name</span><input class="account-field__input" type="text" value="Eva Nováková" autocomplete="name" data-name-input></label>
+        <label class="account-field"><span class="account-field__label">E-mail</span><input class="account-field__input" type="email" value="eva.novakova@example.com" autocomplete="email"></label>
+        <div class="account-field" id="phoneField">
+          <label class="account-field__label account-field__label--with-badge" for="phoneInput">Phone number <span class="account-field__confirmation"><i class="fa-solid fa-check" aria-hidden="true"></i>confirmed</span></label>
+          <span class="account-phone-field">
+            <span class="account-phone-field__prefix" aria-label="Czech Republic (+420)"><span class="account-phone-field__flag" aria-hidden="true">🇨🇿</span><i class="fa-solid fa-caret-down" aria-hidden="true"></i><span>(+420)</span></span>
+            <input class="account-field__input" id="phoneInput" type="tel" value="777 123 456" autocomplete="tel-national" inputmode="tel">
+          </span>
+          <button class="text-link text-link--pink account-phone-confirm" type="button" data-confirm-phone><i class="fa-regular fa-mobile" aria-hidden="true"></i><span>Confirm your number via SMS</span></button>
+        </div>
+        <div class="account-field"><span class="account-field__label" id="languageLabel">Interface language</span><button class="account-field__select account-field__language-trigger" type="button" aria-haspopup="dialog" aria-labelledby="languageLabel" data-open-sheet="languageSheet"><span data-language-value>English</span><i class="fa-regular fa-chevron-down" aria-hidden="true"></i></button></div>
+        <section class="account-field" aria-labelledby="preferredServices"><span class="account-field__label" id="preferredServices">Preferred services</span><div class="account-services">
+          <label class="account-service-tile"><span class="account-service-tile__top"><input type="checkbox" checked><i class="account-service-tile__icon fa-light fa-child-reaching" aria-hidden="true"></i></span><span class="account-service-tile__label">Babysitting</span></label>
+          <label class="account-service-tile"><span class="account-service-tile__top"><input type="checkbox"><i class="account-service-tile__icon fa-light fa-broom" aria-hidden="true"></i></span><span class="account-service-tile__label account-service-tile__label--wrap">Household cleaning</span></label>
+          <label class="account-service-tile"><span class="account-service-tile__top"><input type="checkbox"><i class="account-service-tile__icon fa-light fa-paw" aria-hidden="true"></i></span><span class="account-service-tile__label">Pet care</span></label>
+          <label class="account-service-tile"><span class="account-service-tile__top"><input type="checkbox"><i class="account-service-tile__icon fa-light fa-person-walking-with-cane" aria-hidden="true"></i></span><span class="account-service-tile__label">Senior care</span></label>
+          <label class="account-service-tile"><span class="account-service-tile__top"><input type="checkbox"><i class="account-service-tile__icon fa-light fa-user-graduate" aria-hidden="true"></i></span><span class="account-service-tile__label">Tutoring</span></label>
+        </div></section>
+        <button class="settings-item settings-item--tall" type="button" data-open="settings"><i class="settings-item__icon fa-light fa-gear" aria-hidden="true"></i><span class="settings-item__label">Account settings<span class="settings-item__hint">Password &amp; login, Notifications, Billing</span></span><i class="settings-item__chevron fa-regular fa-chevron-right" aria-hidden="true"></i></button>
+        <button class="account-save-button" type="submit">Save changes</button>
+      </form>
+    </section>
+
+    <!-- Account settings — Figma 608:9629 -->
+    <section class="screen" id="screen-settings" data-screen="settings" aria-label="Account settings" aria-hidden="true">
+      <header class="screen-header">
+        <button class="screen-header__back" type="button" aria-label="Back to Basic information" data-back><i class="fa-regular fa-chevron-left" aria-hidden="true"></i></button>
+        <h1 class="screen-header__title"><i class="fa-light fa-gear" aria-hidden="true"></i><span>Account settings</span></h1>
+        <div class="screen-header__placeholder" aria-hidden="true"></div>
+      </header>
+      <div class="screen-body">
+        <nav class="settings-list" aria-label="Account settings">
+          <button class="settings-item" type="button" data-open="login"><i class="settings-item__icon fa-light fa-key" aria-hidden="true"></i><span class="settings-item__label">Password &amp; login settings</span><i class="settings-item__chevron fa-regular fa-chevron-right" aria-hidden="true"></i></button>
+          <button class="settings-item" type="button" data-open="notifications"><i class="settings-item__icon fa-light fa-bell" aria-hidden="true"></i><span class="settings-item__label">Notification settings</span><i class="settings-item__chevron fa-regular fa-chevron-right" aria-hidden="true"></i></button>
+          <button class="settings-item" type="button" data-open="billing"><i class="settings-item__icon fa-light fa-receipt" aria-hidden="true"></i><span class="settings-item__label">Billing information</span><i class="settings-item__chevron fa-regular fa-chevron-right" aria-hidden="true"></i></button>
+        </nav>
+        <div class="spacer"></div>
+        <div class="text-links">
+          <button class="text-link text-link--danger" type="button" data-confirm="delete"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Delete account</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Password & login settings — Figma 608:10043 -->
+    <section class="screen" id="screen-login" data-screen="login" aria-label="Password and login settings" aria-hidden="true">
+      <header class="screen-header">
+        <button class="screen-header__back" type="button" aria-label="Back to Account settings" data-back><i class="fa-regular fa-chevron-left" aria-hidden="true"></i></button>
+        <h1 class="screen-header__title"><i class="fa-light fa-key" aria-hidden="true"></i><span>Password &amp; login settings</span></h1>
+        <div class="screen-header__placeholder" aria-hidden="true"></div>
+      </header>
+      <form class="screen-body" id="loginForm" data-save-form>
+        <section class="login-methods" aria-labelledby="loginMethodsTitle">
+          <h2 class="login-methods__title" id="loginMethodsTitle">Password &amp; login settings</h2>
+          <div>
+            <div class="login-methods__row"><span class="login-methods__icon"><img src="./assets/google.svg" alt=""></span><span>Google</span><span class="login-methods__value">eva.novakova@example.com</span><span></span></div>
+            <div class="login-methods__row"><span class="login-methods__icon"><i class="fa-regular fa-key" aria-hidden="true"></i></span><span>Password</span><span class="login-methods__value">eva.novakova@example.com</span><span class="login-methods__action"><button class="text-link text-link--pink text-link--small" type="button" data-toast="Password change isn’t part of this prototype"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>edit</span></button></span></div>
+          </div>
+        </section>
+      </form>
+      <footer class="screen-footer"><button class="account-save-button" type="submit" form="loginForm">Save changes</button></footer>
+    </section>
+
+    <!-- Notifications — Figma 608:9845 -->
+    <section class="screen" id="screen-notifications" data-screen="notifications" aria-label="Notifications" aria-hidden="true">
+      <header class="screen-header">
+        <button class="screen-header__back" type="button" aria-label="Back to Account settings" data-back><i class="fa-regular fa-chevron-left" aria-hidden="true"></i></button>
+        <h1 class="screen-header__title"><i class="fa-light fa-bell" aria-hidden="true"></i><span>Notifications</span></h1>
+        <div class="screen-header__placeholder" aria-hidden="true"></div>
+      </header>
+      <form class="screen-body" id="notificationsForm" data-save-form>
+        <section class="notification-settings-group" aria-labelledby="emailNotificationsTitle"><h2 class="notification-settings-group__title" id="emailNotificationsTitle">Email notifications settings</h2>
+          <label class="notification-option"><input type="checkbox" checked><span>When sitter send me a new message</span></label>
+          <label class="notification-option"><input type="checkbox" checked><span>Tips and tricks how to get maximum from Hlídačky.cz platform</span></label>
+          <label class="notification-option"><input type="checkbox" checked><span>Monthly dose of inspiration in topics tailored to your interests 👶 🧹 🐶</span></label>
+          <label class="notification-option"><input type="checkbox" checked><span>Exclusive discounts and offers from Hlídačky.cz and our partners</span></label>
+        </section>
+      </form>
+      <footer class="screen-footer"><button class="account-save-button" type="submit" form="notificationsForm">Save changes</button></footer>
+    </section>
+
+    <!-- Billing information — Figma 608:6330 -->
+    <section class="screen" id="screen-billing" data-screen="billing" aria-label="Billing information" aria-hidden="true">
+      <header class="screen-header">
+        <button class="screen-header__back" type="button" aria-label="Back to Account settings" data-back><i class="fa-regular fa-chevron-left" aria-hidden="true"></i></button>
+        <h1 class="screen-header__title"><i class="fa-light fa-receipt" aria-hidden="true"></i><span>Billing information</span></h1>
+        <div class="screen-header__placeholder" aria-hidden="true"></div>
+      </header>
+      <form class="screen-body" id="billingForm" data-save-form>
+        <label class="account-field"><span class="account-field__label">Name</span><input class="account-field__input" type="text" placeholder="Start typing your name or Identification number" autocomplete="organization"></label>
+        <label class="account-field"><span class="account-field__label">Business Identification Number</span><input class="account-field__input" type="text" placeholder="e.g. 01756117" inputmode="numeric"></label>
+        <label class="account-field"><span class="account-field__label">VAT ID</span><input class="account-field__input" type="text" placeholder="e.g. CZ27767680"></label>
+        <label class="account-field"><span class="account-field__label">Address</span><input class="account-field__input" type="text" placeholder="e.g. Americká 362/11, 120 00 Praha" autocomplete="street-address"></label>
+        <label class="billing-vat-toggle"><input type="checkbox"><span class="billing-vat-toggle__switch" aria-hidden="true"></span><span>VAT Payer</span><i class="billing-vat-toggle__help fa-regular fa-circle-question" aria-hidden="true"></i></label>
+      </form>
+      <footer class="screen-footer"><button class="account-save-button" type="submit" form="billingForm">Save changes</button></footer>
+    </section>
+
+    <!-- Get credits — Figma 608:7317 -->
+    <section class="screen" id="screen-credits" data-screen="credits" aria-label="Get credits" aria-hidden="true">
+      <header class="screen-header">
+        <button class="screen-header__back" type="button" aria-label="Back to Account" data-back><i class="fa-regular fa-chevron-left" aria-hidden="true"></i></button>
+        <h1 class="screen-header__title"><i class="fa-light fa-gift-card" aria-hidden="true"></i><span>Get credits</span></h1>
+        <div class="screen-header__placeholder" aria-hidden="true"></div>
+      </header>
+      <main class="family-credits-content">
+        <h2 class="family-credits-heading">Invite friends to Hlídačky.cz</h2>
+        <section class="credits-reward-card" aria-label="Referral reward">
+          <div class="credits-reward-card__art" aria-hidden="true">
+            <img class="credits-reward-card__gift" src="./assets/referral-gift.png" alt="">
+            <img class="credits-reward-card__spark credits-reward-card__spark--left" src="./assets/referral-confetti-left.svg" alt="">
+            <img class="credits-reward-card__spark credits-reward-card__spark--top" src="./assets/referral-confetti-top.svg" alt="">
+            <img class="credits-reward-card__spark credits-reward-card__spark--middle" src="./assets/referral-confetti-middle.svg" alt="">
+          </div>
+          <div class="credits-reward-card__content">
+            <p class="credits-reward-card__reward"><span>Get</span><span class="credits-reward-card__amount">200 Kč</span><span>in credits</span></p>
+            <p class="credits-reward-card__copy">when a friend joins and buys a membership. They get a reward too!</p>
+          </div>
+        </section>
+        <div class="family-credits-bottom">
+          <button class="credits-share-button" type="button" data-open-sheet="shareSheet"><i class="fa-light fa-arrow-up-from-bracket" aria-hidden="true"></i>Share your invite</button>
+          <p class="family-credits-note">Earn for up to 10 referrals per month. Credits are valid for 3 months for online bookings.</p>
+          <div class="family-credits-divider" aria-hidden="true"></div>
+          <nav class="family-credits-links" aria-label="Referral information"><button class="family-credits-links__button" type="button" data-open="invites">Your invites</button><span class="family-credits-links__divider" aria-hidden="true"></span><button class="family-credits-links__button" type="button" data-open="how">How it works</button></nav>
+        </div>
+      </main>
+    </section>
+
+    <!-- Your invites — Figma 608:7980 -->
+    <section class="screen" id="screen-invites" data-screen="invites" aria-label="Your invites" aria-hidden="true">
+      <header class="screen-header">
+        <button class="screen-header__back" type="button" aria-label="Back to Get credits" data-back><i class="fa-regular fa-chevron-left" aria-hidden="true"></i></button>
+        <h1 class="screen-header__title"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i><span>Your invites</span></h1>
+        <div class="screen-header__placeholder" aria-hidden="true"></div>
+      </header>
+      <main class="family-invites-content">
+        <h2 class="family-invites-heading">Your invites</h2>
+        <section class="family-invites-stats" aria-label="Invite statistics">
+          <div class="family-invites-stat"><strong>4</strong><span>invited</span></div>
+          <div class="family-invites-stat"><strong>3</strong><span>joined</span></div>
+          <div class="family-invites-stat"><strong>600<span>Kč</span></strong><span>earned</span></div>
+        </section>
+        <section class="family-invites-list" aria-label="Invited friends">
+          <article class="family-invites-row"><span class="family-invites-row__avatar family-invites-row__avatar--pending"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></span><div class="family-invites-row__details"><p class="family-invites-row__name">zuzana.horvathova@example.com</p><p class="family-invites-row__copy">Invited 3 days ago</p></div><div class="family-invites-row__status"><span class="family-invites-row__pending">Waiting to join</span></div></article>
+          <article class="family-invites-row"><span class="family-invites-row__avatar">KN</span><div class="family-invites-row__details"><p class="family-invites-row__name">Kateřina Málková</p><p class="family-invites-row__copy">Joined and bought membership</p></div><div class="family-invites-row__status"><strong>+200 Kč</strong><span>valid until 15 Oct.</span></div></article>
+          <article class="family-invites-row"><span class="family-invites-row__avatar">MV</span><div class="family-invites-row__details"><p class="family-invites-row__name">Martin Vachoušek</p><p class="family-invites-row__copy">Joined and bought membership</p></div><div class="family-invites-row__status"><strong>+200 Kč</strong><span>valid until 2 Sep.</span></div></article>
+          <article class="family-invites-row"><span class="family-invites-row__avatar">PS</span><div class="family-invites-row__details"><p class="family-invites-row__name">Pavlína Satoranská</p><p class="family-invites-row__copy">Joined and bought membership</p></div><div class="family-invites-row__status"><strong>+200 Kč</strong><span>already used</span></div></article>
+        </section>
+      </main>
+      <footer class="family-invites-share-bar screen-footer"><button class="family-invites-share-button" type="button" data-open-sheet="shareSheet"><i class="fa-light fa-arrow-up-from-bracket" aria-hidden="true"></i>Share your invite</button></footer>
+    </section>
+
+    <!-- How it works — Figma 608:8214 -->
+    <section class="screen" id="screen-how" data-screen="how" aria-label="How it works" aria-hidden="true">
+      <header class="screen-header">
+        <button class="screen-header__back" type="button" aria-label="Back to Get credits" data-back><i class="fa-regular fa-chevron-left" aria-hidden="true"></i></button>
+        <h1 class="screen-header__title"><i class="fa-light fa-circle-info" aria-hidden="true"></i><span>How it works</span></h1>
+        <div class="screen-header__placeholder" aria-hidden="true"></div>
+      </header>
+      <main class="family-referral-how-content">
+        <h2 class="family-referral-how-heading">How it works</h2>
+        <section class="family-referral-how-steps" aria-label="Referral steps">
+          <article class="family-referral-how-step"><span class="family-referral-how-step__doodle" aria-hidden="true"><img src="./assets/referral-how-step-1.svg" alt=""></span><p>Send your invite link</p></article>
+          <span class="family-referral-how-connector" aria-hidden="true"></span>
+          <article class="family-referral-how-step"><span class="family-referral-how-step__doodle" aria-hidden="true"><img src="./assets/referral-how-step-2.svg" alt=""></span><p>Friend joins &amp; buys a membership</p></article>
+          <span class="family-referral-how-connector" aria-hidden="true"></span>
+          <article class="family-referral-how-step"><span class="family-referral-how-step__doodle" aria-hidden="true"><img src="./assets/referral-how-step-3.svg" alt=""></span><p>You both get 200 Kč</p></article>
+          <p class="family-referral-how-note">*You can earn up to 10 000 Kč in total. Each credit is valid for 3 months from the day you receive it and can be used when paying for bookings online.</p>
+        </section>
+      </main>
+      <footer class="family-referral-how-share-bar screen-footer"><button class="family-referral-how-share-button" type="button" data-open-sheet="shareSheet"><i class="fa-light fa-arrow-up-from-bracket" aria-hidden="true"></i>Share your invite</button></footer>
+    </section>
+
+    <!-- Membership — not in the December 2026 mockups -->
+    <section class="screen" id="screen-membership" data-screen="membership" aria-label="Membership" aria-hidden="true">
+      <header class="screen-header">
+        <button class="screen-header__back" type="button" aria-label="Back to Account" data-back><i class="fa-regular fa-chevron-left" aria-hidden="true"></i></button>
+        <h1 class="screen-header__title"><i class="fa-light fa-star" aria-hidden="true"></i><span>Membership</span></h1>
+        <div class="screen-header__placeholder" aria-hidden="true"></div>
+      </header>
+      <div class="screen-body">
+        <p class="placeholder-note">Membership isn’t designed in this revision yet.</p>
+      </div>
+    </section>
+
+    <!-- Interface language — same sheet as mobile-app-redesign-v2 -->
+    <div class="option-sheet" id="languageSheet" aria-hidden="true" data-sheet>
+      <button class="option-sheet__backdrop" type="button" aria-label="Close interface language options" data-close-sheet></button>
+      <section class="option-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="languageSheetTitle" tabindex="-1">
+        <div class="option-sheet__handle" aria-hidden="true"></div>
+        <h2 class="option-sheet__title" id="languageSheetTitle">Interface language</h2>
+        <div role="listbox" aria-label="Interface language options">
+          <button class="option-sheet__option is-selected" type="button" role="option" aria-selected="true" data-language="English">English</button>
+          <button class="option-sheet__option" type="button" role="option" aria-selected="false" data-language="Čeština">Čeština</button>
+          <button class="option-sheet__option" type="button" role="option" aria-selected="false" data-language="Slovenčina">Slovenčina</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Share your invite — Figma 608:7524 -->
+    <div class="referral-share-sheet" id="shareSheet" aria-hidden="true" data-sheet>
+      <button class="referral-share-sheet__backdrop" type="button" aria-label="Close share invite" data-close-sheet></button>
+      <section class="referral-share-sheet__panel" role="dialog" aria-modal="true" aria-label="Share your invite" tabindex="-1">
+        <div class="referral-share-sheet__handle" aria-hidden="true"></div>
+        <div class="referral-share-sheet__content">
+          <header class="referral-share-sheet__heading">
+            <div class="referral-share-sheet__doodle" aria-hidden="true">
+              <img class="referral-share-sheet__doodle-layer--2" src="./assets/referral-share-doodle-layer-2.svg" alt="">
+              <img class="referral-share-sheet__doodle-layer--3" src="./assets/referral-share-doodle-layer-3.svg" alt="">
+              <img class="referral-share-sheet__doodle-layer--1" src="./assets/referral-share-doodle-layer-1.svg" alt="">
+            </div>
+            <h2 class="referral-share-sheet__title">Share your invite</h2>
+          </header>
+          <section aria-labelledby="sharePreviewLabel">
+            <p class="referral-share-sheet__label" id="sharePreviewLabel">Your message preview</p>
+            <textarea class="referral-share-sheet__preview" readonly aria-labelledby="sharePreviewLabel">Hi! I'm using Hlídačky to find babysitters. Join with my link and we both get 200 Kč in credits 💖&#10;hlidacky.cz/invite/user123</textarea>
+          </section>
+          <div class="referral-share-sheet__options" aria-label="Share options">
+            <button class="referral-share-sheet__option referral-share-sheet__option--whatsapp" type="button" data-share="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></button>
+            <button class="referral-share-sheet__option referral-share-sheet__option--messenger" type="button" data-share="Messenger"><i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i><span>Messenger</span></button>
+            <button class="referral-share-sheet__option referral-share-sheet__option--more" type="button" data-share="More"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span>More</span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Log out / delete account confirmation (Figma annotation:
+         "Show confirmation alert on clicking") -->
+    <div class="confirm-sheet" id="confirmSheet" aria-hidden="true" data-sheet>
+      <button class="confirm-sheet__backdrop" type="button" aria-label="Cancel" data-close-sheet></button>
+      <section class="confirm-sheet__panel" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmCopy" tabindex="-1">
+        <div class="confirm-sheet__handle" aria-hidden="true"></div>
+        <header class="confirm-sheet__heading">
+          <div class="confirm-sheet__doodle" aria-hidden="true">
+            <img src="./assets/logout-alert-doodle-layer-2.svg" alt="">
+            <img src="./assets/logout-alert-doodle-layer-3.svg" alt="">
+            <img src="./assets/logout-alert-doodle-layer-1.svg" alt="">
+          </div>
+          <h2 class="confirm-sheet__title" id="confirmTitle">Log out?</h2>
+        </header>
+        <p class="confirm-sheet__copy" id="confirmCopy"></p>
+        <div class="confirm-sheet__actions">
+          <button class="sheet-button" type="button" data-close-sheet>Cancel</button>
+          <button class="sheet-button sheet-button--primary" type="button" id="confirmAction">Log out</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="account-save-success" id="toast" role="status" aria-live="polite" aria-hidden="true">
+      <div class="account-save-success__doodle" aria-hidden="true">
+        <div class="account-save-success__doodle-layer account-save-success__doodle-layer--2"><img src="./assets/account-save-toast-doodle-layer-2.svg" alt=""></div>
+        <div class="account-save-success__doodle-layer account-save-success__doodle-layer--1"><img src="./assets/account-save-toast-doodle-layer-1.svg" alt=""></div>
+      </div>
+      <p class="account-save-success__message" id="toastMessage">Your configuration updates are saved</p>
+      <button class="account-save-success__close" type="button" aria-label="Dismiss" data-close-toast><i class="fa-regular fa-xmark" aria-hidden="true"></i></button>
+    </aside>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
