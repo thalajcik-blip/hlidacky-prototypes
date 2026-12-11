@@ -32,6 +32,7 @@
   function open(name) {
     if (!screens[name] || name === top()) return;
     closeSheets();
+    if (guardLeave(stack.concat(name))) return;
     stack.push(name);
     sync();
     var back = screens[name].querySelector('[data-back]');
@@ -154,12 +155,16 @@
     return screens[name] && screens[name].querySelector('[data-save-form]');
   }
 
-  // Returns true (and asks) when moving to `nextStack` would close a
-  // screen that has unsaved changes.
+  // Returns true (and asks) when moving to `nextStack` would take the user
+  // away from a screen with unsaved changes — closing it, or covering it
+  // with another screen (e.g. Basic information → Account settings).
   var pendingLeave = null;
 
   function guardLeave(nextStack) {
-    var leaving = stack.filter(function (name) { return nextStack.indexOf(name) === -1; });
+    var nextTop = nextStack[nextStack.length - 1];
+    var leaving = stack.filter(function (name) {
+      return nextStack.indexOf(name) === -1 || (name === top() && name !== nextTop);
+    });
     var dirty = leaving.map(formOf).filter(function (form) { return form && isDirty(form); });
     if (!dirty.length) return false;
     pendingLeave = { stack: nextStack, forms: dirty };
