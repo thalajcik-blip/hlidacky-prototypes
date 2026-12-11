@@ -74,7 +74,7 @@
           </span>
           <button class="text-link text-link--pink account-phone-confirm" type="button" data-confirm-phone><i class="fa-regular fa-mobile" aria-hidden="true"></i><span>Confirm your number via SMS</span></button>
         </div>
-        <div class="account-field"><span class="account-field__label" id="languageLabel">Interface language</span><button class="account-field__select account-field__language-trigger" type="button" aria-haspopup="dialog" aria-labelledby="languageLabel" data-open-sheet="languageSheet"><span data-language-value>English</span><i class="fa-regular fa-chevron-down" aria-hidden="true"></i></button></div>
+        <div class="account-field"><span class="account-field__label" id="languageLabel">Interface language</span><button class="account-field__select account-field__language-trigger" type="button" aria-haspopup="dialog" aria-labelledby="languageLabel" data-open-sheet="languageSheet"><span data-language-value>English</span><i class="fa-regular fa-chevron-down" aria-hidden="true"></i></button><input type="hidden" name="language" value="English" data-language-input></div>
         <section class="account-field" aria-labelledby="preferredServices"><span class="account-field__label" id="preferredServices">Preferred services</span><div class="account-services">
           <label class="account-service-tile"><span class="account-service-tile__top"><input type="checkbox" checked><i class="account-service-tile__icon fa-light fa-child-reaching" aria-hidden="true"></i></span><span class="account-service-tile__label">Babysitting</span></label>
           <label class="account-service-tile"><span class="account-service-tile__top"><input type="checkbox"><i class="account-service-tile__icon fa-light fa-broom" aria-hidden="true"></i></span><span class="account-service-tile__label account-service-tile__label--wrap">Household cleaning</span></label>
@@ -289,23 +289,28 @@
       </section>
     </div>
 
-    <!-- Log out / delete account confirmation (Figma annotation:
-         "Show confirmation alert on clicking") -->
+    <!-- Confirmations: log out and delete account (Figma annotation
+         "Show confirmation alert on clicking"), and leaving a screen
+         with unsaved changes. -->
     <div class="confirm-sheet" id="confirmSheet" aria-hidden="true" data-sheet>
       <button class="confirm-sheet__backdrop" type="button" aria-label="Cancel" data-close-sheet></button>
       <section class="confirm-sheet__panel" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmCopy" tabindex="-1">
         <div class="confirm-sheet__handle" aria-hidden="true"></div>
         <header class="confirm-sheet__heading">
-          <div class="confirm-sheet__doodle" aria-hidden="true">
+          <div class="confirm-sheet__doodle" aria-hidden="true" data-doodle="logout">
             <img src="./assets/logout-alert-doodle-layer-2.svg" alt="">
             <img src="./assets/logout-alert-doodle-layer-3.svg" alt="">
             <img src="./assets/logout-alert-doodle-layer-1.svg" alt="">
+          </div>
+          <div class="confirm-sheet__doodle confirm-sheet__doodle--leave" aria-hidden="true" data-doodle="leave" hidden>
+            <img class="confirm-sheet__layer--2" src="./assets/profile-exit-intent-layer-2.svg" alt="">
+            <img class="confirm-sheet__layer--1" src="./assets/profile-exit-intent-layer-1.svg" alt="">
           </div>
           <h2 class="confirm-sheet__title" id="confirmTitle">Log out?</h2>
         </header>
         <p class="confirm-sheet__copy" id="confirmCopy"></p>
         <div class="confirm-sheet__actions">
-          <button class="sheet-button" type="button" data-close-sheet>Cancel</button>
+          <button class="sheet-button" type="button" id="confirmSecondary">Cancel</button>
           <button class="sheet-button sheet-button--primary" type="button" id="confirmAction">Log out</button>
         </div>
       </section>

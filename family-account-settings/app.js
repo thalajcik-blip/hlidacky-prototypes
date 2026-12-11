@@ -38,20 +38,34 @@
     if (back) back.focus({ preventScroll: true });
   }
 
-  function back() {
+  // Leaving a screen whose form has unsaved changes asks first; `force`
+  // skips the check once the user has chosen to save or discard.
+  function back(force) {
     if (stack.length < 2) return;
+    if (force !== true && guardLeave(stack.slice(0, -1))) return;
     var leaving = stack.pop();
     sync();
     var trigger = screens[top()].querySelector('[data-open="' + leaving + '"]');
     if (trigger) trigger.focus({ preventScroll: true });
   }
 
-  function restoreFromHash(instant) {
-    var names = location.hash.replace(/^#/, '').split('/').filter(function (n) {
+  function stackFromHash() {
+    return ['account'].concat(location.hash.replace(/^#/, '').split('/').filter(function (n) {
       return screens[n] && n !== 'account';
-    });
-    stack = ['account'].concat(names);
-    if (instant !== true) { sync(); return; }
+    }));
+  }
+
+  function restoreFromHash(instant) {
+    var next = stackFromHash();
+    if (instant !== true) {
+      // Browser back/forward or an edited URL: same unsaved-changes check
+      // as the in-app back button. Put the URL back while the user decides.
+      if (guardLeave(next)) { sync(); return; }
+      stack = next;
+      sync();
+      return;
+    }
+    stack = next;
     // First paint jumps straight to the linked screen without animating.
     phone.querySelectorAll('.screen').forEach(function (el) { el.style.transition = 'none'; });
     sync();
@@ -95,6 +109,11 @@
 
   function closeSheets() {
     var closed = false;
+    if (pendingConfirmation && document.getElementById('confirmSheet').classList.contains('is-open')) {
+      var c = confirmations[pendingConfirmation];
+      pendingConfirmation = null;
+      if (c.onDismiss) c.onDismiss();
+    }
     phone.querySelectorAll('[data-sheet].is-open').forEach(function (sheet) {
       sheet.classList.remove('is-open');
       sheet.setAttribute('aria-hidden', 'true');
@@ -104,19 +123,88 @@
     return closed;
   }
 
+  /* ---------- Unsaved changes ----------
+     Each form is snapshotted when the page loads and after every save;
+     a form differing from its snapshot is dirty. */
+  var saved = {};
+
+  function snapshot(form) {
+    return Array.prototype.map.call(form.elements, function (el) {
+      return el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value;
+    });
+  }
+
+  function isDirty(form) {
+    return JSON.stringify(snapshot(form)) !== JSON.stringify(saved[form.id]);
+  }
+
+  function restore(form) {
+    var values = saved[form.id];
+    Array.prototype.forEach.call(form.elements, function (el, i) {
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = values[i];
+      else if (el.tagName !== 'BUTTON') el.value = values[i];
+    });
+    if (form.id === 'basicForm') {
+      setLanguage(phone.querySelector('[data-language-input]').value);
+      phoneInput.dispatchEvent(new Event('input'));
+    }
+  }
+
+  function formOf(name) {
+    return screens[name] && screens[name].querySelector('[data-save-form]');
+  }
+
+  // Returns true (and asks) when moving to `nextStack` would close a
+  // screen that has unsaved changes.
+  var pendingLeave = null;
+
+  function guardLeave(nextStack) {
+    var leaving = stack.filter(function (name) { return nextStack.indexOf(name) === -1; });
+    var dirty = leaving.map(formOf).filter(function (form) { return form && isDirty(form); });
+    if (!dirty.length) return false;
+    pendingLeave = { stack: nextStack, forms: dirty };
+    confirm('leave');
+    return true;
+  }
+
+  function finishLeave(save) {
+    var leave = pendingLeave;
+    pendingLeave = null;
+    if (!leave) return;
+    leave.forms.forEach(function (form) {
+      if (save) form.requestSubmit();
+      else restore(form);
+    });
+    stack = leave.stack;
+    sync();
+  }
+
   /* ---------- Confirmations ---------- */
   var confirmations = {
     logout: {
       title: 'Log out?',
       copy: 'You can log back in anytime with your e-mail or Google account.',
       action: 'Log out',
-      done: 'You have been logged out'
+      doodle: 'logout',
+      onAction: function () { stack = ['account']; sync(); showToast('You have been logged out'); }
     },
     delete: {
       title: 'Delete account?',
       copy: 'This permanently removes your profile, messages and saved information. It can’t be undone.',
       action: 'Delete account',
-      done: 'Your account has been deleted'
+      doodle: 'logout',
+      onAction: function () { stack = ['account']; sync(); showToast('Your account has been deleted'); }
+    },
+    leave: {
+      title: 'Unsaved changes',
+      copy: 'You’ve made changes that aren’t saved yet. Do you want to save them before leaving?',
+      action: 'Save changes',
+      secondary: 'Discard',
+      doodle: 'leave',
+      onAction: function () { finishLeave(true); },
+      onSecondary: function () { finishLeave(false); },
+      // Closing the sheet any other way keeps the user on the screen.
+      onDismiss: function () { pendingLeave = null; }
     }
   };
   var pendingConfirmation = null;
@@ -127,16 +215,22 @@
     document.getElementById('confirmTitle').textContent = c.title;
     document.getElementById('confirmCopy').textContent = c.copy;
     document.getElementById('confirmAction').textContent = c.action;
+    document.getElementById('confirmAction').classList.toggle('sheet-button--save', kind === 'leave');
+    document.getElementById('confirmSecondary').textContent = c.secondary || 'Cancel';
+    phone.querySelectorAll('[data-doodle]').forEach(function (d) { d.hidden = d.dataset.doodle !== c.doodle; });
     openSheet('confirmSheet');
   }
 
-  document.getElementById('confirmAction').addEventListener('click', function () {
+  function resolveConfirmation(handler) {
     var c = confirmations[pendingConfirmation];
+    pendingConfirmation = null;
     closeSheets();
-    if (!c) return;
-    stack = ['account'];
-    sync();
-    showToast(c.done);
+    if (c && c[handler]) c[handler]();
+  }
+
+  document.getElementById('confirmAction').addEventListener('click', function () { resolveConfirmation('onAction'); });
+  document.getElementById('confirmSecondary').addEventListener('click', function () {
+    resolveConfirmation(confirmations[pendingConfirmation] && confirmations[pendingConfirmation].onSecondary ? 'onSecondary' : 'onDismiss');
   });
 
   /* ---------- Basic information ---------- */
@@ -159,14 +253,19 @@
     showToast('Profile photo removed');
   });
 
+  function setLanguage(language) {
+    phone.querySelectorAll('[data-language]').forEach(function (o) {
+      var selected = o.dataset.language === language;
+      o.classList.toggle('is-selected', selected);
+      o.setAttribute('aria-selected', String(selected));
+    });
+    phone.querySelector('[data-language-value]').textContent = language;
+    phone.querySelector('[data-language-input]').value = language;
+  }
+
   phone.querySelectorAll('[data-language]').forEach(function (option) {
     option.addEventListener('click', function () {
-      phone.querySelectorAll('[data-language]').forEach(function (o) {
-        var selected = o === option;
-        o.classList.toggle('is-selected', selected);
-        o.setAttribute('aria-selected', String(selected));
-      });
-      phone.querySelector('[data-language-value]').textContent = option.dataset.language;
+      setLanguage(option.dataset.language);
       closeSheets();
     });
   });
@@ -179,8 +278,20 @@
         phone.querySelector('[data-user-name]').textContent = name;
         phone.querySelectorAll('[data-avatar]').forEach(function (img) { img.alt = name; });
       }
+      saved[form.id] = snapshot(form);
       showToast('Your configuration updates are saved');
     });
+    saved[form.id] = snapshot(form);
+  });
+
+  // Leaving the page itself (reload, closing the tab, browser back — the
+  // screen stack uses replaceState, so back exits the prototype) gets the
+  // browser's own unsaved-changes prompt.
+  window.addEventListener('beforeunload', function (event) {
+    var dirty = Array.prototype.some.call(phone.querySelectorAll('[data-save-form]'), isDirty);
+    if (!dirty) return;
+    event.preventDefault();
+    event.returnValue = '';
   });
 
   /* ---------- Delegated clicks ---------- */

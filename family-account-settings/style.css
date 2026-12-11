@@ -889,3 +889,9 @@ button { font: inherit; color: inherit; }
 .screen-body > .spacer { flex-shrink: 1; }
 /* clip, not hidden: focus or scrollIntoView must never scroll the frame itself. */
 .phone-frame, .screen { overflow: clip; }
+.confirm-sheet__doodle[hidden] { display: none; }
+.confirm-sheet__doodle--leave { overflow: hidden; }
+.confirm-sheet__doodle--leave img { inset: auto; width: auto; height: auto; }
+.confirm-sheet__doodle--leave .confirm-sheet__layer--2 { top: 18.96%; right: 10.7%; bottom: 12.95%; left: 12.92%; width: 76.38%; height: 68.09%; }
+.confirm-sheet__doodle--leave .confirm-sheet__layer--1 { top: 7.19%; right: 12.33%; bottom: 11.27%; left: 7.66%; width: 80.01%; height: 81.54%; }
+.sheet-button--save { border-color: var(--green); background: var(--green); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .16); }
