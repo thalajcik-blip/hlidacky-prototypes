@@ -35,6 +35,7 @@
       babysitting: "Babysitting", cleaning: "Cleaning", petCare: "Pet care", seniorCare: "Senior care", tutoring: "Tutoring",
       location: "Location", locationAria: "Location filter", loc1: "Praha 2", loc2: "Brandýs nad Labem",
       mine: "all my locations", anywhere: "Anywhere", radius: "Radius", radiusAria: "Radius filter",
+      noImages: "Do not show thumbnail images",
       show: { one: "Show {n} job", other: "Show {n} jobs" }
     },
     notif: {

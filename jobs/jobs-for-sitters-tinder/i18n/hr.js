@@ -34,6 +34,7 @@
       babysitting: "Čuvanje djece", cleaning: "Čišćenje kućanstva", petCare: "Briga o kućnim ljubimcima", seniorCare: "Briga o starijim osobama", tutoring: "Podučavanje",
       location: "Lokacija", locationAria: "Filter lokacije", loc1: "Zagreb – Donji grad", loc2: "Velika Gorica",
       mine: "sve moje lokacije", anywhere: "Bilo gdje", radius: "Radijus", radiusAria: "Filter radijusa",
+      noImages: "Ne prikazuj sličice",
       show: { one: "Prikaži {n} posao", few: "Prikaži {n} posla", other: "Prikaži {n} poslova" }
     },
     notif: {

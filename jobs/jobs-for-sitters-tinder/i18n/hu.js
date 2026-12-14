@@ -34,6 +34,7 @@
       babysitting: "Gyermekfelügyelet", cleaning: "Háztartási takarítás", petCare: "Kisállat-felügyelet", seniorCare: "Idősgondozás", tutoring: "Korrepetálás",
       location: "Helyszín", locationAria: "Helyszínszűrő", loc1: "Budapest, VI. kerület", loc2: "Szentendre",
       mine: "minden helyszínem", anywhere: "Bárhol", radius: "Körzet", radiusAria: "Körzetszűrő",
+      noImages: "Ne jelenjenek meg az előnézeti képek",
       show: { one: "{n} állás megjelenítése", other: "{n} állás megjelenítése" }
     },
     notif: {

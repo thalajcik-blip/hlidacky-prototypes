@@ -34,6 +34,7 @@
       babysitting: "Opatrovanie detí", cleaning: "Upratovanie domácnosti", petCare: "Stráženie zvieratiek", seniorCare: "Starostlivosť o seniorov", tutoring: "Doučovanie",
       location: "Lokalita", locationAria: "Filter lokality", loc1: "Bratislava – Staré Mesto", loc2: "Pezinok",
       mine: "všetky moje lokality", anywhere: "Kdekoľvek", radius: "Okruh", radiusAria: "Filter okruhu",
+      noImages: "Nezobrazovať náhľadové obrázky",
       show: { one: "Zobraziť {n} inzerát", few: "Zobraziť {n} inzeráty", other: "Zobraziť {n} inzerátov" }
     },
     notif: {

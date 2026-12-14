@@ -34,6 +34,7 @@
       babysitting: "Babysitting", cleaning: "Haushaltsreinigung", petCare: "Tierbetreuung", seniorCare: "Seniorenbetreuung", tutoring: "Nachhilfeunterricht",
       location: "Standort", locationAria: "Standortfilter", loc1: "Wien 6., Mariahilf", loc2: "Mödling",
       mine: "alle meine Standorte", anywhere: "Überall", radius: "Umkreis", radiusAria: "Umkreisfilter",
+      noImages: "Keine Vorschaubilder anzeigen",
       show: { one: "{n} Job anzeigen", other: "{n} Jobs anzeigen" }
     },
     notif: {

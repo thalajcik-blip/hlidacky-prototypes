@@ -34,6 +34,7 @@
       babysitting: "Hlídání dětí", cleaning: "Úklid domácnosti", petCare: "Opatrování mazlíčků", seniorCare: "Péče o seniory", tutoring: "Doučování",
       location: "Lokalita", locationAria: "Filtr lokality", loc1: "Praha 2", loc2: "Brandýs nad Labem",
       mine: "všechny moje lokality", anywhere: "Kdekoli", radius: "Okruh", radiusAria: "Filtr okruhu",
+      noImages: "Nezobrazovat náhledové obrázky",
       show: { one: "Zobrazit {n} inzerát", few: "Zobrazit {n} inzeráty", other: "Zobrazit {n} inzerátů" }
     },
     notif: {
