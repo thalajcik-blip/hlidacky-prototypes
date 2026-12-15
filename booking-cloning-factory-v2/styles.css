@@ -320,11 +320,14 @@ body[data-mode="multi"] [data-only="single"] { display: none !important; }
 .mcell--blank:hover { background: transparent; }
 /* Today: a thin pink frame and a tag on the top edge, picked or not */
 .mcell.is-today { box-shadow: inset 0 0 0 1px #ff9ba7; background: #fff; font-weight: 700; }
-.mcell.is-today.is-weekend { background: #edebff; }
+.mcell.is-today.is-weekend { background: #edebff; box-shadow: inset 0 0 0 1px #cfc2ff; font-weight: 400; }
+.mcell.is-weekend .mcell__today { background: #edebff; }
 /* Booked (Figma "Monthdate Select Item", is booked=true): a grey frame and
-   a Booked tag; still pickable, since she can take another time that day. */
-.mcell.has-booking:not(.is-today) { box-shadow: inset 0 0 0 1px var(--gray-300); font-weight: 700; }
-.mcell.has-booking.is-past { font-weight: 300; }
+   a pink dot at the bottom (grey while pending); still pickable, since she
+   can take another time that day. */
+.mcell.has-booking:not(.is-today) { box-shadow: inset 0 0 0 1px var(--gray-300); }
+.cal-dot { position: absolute; bottom: 2px; left: 50%; z-index: 1; width: 12px; height: 12px; pointer-events: none; transform: translateX(-50%); }
+.mcell.is-pending .cal-dot { filter: grayscale(1); }
 .mcell__today {
   position: absolute;
   top: -5px;
@@ -1071,9 +1074,8 @@ body[data-listed] .when-section > .when { display: none; }
 .mcell:disabled:hover { background: transparent; }
 .mcell.is-weekend:disabled, .mcell.is-weekend:disabled:hover { background: #edebff; }
 .mcell.is-past:disabled { color: var(--gray-600); }
-/* The Today / Booked tag: pink, grey while the request is pending */
+/* The Today tag is pink */
 .mcell .mcell__today { color: #f96073; }
-.mcell.is-pending .mcell__today { color: var(--gray-600); }
 
 /* Under the calendar: picked days that already have a booking (Alert legacy) */
 .cal-alert { display: flex; gap: 6px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid #ff8282; border-radius: 4px; background: #ffe8e8; }

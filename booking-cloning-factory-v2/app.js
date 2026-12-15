@@ -621,12 +621,13 @@
           btn.classList.toggle('is-past', d < today);
           btn.classList.toggle('is-weekend', i >= 5);
           btn.setAttribute('aria-label', `${dayName(d)}${bookingOn(d) ? ', already booked' : ''}${btn.disabled ? ', not available' : ''}`);
-          // Today wins the tag; otherwise a day she's booked (pending: grey).
+          // A day she's booked gets a frame and a dot (grey while the
+          // request is pending); today also gets its Today tag.
           const booking = bookingOn(d);
           btn.classList.toggle('has-booking', !!booking);
           btn.classList.toggle('is-pending', booking?.status === 'pending');
-          const tag = sameDay(d, today) ? 'Today' : booking ? 'Booked' : '';
-          btn.innerHTML = `${tag ? `<span class="mcell__today">${tag}</span>` : ''}${d.getDate()}`;
+          btn.innerHTML = `${sameDay(d, today) ? '<span class="mcell__today">Today</span>' : ''}${d.getDate()}`
+            + (booking ? '<img class="cal-dot" src="/booking-cloning-factory-v2/assets/booked-dot.svg" alt="" width="12" height="12">' : '');
           btn.addEventListener('click', () => tap(d));
           week.append(btn);
         }
