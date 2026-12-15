@@ -469,17 +469,18 @@ body[data-mode="multi"] [data-only="single"] { display: none !important; }
   cursor: pointer;
   transition: background-color .12s ease, color .12s ease;
 }
-.mcell.is-weekend { background: #feecee; }
+.mcell.is-weekend { background: #edebff; }
 .mcell:hover { background: var(--gray-100); }
-.mcell.is-weekend:hover { background: #fde0e4; }
+.mcell.is-weekend:hover { background: #e3dfff; }
 /* Past days */
 .mcell.is-past { color: var(--gray-600); font-weight: 300; }
 .mcell--blank { cursor: default; }
 .mcell--blank,
 .mcell--blank:hover { background: transparent; }
 /* Today: a thin pink frame and a tag on the top edge, picked or not */
-.mcell.is-today { box-shadow: inset 0 0 0 1px #ffd5da; background: #fff; font-weight: 700; }
-.mcell.is-today.is-weekend { background: #feecee; }
+.mcell.is-today { box-shadow: inset 0 0 0 1px #ff9ba7; background: #fff; font-weight: 700; }
+.mcell.is-today.is-weekend { background: #edebff; box-shadow: inset 0 0 0 1px #cfc2ff; }
+.mcell.is-weekend .mcell__today { background: #edebff; }
 .mcell__today {
   position: absolute;
   top: -5px;
@@ -487,7 +488,7 @@ body[data-mode="multi"] [data-only="single"] { display: none !important; }
   padding: 0 2px;
   border-radius: 2px;
   background: #fff;
-  color: var(--gray-600);
+  color: var(--pink-400);
   font-size: 10px;
   font-weight: 400;
   line-height: 1.4;
@@ -663,7 +664,7 @@ body[data-view] .booking { display: none; }
 .review-cal .cal-nav__btn[data-review-next] { margin-right: -10px; }
 .mday--static { display: flex; align-items: center; justify-content: center; cursor: default; }
 .mday--static:hover:not(.is-selected) { background: #fff; }
-.mday--static.is-weekend:hover:not(.is-selected) { background: #feecee; }
+.mday--static.is-weekend:hover:not(.is-selected) { background: #edebff; }
 .review-toggle { margin: 0 auto; font-size: 16px; opacity: .8; }
 .review-toggle:hover { opacity: 1; }
 
@@ -1000,9 +1001,10 @@ body[data-variant="3"] .booking__footer.is-stuck { box-shadow: 0 -1px 0 var(--gr
   cursor: pointer;
   transition: background-color .15s ease, color .15s ease;
 }
-.mday.is-weekend { background: #feecee; }
+.mday.is-weekend { background: #edebff; }
 .mday.is-outside { color: var(--gray-600); font-weight: 300; }
-.mday.is-today { box-shadow: inset 0 0 0 1px #ffd5da; }
+.mday.is-today { box-shadow: inset 0 0 0 1px #ff9ba7; }
+.mday.is-today.is-weekend { box-shadow: inset 0 0 0 1px #cfc2ff; }
 .mday.is-today:not(.is-weekend):not(.is-outside) { font-weight: 700; }
 .mday.is-selected { color: var(--gray-900); font-weight: 700; }
 /* Selected: the same hand-drawn circle as the Repeat booking calendar;
@@ -1023,7 +1025,7 @@ body[data-variant="3"] .booking__footer.is-stuck { box-shadow: 0 -1px 0 var(--gr
 .mday.is-selected::after { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 @media (prefers-reduced-motion: reduce) { .mday::after { transition: none; } }
 .mday:hover:not(.is-selected):not(:disabled) { background: var(--gray-100); }
-.mday.is-weekend:hover:not(.is-selected):not(:disabled) { background: #fde0e4; }
+.mday.is-weekend:hover:not(.is-selected):not(:disabled) { background: #e3dfff; }
 .mday:focus-visible { outline: 2px solid #6aafff; outline-offset: 1px; }
 .mday__today {
   position: absolute;
@@ -1032,54 +1034,32 @@ body[data-variant="3"] .booking__footer.is-stuck { box-shadow: 0 -1px 0 var(--gr
   padding: 0 2px;
   border-radius: 2px;
   background: #fff;
-  color: var(--gray-600);
+  color: var(--pink-400);
   font-size: 10px;
   font-weight: 400;
   line-height: 1.4;
   transform: translateX(-50%);
 }
-.mday.is-weekend .mday__today { background: #ffd5da; color: var(--pink-400); }
+.mday.is-weekend .mday__today { background: #edebff; }
 
 /* ---------- day states ---------- */
 
 /* Week: today keeps a grey frame and a light pink band until it is
    picked; picked, it gets the full pink frame and band. */
 .day.is-today:not(.is-selected) { border-color: var(--gray-400); }
-.day.is-today:not(.is-selected) .day__band { background: var(--pink-100); color: var(--pink-500); }
+.day.is-today:not(.is-selected) .day__band { background: var(--pink-100); box-shadow: inset 0 -1px 0 #ffd5da; color: var(--pink-400); }
 
 /* Month: room for the Today tag above the cells. */
 .month { row-gap: 8px; }
 
-/* Booked: another booking in the review already sits on this day. Muted,
-   with a Booked tag; tapping it shows .booked-note instead of picking. */
-.day.is-booked { background: var(--gray-100); color: var(--gray-500); cursor: default; }
-.day.is-booked:hover { background: var(--gray-100); }
-.day.is-booked:not(.is-today) .day__band { background: var(--gray-300); color: #4a5a61; }
-/* Month, per the Figma "Monthdate Selector Item" isBlocked states: grey
-   (pink on weekends) with a grey frame (pink-200 on today), a Booked tag,
-   a struck-through number and a pink dot. */
-.mday.is-booked { background: #f7f7f7; color: var(--gray-500); box-shadow: inset 0 0 0 1px var(--gray-300); cursor: default; }
-.mday.is-booked.is-weekend { background: #feecee; }
-.mday.is-booked.is-today { box-shadow: inset 0 0 0 1px #ffd5da; }
-.mday.is-booked:hover:not(.is-selected) { background: #f7f7f7; }
-.mday.is-booked.is-weekend:hover:not(.is-selected) { background: #feecee; }
-.mday__num { text-decoration: line-through; }
-.mday__booked { background: var(--gray-300); color: var(--gray-600); }
-.mday.is-weekend .mday__booked { background: #ffd5da; color: var(--pink-400); }
-.mday__dot { position: absolute; top: 27px; left: 50%; transform: translateX(-50%); }
-/* The sticky Use button's 28px white spread covers what's just above
-   it, so the note keeps the full 32px gap below. */
-.booked-note {
-  margin: 16px 0 0;
-  padding: 8px 12px;
-  border-radius: 4px;
-  background: var(--gray-100);
-  color: var(--gray-800);
-  font-size: 13px;
-  line-height: 1.4;
-  text-align: center;
-}
-.booked-note[hidden] { display: none; }
+/* Booked, per the Figma "Monthdate / Weekdate Select Item": a demo
+   booking with Marie is already on this day. The day gets a frame and a
+   pink dot at the bottom, and can still be picked (circle and dot). */
+.cal-dot { position: absolute; bottom: 2px; left: 50%; z-index: 1; width: 12px; height: 12px; pointer-events: none; transform: translateX(-50%); }
+.day .cal-dot { bottom: 1px; }
+.day.is-booked:not(.is-selected) { border-color: var(--gray-500); }
+.mday.is-booked:not(.is-today),
+.mcell.is-booked:not(.is-today) { box-shadow: inset 0 0 0 1px var(--gray-300); }
 
 .view-toggle {
   display: block;

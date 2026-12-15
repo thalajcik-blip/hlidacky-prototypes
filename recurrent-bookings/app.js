@@ -389,12 +389,11 @@
   const dayName = (d) => `${DOW_LONG[d.getDay()]}, ${short(d)}${sameDay(d, today) ? ' (today)' : ''}`;
   // In multi mode the end can't be before the start.
   const isBlocked = (d) => dateTarget === 'end' && d < state.startDate;
-  // Days that already hold another booking (the review step's edit sheet
-  // passes them). One booking a day, so these can't be picked; tapping
-  // one says why.
-  let bookedDays = [];
-  const isBooked = (d) => bookedDays.some((b) => sameDay(b, d));
-  const bookedNote = $('[data-booked-note]');
+  // Demo: days that already hold a booking with Marie, counted from today.
+  // Every calendar marks them (a frame and a dot), and they stay pickable.
+  const DEMO_BOOKED_DAYS = [3, 8, 15, 23];
+  const isBooked = (d) => DEMO_BOOKED_DAYS.some((n) => sameDay(addDays(today, n), d));
+  const BOOKED_DOT = '<img class="cal-dot" src="/recurrent-bookings/assets/booked-dot.svg" alt="" width="12" height="12">';
 
   function periodLabel() {
     if (view === 'month') return `${MONTHS[anchor.getMonth()]} ${anchor.getFullYear()}`;
@@ -414,8 +413,7 @@
     btn.disabled = isBlocked(d);
     const booked = isBooked(d);
     btn.classList.toggle('is-booked', booked);
-    if (booked) btn.setAttribute('aria-disabled', 'true');
-    btn.setAttribute('aria-label', `${dayName(d)}${btn.disabled ? ', before the start' : booked ? ', already booked' : ''}`);
+    btn.setAttribute('aria-label', `${dayName(d)}${btn.disabled ? ', before the start' : booked ? ', you already have a booking' : ''}`);
     btn.setAttribute('aria-pressed', String(sameDay(d, draft)));
     btn.dataset.time = String(d.getTime());
     btn.addEventListener('click', () => pick(d));
@@ -434,10 +432,10 @@
   function dayCard(d) {
     const btn = dayButton(d, 'day');
     btn.innerHTML = `
-      <span class="day__band">${sameDay(d, today) ? 'Today' : isBooked(d) ? 'Booked' : '–––'}</span>
+      <span class="day__band">${sameDay(d, today) ? 'Today' : '–––'}</span>
       <span class="day__month">${MONTHS[d.getMonth()].slice(0, 3)}</span>
       <span class="day__num">${d.getDate()}</span>
-      <span class="day__dow">${DOW_SHORT[d.getDay()]}</span>`;
+      <span class="day__dow">${DOW_SHORT[d.getDay()]}</span>${isBooked(d) ? BOOKED_DOT : ''}`;
     return btn;
   }
 
@@ -555,13 +553,7 @@
     const last = addDays(mondayOf(day(anchor.getFullYear(), anchor.getMonth() + 1, 0)), 6);
     for (let d = first; d <= last; d = addDays(d, 1)) {
       const btn = dayButton(d, 'mday');
-      // Booked wins over Today: the tag says Booked, the number is struck
-      // through and a dot sits under it.
-      if (isBooked(d)) {
-        btn.innerHTML = `<span class="mday__today mday__booked">Booked</span><s class="mday__num">${d.getDate()}</s>`
-          + '<img class="mday__dot" src="/recurrent-bookings/assets/booked-dot.svg" alt="" width="8" height="8">';
-      } else if (sameDay(d, today)) btn.innerHTML = `<span class="mday__today">Today</span>${d.getDate()}`;
-      else btn.textContent = d.getDate();
+      btn.innerHTML = `${sameDay(d, today) ? '<span class="mday__today">Today</span>' : ''}${d.getDate()}${isBooked(d) ? BOOKED_DOT : ''}`;
       btn.classList.toggle('is-weekend', isWeekend(d));
       btn.classList.toggle('is-outside', d.getMonth() !== anchor.getMonth());
       cells.push(btn);
@@ -593,12 +585,6 @@
 
   function pick(d) {
     if (isBlocked(d)) return;
-    if (isBooked(d)) {
-      bookedNote.textContent = `You already have a booking request on ${DOW_LONG[d.getDay()]} ${short(d)}`;
-      bookedNote.hidden = false;
-      return;
-    }
-    bookedNote.hidden = true;
     draft = d;
     if (view === 'week') {
       updateSelection();
@@ -652,8 +638,6 @@
     dateTarget = target;
     dateField = field;
     customApply = custom?.onApply ?? null;
-    bookedDays = custom?.booked ?? [];
-    bookedNote.hidden = true;
     draft = custom ? custom.date : target === 'end' ? effectiveEndDate() : state.startDate;
     sheetTitle.textContent = custom || state.mode === 'single' ? 'Pick a date' : target === 'end' ? 'Pick the end date' : 'Pick the start date';
     view = lastView;
@@ -1013,8 +997,8 @@
       el.classList.toggle('is-today', sameDay(d, today));
       el.classList.toggle('is-weekend', isWeekend(d));
       el.classList.toggle('is-outside', d.getMonth() !== reviewMonth.getMonth());
-      if (sameDay(d, today)) el.innerHTML = `<span class="mday__today">Today</span>${d.getDate()}`;
-      else el.textContent = d.getDate();
+      el.classList.toggle('is-booked', isBooked(d));
+      el.innerHTML = `${sameDay(d, today) ? '<span class="mday__today">Today</span>' : ''}${d.getDate()}${isBooked(d) ? BOOKED_DOT : ''}`;
       if (i >= 0) {
         el.type = 'button';
         el.setAttribute('aria-label', `${longDate(d)}, ${itemTimes(reviewItems[i])}. Edit time`);
@@ -1300,7 +1284,7 @@
     isOvernight, durationMinutes,
     renderForm, resetForm, toast, flash, setMode,
     showReview, setSendLabel, sendNow, daysPhrase, seriesLabel,
-    showBookings, openEditItem, itemPrice, itemTimes, longDate,
+    showBookings, openEditItem, itemPrice, itemTimes, longDate, isBooked, BOOKED_DOT,
     openDateSheet: (field) => openSheet('start', field),
     closeTimePicker,
     draggable, showBackdrop, hideBackdrop,

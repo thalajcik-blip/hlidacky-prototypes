@@ -239,8 +239,9 @@
           btn.classList.toggle('is-today', sameDay(d, RB.today));
           btn.classList.toggle('is-past', d < RB.today);
           btn.classList.toggle('is-weekend', weekend);
-          btn.setAttribute('aria-label', cellLabel(d));
-          btn.innerHTML = `${sameDay(d, RB.today) ? '<span class="mcell__today">Today</span>' : ''}${d.getDate()}`;
+          btn.classList.toggle('is-booked', RB.isBooked(d));
+          btn.setAttribute('aria-label', `${cellLabel(d)}${RB.isBooked(d) ? ', you already have a booking' : ''}`);
+          btn.innerHTML = `${sameDay(d, RB.today) ? '<span class="mcell__today">Today</span>' : ''}${d.getDate()}${RB.isBooked(d) ? RB.BOOKED_DOT : ''}`;
           btn.addEventListener('click', () => tapDay(d));
           week.append(btn);
         }
