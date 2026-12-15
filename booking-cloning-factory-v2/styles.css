@@ -323,11 +323,10 @@ body[data-mode="multi"] [data-only="single"] { display: none !important; }
 .mcell.is-today.is-weekend { background: #edebff; box-shadow: inset 0 0 0 1px #cfc2ff; font-weight: 400; }
 .mcell.is-weekend .mcell__today { background: #edebff; }
 /* Booked (Figma "Monthdate Select Item", is booked=true): a grey frame and
-   a pink dot at the bottom (grey while pending); still pickable, since she
-   can take another time that day. */
+   a pink dot at the bottom, pending requests included; still pickable,
+   since she can take another time that day. */
 .mcell.has-booking:not(.is-today) { box-shadow: inset 0 0 0 1px var(--gray-300); }
 .cal-dot { position: absolute; bottom: 2px; left: 50%; z-index: 1; width: 12px; height: 12px; pointer-events: none; transform: translateX(-50%); }
-.mcell.is-pending .cal-dot { filter: grayscale(1); }
 .mcell__today {
   position: absolute;
   top: -5px;

@@ -621,8 +621,8 @@
           btn.classList.toggle('is-past', d < today);
           btn.classList.toggle('is-weekend', i >= 5);
           btn.setAttribute('aria-label', `${dayName(d)}${bookingOn(d) ? ', already booked' : ''}${btn.disabled ? ', not available' : ''}`);
-          // A day she's booked gets a frame and a dot (grey while the
-          // request is pending); today also gets its Today tag.
+          // A day she's booked (or has a pending request on) gets a frame
+          // and a pink dot; today also gets its Today tag.
           const booking = bookingOn(d);
           btn.classList.toggle('has-booking', !!booking);
           btn.classList.toggle('is-pending', booking?.status === 'pending');
