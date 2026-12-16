@@ -15,6 +15,26 @@
     screens[el.dataset.screen] = el;
   });
 
+  // The losses wizard and its recap are one screen with a step panel each;
+  // a step name stands for the wizard screen showing that panel.
+  var wizard = screens.wizard;
+  var wizardBar = wizard.querySelector('.progress');
+  var steps = {};
+  wizard.querySelectorAll('[data-step]').forEach(function (el) {
+    steps[el.dataset.step] = el;
+  });
+  function screenOf(name) { return steps[name] ? wizard : screens[name]; }
+
+  // Show one step panel at once, with no animation.
+  function setStep(name) {
+    Object.keys(steps).forEach(function (key) { steps[key].hidden = key !== name; });
+    wizardBar.classList.add('is-instant');
+    wizardBar.style.setProperty('--progress', steps[name].dataset.progress);
+    getComputedStyle(wizardBar, '::before').transform; // commit before re-enabling the transition
+    wizardBar.classList.remove('is-instant');
+    steps[name].querySelector('.modal__body').scrollTop = 0;
+  }
+
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var current = 'membership';
   var busy = false;
@@ -29,10 +49,12 @@
 
   function show(name, kind) {
     if (busy || name === current) return;
-    var from = screens[current];
-    var to = screens[name];
+    if (steps[name] && steps[current]) { showStep(name); return; }
+    var from = screenOf(current);
+    var to = screenOf(name);
     var t = TRANSITIONS[kind];
     current = name;
+    if (steps[name]) setStep(name);
 
     to.classList.add('is-open');
     to.setAttribute('aria-hidden', 'false');
@@ -48,38 +70,38 @@
       busy = false;
     }
 
-    // Between two wizard steps the header and progress bar stay still: only
-    // the content below them slides, and the bar fills up to the new step.
-    var wizardStep = kind === 'forward' &&
-      from.classList.contains('modal--wizard') && to.classList.contains('modal--wizard');
-    if (wizardStep) {
-      var bar = to.querySelector('.progress');
-      var target = bar.style.getPropertyValue('--progress');
-      // Jump to the previous step's fill without a transition, commit it,
-      // then let the bar fill up to this step.
-      bar.classList.add('is-instant');
-      bar.style.setProperty('--progress', from.querySelector('.progress').style.getPropertyValue('--progress'));
-      getComputedStyle(bar, '::before').transform;
-      bar.classList.remove('is-instant');
-      bar.style.setProperty('--progress', target);
+    if (reduceMotion) { done(); return; }
+    busy = true;
+    var opts = { duration: kind === 'forward' ? 320 : 380, easing: EASE };
+    to.animate([{ transform: t.inFrom }, { transform: 'none' }], opts);
+    from.animate([{ transform: 'none' }, { transform: t.outTo }], opts).onfinish = done;
+  }
+
+  // Between two wizard steps the header and progress bar stay still: the
+  // next panel slides in over the previous one, which drifts left, and the
+  // bar fills up to the new step. Both panels live in the same visible
+  // screen, so nothing is hidden, shown or made transparent mid-animation.
+  function showStep(name) {
+    var from = steps[current];
+    var to = steps[name];
+    current = name;
+
+    to.querySelector('.modal__body').scrollTop = 0;
+    to.hidden = false;
+    wizardBar.style.setProperty('--progress', to.dataset.progress);
+
+    function done() {
+      from.hidden = true;
+      to.style.zIndex = '';
+      busy = false;
     }
 
     if (reduceMotion) { done(); return; }
     busy = true;
-    var opts = { duration: kind === 'forward' ? 320 : 380, easing: EASE };
-
-    if (wizardStep) {
-      to.classList.add('is-passthrough');
-      to.querySelector('.wizard-stage').animate([{ transform: t.inFrom }, { transform: 'none' }], opts);
-      from.querySelector('.wizard-stage').animate([{ transform: 'none' }, { transform: t.outTo }], opts).onfinish = function () {
-        to.classList.remove('is-passthrough');
-        done();
-      };
-      return;
-    }
-
-    to.animate([{ transform: t.inFrom }, { transform: 'none' }], opts);
-    from.animate([{ transform: 'none' }, { transform: t.outTo }], opts).onfinish = done;
+    to.style.zIndex = 1;
+    var opts = { duration: 320, easing: EASE };
+    to.animate([{ transform: TRANSITIONS.forward.inFrom }, { transform: 'none' }], opts);
+    from.animate([{ transform: 'none' }, { transform: TRANSITIONS.forward.outTo }], opts).onfinish = done;
   }
 
   // ---------- Toast ----------

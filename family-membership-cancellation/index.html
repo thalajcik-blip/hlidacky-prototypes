@@ -254,128 +254,105 @@
       </footer>
     </section>
 
-    <!-- Phase 3 · What family will lose: credits — Figma 8768:198210 -->
-    <section class="screen modal modal--wizard" data-screen="lose-credits" aria-label="Membership cancellation" aria-hidden="true">
+    <!-- Phase 3–4 · What family will lose, then recap. One screen: the header
+         and progress bar stay put and only the step below them changes. -->
+    <section class="screen modal modal--wizard" data-screen="wizard" aria-label="Membership cancellation" aria-hidden="true">
       <header class="wizard-header">
         <img src="./assets/hlidacky-symbol.svg" alt="" width="40" height="40">
         <p>Membership cancellation</p>
         <button class="wizard-header__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
       </header>
       <div class="progress" style="--progress: 3" aria-hidden="true"></div>
-      <div class="wizard-stage">
-      <div class="modal__body">
-        <h2 class="modal__title">You've <b>400 Kč credits</b></h2>
-        <div class="offer">
-          <p class="offer__title">Don’t lose them. Use them on your next booking</p>
-          <p class="offer__text">400 Kč covers about 2 hours of babysitting.</p>
-          <button class="btn btn--primary" type="button" data-toast="Opening a new booking with your 400 Kč">Book with my 400 Kč</button>
-          <button class="offer__keep" type="button" data-close>Keep my membership for now</button>
-        </div>
-        <div class="alert">
-          <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
-          <div><strong>If you cancel, you lose them</strong><p>Your credits go to 0 Kč on 12 Jan 2027, when your membership ends.</p></div>
-        </div>
-      </div>
-      <footer class="modal__footer">
-        <button class="btn btn--tertiary" type="button" data-next="lose-chats">I understand I will lose my credits...</button>
-        <button class="link" type="button" data-toast="Opening your bookings">Go to my bookings</button>
-      </footer>
-      </div>
-    </section>
-
-    <!-- Phase 3 · What family will lose: waiting caregivers — Figma 8770:8043 -->
-    <section class="screen modal modal--wizard" data-screen="lose-chats" aria-label="Membership cancellation" aria-hidden="true">
-      <header class="wizard-header">
-        <img src="./assets/hlidacky-symbol.svg" alt="" width="40" height="40">
-        <p>Membership cancellation</p>
-        <button class="wizard-header__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
-      </header>
-      <div class="progress" style="--progress: 6" aria-hidden="true"></div>
-      <div class="wizard-stage">
-      <div class="modal__body">
-        <h2 class="modal__title">12 caregivers are waiting for your reply</h2>
-        <div class="offer">
-          <p class="offer__title">Klára sent you a message</p>
-          <div class="message">
-            <img class="message__avatar" src="./assets/avatar-message.jpg" alt="Klára" width="32" height="32">
-            <div class="message__bubble-wrap">
-              <p class="message__bubble">Hi! I'd love to help with your Tuesday afternoons. I've looked after toddlers for 5 years and live just around the corner ⭐️</p>
-              <time class="message__time">12:40</time>
+      <div class="wizard-stages">
+        <!-- Phase 3 · credits — Figma 8768:198210 -->
+        <div class="wizard-stage" data-step="lose-credits" data-progress="3">
+          <div class="modal__body">
+            <h2 class="modal__title">You've <b>400 Kč credits</b></h2>
+            <div class="offer">
+              <p class="offer__title">Don’t lose them. Use them on your next booking</p>
+              <p class="offer__text">400 Kč covers about 2 hours of babysitting.</p>
+              <button class="btn btn--primary" type="button" data-toast="Opening a new booking with your 400 Kč">Book with my 400 Kč</button>
+              <button class="offer__keep" type="button" data-close>Keep my membership for now</button>
             </div>
-          </div>
-          <button class="btn btn--primary" type="button" data-toast="Opening your messages">Reply to messages</button>
-          <button class="offer__keep" type="button" data-close>Keep my membership for now</button>
+            <div class="alert">
+              <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
+              <div><strong>If you cancel, you lose them</strong><p>Your credits go to 0 Kč on 12 Jan 2027, when your membership ends.</p></div>
+            </div>
         </div>
-        <div class="alert">
-          <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
-          <div><strong>If you cancel, you can’t reply</strong><p>From 12 Jan 2027 you won’t be able to message them.</p></div>
+        <footer class="modal__footer">
+          <button class="btn btn--tertiary" type="button" data-next="lose-chats">I understand I will lose my credits...</button>
+          <button class="link" type="button" data-toast="Opening your bookings">Go to my bookings</button>
+        </footer>
         </div>
-      </div>
-      <footer class="modal__footer">
-        <button class="btn btn--tertiary" type="button" data-next="lose-insurance">I’m ok ignoring these messages...</button>
-        <button class="link" type="button" data-toast="Opening your messages">Take me to messages</button>
-      </footer>
-      </div>
-    </section>
-
-    <!-- Phase 3 · What family will lose: insurance — Figma 8770:8337 -->
-    <section class="screen modal modal--wizard" data-screen="lose-insurance" aria-label="Membership cancellation" aria-hidden="true">
-      <header class="wizard-header">
-        <img src="./assets/hlidacky-symbol.svg" alt="" width="40" height="40">
-        <p>Membership cancellation</p>
-        <button class="wizard-header__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
-      </header>
-      <div class="progress" style="--progress: 9" aria-hidden="true"></div>
-      <div class="wizard-stage">
-      <div class="modal__body">
-        <h2 class="modal__title">You will lose insurance included in every booking</h2>
-        <div class="offer">
-          <img class="offer__logo" src="./assets/hlidacky-protect-logo.svg" alt="Hlídačky Protect" width="133.464" height="24">
-          <p class="offer__title">Try insured booking Klára,<br>Jana or other caregiver?</p>
-          <div class="avatars">
-            <img src="./assets/avatar-1.jpg" alt="" width="48" height="48">
-            <img src="./assets/avatar-2.jpg" alt="" width="48" height="48">
-            <img src="./assets/avatar-3.jpg" alt="" width="48" height="48">
-            <img src="./assets/avatar-4.jpg" alt="" width="48" height="48">
-            <span class="avatars__more">+2</span>
-          </div>
-          <p class="offer__text"><b>97% bookings</b> are rated 🙂 or 😍</p>
-          <button class="btn btn--primary" type="button" data-toast="Opening a new insured booking">Create booking</button>
-          <button class="offer__keep" type="button" data-close>Keep my membership for now</button>
+        <!-- Phase 3 · waiting caregivers — Figma 8770:8043 -->
+        <div class="wizard-stage" data-step="lose-chats" data-progress="6" hidden>
+          <div class="modal__body">
+            <h2 class="modal__title">12 caregivers are waiting for your reply</h2>
+            <div class="offer">
+              <p class="offer__title">Klára sent you a message</p>
+              <div class="message">
+                <img class="message__avatar" src="./assets/avatar-message.jpg" alt="Klára" width="32" height="32">
+                <div class="message__bubble-wrap">
+                  <p class="message__bubble">Hi! I'd love to help with your Tuesday afternoons. I've looked after toddlers for 5 years and live just around the corner ⭐️</p>
+                  <time class="message__time">12:40</time>
+                </div>
+              </div>
+              <button class="btn btn--primary" type="button" data-toast="Opening your messages">Reply to messages</button>
+              <button class="offer__keep" type="button" data-close>Keep my membership for now</button>
+            </div>
+            <div class="alert">
+              <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
+              <div><strong>If you cancel, you can’t reply</strong><p>From 12 Jan 2027 you won’t be able to message them.</p></div>
+            </div>
         </div>
-        <div class="alert">
-          <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
-          <div><strong>If you cancel, your booking will not be insured</strong><p>From 12 Jan 2027 you book and pay outside Hlídačky.cz</p></div>
+        <footer class="modal__footer">
+          <button class="btn btn--tertiary" type="button" data-next="lose-insurance">I’m ok ignoring these messages...</button>
+          <button class="link" type="button" data-toast="Opening your messages">Take me to messages</button>
+        </footer>
         </div>
-      </div>
-      <footer class="modal__footer">
-        <button class="btn btn--tertiary" type="button" data-next="recap">I understand I will lose my insurance...</button>
-        <button class="link" type="button" data-close>Keep membership for now</button>
-      </footer>
-      </div>
-    </section>
-
-    <!-- Phase 4 · Recap — Figma 8770:8641 -->
-    <section class="screen modal modal--wizard" data-screen="recap" aria-label="Membership cancellation" aria-hidden="true">
-      <header class="wizard-header">
-        <img src="./assets/hlidacky-symbol.svg" alt="" width="40" height="40">
-        <p>Membership cancellation</p>
-        <button class="wizard-header__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
-      </header>
-      <div class="progress" style="--progress: 10" aria-hidden="true"></div>
-      <div class="wizard-stage">
-      <div class="modal__body">
-        <h2 class="modal__title">On 12 Jan 2027 you’ll lose</h2>
-        <ul class="losses">
-          <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>400 Kč in credits</li>
-          <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>Replies to 12 waiting caregivers</li>
-          <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>Insured bookings with Klára</li>
-        </ul>
-      </div>
-      <footer class="modal__footer">
-        <button class="btn btn--tertiary" type="button" data-accept="cancelled">Cancel membership</button>
-        <button class="link" type="button" data-close>Keep membership for now</button>
-      </footer>
+        <!-- Phase 3 · insurance — Figma 8770:8337 -->
+        <div class="wizard-stage" data-step="lose-insurance" data-progress="9" hidden>
+          <div class="modal__body">
+            <h2 class="modal__title">You will lose insurance included in every booking</h2>
+            <div class="offer">
+              <img class="offer__logo" src="./assets/hlidacky-protect-logo.svg" alt="Hlídačky Protect" width="133.464" height="24">
+              <p class="offer__title">Try insured booking Klára,<br>Jana or other caregiver?</p>
+              <div class="avatars">
+                <img src="./assets/avatar-1.jpg" alt="" width="48" height="48">
+                <img src="./assets/avatar-2.jpg" alt="" width="48" height="48">
+                <img src="./assets/avatar-3.jpg" alt="" width="48" height="48">
+                <img src="./assets/avatar-4.jpg" alt="" width="48" height="48">
+                <span class="avatars__more">+2</span>
+              </div>
+              <p class="offer__text"><b>97% bookings</b> are rated 🙂 or 😍</p>
+              <button class="btn btn--primary" type="button" data-toast="Opening a new insured booking">Create booking</button>
+              <button class="offer__keep" type="button" data-close>Keep my membership for now</button>
+            </div>
+            <div class="alert">
+              <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
+              <div><strong>If you cancel, your booking will not be insured</strong><p>From 12 Jan 2027 you book and pay outside Hlídačky.cz</p></div>
+            </div>
+        </div>
+        <footer class="modal__footer">
+          <button class="btn btn--tertiary" type="button" data-next="recap">I understand I will lose my insurance...</button>
+          <button class="link" type="button" data-close>Keep membership for now</button>
+        </footer>
+        </div>
+        <!-- Phase 4 · recap — Figma 8770:8641 -->
+        <div class="wizard-stage" data-step="recap" data-progress="10" hidden>
+          <div class="modal__body">
+            <h2 class="modal__title">On 12 Jan 2027 you’ll lose</h2>
+            <ul class="losses">
+              <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>400 Kč in credits</li>
+              <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>Replies to 12 waiting caregivers</li>
+              <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>Insured bookings with Klára</li>
+            </ul>
+        </div>
+        <footer class="modal__footer">
+          <button class="btn btn--tertiary" type="button" data-accept="cancelled">Cancel membership</button>
+          <button class="link" type="button" data-close>Keep membership for now</button>
+        </footer>
+        </div>
       </div>
     </section>
 

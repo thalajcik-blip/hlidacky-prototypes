@@ -102,7 +102,6 @@ button { cursor: pointer; }
   background: #fff;
   visibility: hidden;
   pointer-events: none;
-  will-change: transform;
 }
 
 .screen.is-open { visibility: visible; pointer-events: auto; }
@@ -417,21 +416,24 @@ button { cursor: pointer; }
 .wizard-header p { flex: 1; text-align: center; font-size: 16px; line-height: 24px; letter-spacing: -0.05px; padding: 0 8px; }
 .wizard-header__close { flex: 0 0 40px; height: 40px; display: flex; align-items: center; justify-content: flex-end; border: 0; background: none; font-size: 24px; color: var(--gray-400); }
 
-/* Everything below the header and progress bar. Between two wizard steps
-   only this slides; the header and progress bar stay put. */
-.wizard-stage {
+/* The wizard is one screen: the header and progress bar stay put and the
+   steps below them are panels that slide over each other. */
+.wizard-stages {
+  position: relative;
   flex: 1;
   min-height: 0;
+  margin: 0 -20px -20px;
+  overflow: hidden;
+}
+.wizard-stage {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  margin: 0 -20px -20px;
   padding: 0 20px 20px;
   background: #fff;
 }
-
-/* While a step slides in over the previous one, its screen is see-through
-   so the outgoing step's content stays visible beside it. */
-.screen.is-passthrough { background: transparent; }
+.wizard-stage[hidden] { display: none; }
 
 .progress {
   --progress: 0;
