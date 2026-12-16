@@ -1,0 +1,194 @@
+// Family Membership Cancellation — screen flow.
+//
+//   membership ──Cancel membership──▶ reason ──Continue──▶ counter-offer
+//   counter-offer ──accept──▶ membership (paused / switched / helped)
+//   counter-offer ──Cancel membership──▶ lose-credits ▶ lose-chats
+//                 ▶ lose-insurance ▶ recap ──Cancel membership──▶ membership
+//
+// "Something else" skips the counter-offer and goes straight to the losses.
+(function () {
+  'use strict';
+
+  var phone = document.getElementById('phone');
+  var screens = {};
+  phone.querySelectorAll('.screen').forEach(function (el) {
+    screens[el.dataset.screen] = el;
+  });
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = 'membership';
+  var busy = false;
+
+  var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  var TRANSITIONS = {
+    // The flow opens over the membership page like a full-screen modal.
+    up: { inFrom: 'translate3d(0, 100%, 0)', outTo: 'translate3d(0, 0, 0)', inFront: true },
+    down: { inFrom: 'translate3d(0, 0, 0)', outTo: 'translate3d(0, 100%, 0)', inFront: false },
+    forward: { inFrom: 'translate3d(100%, 0, 0)', outTo: 'translate3d(-24%, 0, 0)', inFront: true }
+  };
+
+  function show(name, kind) {
+    if (busy || name === current) return;
+    var from = screens[current];
+    var to = screens[name];
+    var t = TRANSITIONS[kind];
+    current = name;
+
+    to.classList.add('is-open');
+    to.setAttribute('aria-hidden', 'false');
+    from.setAttribute('aria-hidden', 'true');
+    to.style.zIndex = t.inFront ? 2 : 1;
+    from.style.zIndex = t.inFront ? 1 : 2;
+    var body = to.querySelector('.modal__body');
+    if (body) body.scrollTop = 0;
+
+    function done() {
+      from.classList.remove('is-open');
+      from.style.zIndex = to.style.zIndex = '';
+      busy = false;
+    }
+
+    // Between two wizard steps the header and progress bar stay still: only
+    // the content below them slides, and the bar fills up to the new step.
+    var wizardStep = kind === 'forward' &&
+      from.classList.contains('modal--wizard') && to.classList.contains('modal--wizard');
+    if (wizardStep) {
+      var bar = to.querySelector('.progress');
+      var target = bar.style.getPropertyValue('--progress');
+      // Jump to the previous step's fill without a transition, commit it,
+      // then let the bar fill up to this step.
+      bar.classList.add('is-instant');
+      bar.style.setProperty('--progress', from.querySelector('.progress').style.getPropertyValue('--progress'));
+      getComputedStyle(bar, '::before').transform;
+      bar.classList.remove('is-instant');
+      bar.style.setProperty('--progress', target);
+    }
+
+    if (reduceMotion) { done(); return; }
+    busy = true;
+    var opts = { duration: kind === 'forward' ? 320 : 380, easing: EASE };
+
+    if (wizardStep) {
+      to.classList.add('is-passthrough');
+      to.querySelector('.wizard-stage').animate([{ transform: t.inFrom }, { transform: 'none' }], opts);
+      from.querySelector('.wizard-stage').animate([{ transform: 'none' }, { transform: t.outTo }], opts).onfinish = function () {
+        to.classList.remove('is-passthrough');
+        done();
+      };
+      return;
+    }
+
+    to.animate([{ transform: t.inFrom }, { transform: 'none' }], opts);
+    from.animate([{ transform: 'none' }, { transform: t.outTo }], opts).onfinish = done;
+  }
+
+  // ---------- Toast ----------
+  var toast = document.getElementById('toast');
+  var toastMessage = document.getElementById('toastMessage');
+  var toastTimer = null;
+  function showToast(message) {
+    toastMessage.textContent = message;
+    toast.classList.add('is-visible');
+    toast.setAttribute('aria-hidden', 'false');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('is-visible');
+      toast.setAttribute('aria-hidden', 'true');
+    }, 3200);
+  }
+
+  // ---------- Membership status ----------
+  var pill = phone.querySelector('[data-status-pill]');
+  var statusText = phone.querySelector('[data-status-text]');
+  var openFlowLink = phone.querySelector('[data-open-flow]');
+  var resetLink = phone.querySelector('[data-reset]');
+  var planName = phone.querySelector('.plan-card__name');
+
+  var OUTCOMES = {
+    'paused-3m': { pill: 'Paused', cls: 'is-paused', text: 'Paused until 16 Mar 2027 · then 677 Kč / month', toast: 'Membership paused for 3 months' },
+    paused: { pill: 'Paused', cls: 'is-paused', text: 'Paused until 14 Mar 2027 · then 677 Kč / month', toast: 'Membership paused until 14 Mar' },
+    help: { pill: 'Active', cls: '', text: '2 weeks free · next payment on 26 Jan 2027', toast: 'We’ll contact you within 2 working days' },
+    switched: { pill: 'Active', cls: '', plan: 'Basic', text: '349 Kč / month · starts on 12 Jan 2027', toast: 'You’ll switch to Basic on 12 Jan 2027' },
+    cancelled: { pill: 'Cancelled', cls: 'is-cancelled', text: 'Active until 12 Jan 2027 · no further payments', toast: 'Membership cancelled. It stays active until 12 Jan 2027.' }
+  };
+
+  function applyOutcome(key) {
+    var o = OUTCOMES[key];
+    pill.textContent = o.pill;
+    pill.className = 'status-pill ' + o.cls;
+    statusText.textContent = o.text;
+    planName.textContent = o.plan || 'Premium';
+    openFlowLink.hidden = key === 'cancelled';
+    resetLink.hidden = false;
+    show('membership', 'down');
+    setTimeout(function () { showToast(o.toast); }, reduceMotion ? 0 : 300);
+  }
+
+  function resetDemo() {
+    pill.textContent = 'Active';
+    pill.className = 'status-pill';
+    statusText.textContent = '677 Kč / month · renews on 12 Jan 2027';
+    planName.textContent = 'Premium';
+    openFlowLink.hidden = false;
+    resetLink.hidden = true;
+    phone.querySelectorAll('input[type=radio][name=reason], input[type=checkbox]').forEach(function (i) { i.checked = false; });
+    phone.querySelectorAll('textarea').forEach(function (t) { t.value = ''; });
+    phone.querySelector('input[name=plan][value=current]').checked = true;
+    updatePlanCta();
+    continueBtn.disabled = true;
+  }
+
+  // ---------- Reason ----------
+  var continueBtn = phone.querySelector('[data-continue]');
+  phone.querySelectorAll('input[name=reason]').forEach(function (input) {
+    input.addEventListener('change', function () { continueBtn.disabled = false; });
+  });
+  continueBtn.addEventListener('click', function () {
+    var picked = phone.querySelector('input[name=reason]:checked');
+    if (!picked) return;
+    show(picked.value === 'other' ? 'lose-credits' : picked.value, 'forward');
+  });
+
+  // ---------- It's too expensive: CTA follows the selected plan ----------
+  var planCta = phone.querySelector('[data-plan-cta]');
+  function updatePlanCta() {
+    var cheaper = phone.querySelector('input[name=plan]:checked').value === 'cheaper';
+    planCta.textContent = cheaper ? 'Switch to Basic' : 'Pause until 14 Mar';
+    planCta.dataset.accept = cheaper ? 'switched' : 'paused';
+  }
+  phone.querySelectorAll('input[name=plan]').forEach(function (input) {
+    input.addEventListener('change', updatePlanCta);
+  });
+
+  // ---------- Generic actions ----------
+  phone.addEventListener('click', function (event) {
+    var el = event.target.closest('button');
+    if (!el || el.disabled) return;
+
+    if (el.hasAttribute('data-open-flow')) {
+      show('reason', 'up');
+    } else if (el.hasAttribute('data-close')) {
+      show('membership', 'down');
+      if (current === 'membership' && el.textContent.trim() !== '') {
+        setTimeout(function () { showToast('Your membership stays active'); }, reduceMotion ? 0 : 300);
+      }
+    } else if (el.hasAttribute('data-lose')) {
+      show('lose-credits', 'forward');
+    } else if (el.dataset.next) {
+      show(el.dataset.next, 'forward');
+    } else if (el.dataset.accept) {
+      applyOutcome(el.dataset.accept);
+    } else if (el.hasAttribute('data-talk')) {
+      showToast('Chat with our support isn’t part of this prototype');
+    } else if (el.dataset.toast) {
+      showToast(el.dataset.toast + ' — not part of this prototype');
+    } else if (el.hasAttribute('data-reset')) {
+      resetDemo();
+      showToast('Demo restarted');
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && current !== 'membership') show('membership', 'down');
+  });
+})();

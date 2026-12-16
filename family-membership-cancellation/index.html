@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Hlídačky.cz — Family Membership Cancellation</title>
+  <link rel="icon" type="image/svg+xml" href="/hlidacky-logo_small.svg">
+  <link rel="stylesheet" href="/vendor/font-awesome/css/fa.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="phone-frame" id="phone">
+    <div class="status-bar">
+      <div class="notch-pill"></div>
+      <div class="status-time">9:41</div>
+      <div class="status-icons" aria-hidden="true">
+        <img src="/family-account-settings/assets/mobile-signal.svg" alt="" width="17" height="11">
+        <img src="/family-account-settings/assets/wifi.svg" alt="" width="16" height="11">
+        <img src="/family-account-settings/assets/battery.svg" alt="" width="25" height="12">
+      </div>
+    </div>
+
+    <!-- Membership (entry point, not in the Figma section) -->
+    <section class="screen screen--root is-open" data-screen="membership" aria-label="Membership">
+      <header class="app-header">
+        <i class="fa-light fa-star" aria-hidden="true"></i>
+        <h1>Membership</h1>
+      </header>
+      <div class="screen-scroll membership">
+        <div class="plan-card">
+          <div class="plan-card__top">
+            <div>
+              <p class="plan-card__eyebrow">Your plan</p>
+              <p class="plan-card__name">Premium</p>
+            </div>
+            <span class="status-pill" data-status-pill>Active</span>
+          </div>
+          <p class="plan-card__meta" data-status-text>677 Kč / month · renews on 12 Jan 2027</p>
+          <ul class="plan-card__list">
+            <li><i class="fa-regular fa-coins" aria-hidden="true"></i>400 Kč in credits</li>
+            <li><i class="fa-regular fa-comments" aria-hidden="true"></i>12 caregivers waiting for your reply</li>
+            <li><i class="fa-regular fa-shield-check" aria-hidden="true"></i>Insured bookings with Klára</li>
+          </ul>
+        </div>
+        <div class="membership__links">
+          <button class="link" type="button" data-open-flow>Cancel membership</button>
+          <button class="link link--muted" type="button" data-reset hidden>Restart demo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase 1 · Setting reason — Figma 8759:4473 -->
+    <section class="screen modal" data-screen="reason" aria-label="Cancel membership" aria-hidden="true">
+      <button class="modal__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+      <div class="modal__body">
+        <h2 class="modal__title">We are sorry to see you go...</h2>
+        <p class="modal__lead">What's the main reason?</p>
+        <div class="boxed-list" role="radiogroup" aria-label="Main reason">
+          <label class="boxed"><input type="radio" name="reason" value="found"><span>I found a sitter</span></label>
+          <label class="boxed"><input type="radio" name="reason" value="help"><span>Too few sitters, or none that fit</span></label>
+          <label class="boxed"><input type="radio" name="reason" value="pause"><span>I only needed care once</span></label>
+          <label class="boxed"><input type="radio" name="reason" value="pause"><span>I don’t need care right now</span></label>
+          <label class="boxed"><input type="radio" name="reason" value="cheaper"><span>It’s too expensive</span></label>
+          <label class="boxed"><input type="radio" name="reason" value="feedback"><span>I switched to another service</span></label>
+          <label class="boxed"><input type="radio" name="reason" value="feedback"><span>Features I need are missing</span></label>
+          <label class="boxed"><input type="radio" name="reason" value="other"><span>Something else</span></label>
+        </div>
+        <textarea class="textarea" rows="2" placeholder="You can specify the reason here." aria-label="Reason details"></textarea>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--primary" type="button" data-continue disabled>Continue <i class="fa-regular fa-chevron-right" aria-hidden="true"></i></button>
+        <button class="btn btn--tertiary" type="button" data-close>Keep my membership</button>
+        <button class="link" type="button" data-talk>Talk to us</button>
+      </footer>
+    </section>
+
+    <!-- Phase 2 · I found a sitter — Figma 8759:4783 -->
+    <section class="screen modal" data-screen="found" aria-label="Glad you found someone" aria-hidden="true">
+      <button class="modal__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+      <div class="modal__body">
+        <h2 class="modal__title">Glad you found someone!</h2>
+        <p class="modal__lead">Pause instead, and keep everything for next time:</p>
+        <div class="points">
+          <div class="point">
+            <span class="doodle" aria-hidden="true">
+              <img src="./assets/doodle-favourites-layer-2.svg" alt="" style="inset:18.06% 9.71% 19.45% 13.31%">
+              <img src="./assets/doodle-favourites-layer-3.svg" alt="" style="inset:12.26% 7.61% 15.89% 17.57%">
+              <img src="./assets/doodle-favourites-layer-1.svg" alt="" style="inset:8.66% 6.63% 5.86% 8.74%">
+            </span>
+            <span class="point__copy"><strong>4 favourite sitters and all your chats</strong><span>Pick up right where you left off.</span></span>
+          </div>
+          <div class="point">
+            <span class="doodle" aria-hidden="true">
+              <img src="./assets/doodle-credits-layer-2.svg" alt="" style="inset:13.58% 10.24% 19.72% 11.41%">
+              <img src="./assets/doodle-credits-layer-1.svg" alt="" style="inset:6.72% 13.79% 11.8% 10%">
+            </span>
+            <span class="point__copy"><strong>400 Kč credits</strong><span>They stay on your account.</span></span>
+          </div>
+        </div>
+        <div class="perks">
+          <p class="perks__title">Booking through us still gives you</p>
+          <ul>
+            <li><i class="fa-regular fa-check" aria-hidden="true"></i><span>Contact <b>unlimited</b> sitters</span></li>
+            <li><i class="fa-regular fa-check" aria-hidden="true"></i><span>Bookings with <b>insurance</b></span></li>
+            <li><i class="fa-regular fa-check" aria-hidden="true"></i><span>Last-minute search</span></li>
+            <li><i class="fa-regular fa-check" aria-hidden="true"></i><span>24/7 vet advice with</span>
+              <span class="petwiser" role="img" aria-label="Petwiser"><img src="./assets/petwiser-symbol.svg" alt="" width="18.6117" height="21"><img class="petwiser__wordmark" src="./assets/petwiser-wordmark.svg" alt="" width="50.9136" height="9.59845"></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--primary" type="button" data-accept="paused-3m">Pause for 3 months</button>
+        <button class="btn btn--tertiary" type="button" data-lose>Cancel membership</button>
+        <button class="link" type="button" data-talk>Talk to us</button>
+      </footer>
+    </section>
+
+    <!-- Phase 2 · Too few sitters, or none that fit — Figma 8759:4927 -->
+    <section class="screen modal" data-screen="help" aria-label="Sorry it hasn't worked out" aria-hidden="true">
+      <button class="modal__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+      <div class="modal__body">
+        <h2 class="modal__title">Sorry it hasn't worked out</h2>
+        <p class="modal__lead">Let us help, with 2 weeks free.</p>
+        <div class="points">
+          <div class="point">
+            <span class="doodle" aria-hidden="true">
+              <img src="./assets/doodle-help-layer-3.svg" alt="" style="inset:17.86% 9.74% 19.65% 13.28%">
+              <img src="./assets/doodle-help-layer-2.svg" alt="" style="inset:11.94% 10.62% 9.42% 13.51%">
+              <img src="./assets/doodle-help-layer-1.svg" alt="" style="inset:3.39% 3.6% 6.15% 7.15%">
+            </span>
+            <span class="point__copy"><strong>Personal help</strong><span>We'll contact you within 2 working days.</span></span>
+          </div>
+          <div class="point">
+            <span class="doodle" aria-hidden="true">
+              <img src="./assets/doodle-alerts-layer-2.svg" alt="" style="inset:18.76% 10.29% 18.73% 12.71%">
+              <img src="./assets/doodle-alerts-layer-3.svg" alt="" style="inset:27.96% 21.54% 14.95% 28.03%">
+              <img src="./assets/doodle-alerts-layer-1.svg" alt="" style="inset:5.71% 10.02% 11.99% 4.56%">
+            </span>
+            <span class="point__copy"><strong>New sitter alerts</strong><span>When someone joins near Praha 2.</span></span>
+          </div>
+          <div class="point">
+            <span class="doodle" aria-hidden="true">
+              <img src="./assets/doodle-gift-layer-3.svg" alt="" style="inset:18.76% 9.74% 18.76% 13.28%">
+              <img src="./assets/doodle-gift-layer-2.svg" alt="" style="inset:23.98% 23.6% 18.24% 24.47%">
+              <img src="./assets/doodle-gift-vector-0.svg" alt="" style="inset:17.02% 25.33% 82.9% 74.59%">
+              <img src="./assets/doodle-gift-vector-1.svg" alt="" style="inset:73.84% 9.68% 18.96% 83.13%">
+              <img src="./assets/doodle-gift-vector-2.svg" alt="" style="inset:76.47% 81.31% 16.34% 11.5%">
+              <img src="./assets/doodle-gift-vector-3.svg" alt="" style="inset:7.56% 44.63% 85.25% 48.18%">
+              <img src="./assets/doodle-gift-vector-4.svg" alt="" style="inset:19.11% 10.08% 74.51% 83.53%">
+              <img src="./assets/doodle-gift-vector-5.svg" alt="" style="inset:19.11% 10.08% 74.51% 83.53%">
+              <img src="./assets/doodle-gift-vector-6.svg" alt="" style="inset:25.14% 81.31% 72.92% 10.48%">
+              <img src="./assets/doodle-gift-vector-7.svg" alt="" style="inset:22.01% 84.45% 69.78% 13.61%">
+              <img src="./assets/doodle-gift-vector-6.svg" alt="" style="inset:88.69% 41.49% 9.37% 50.3%">
+              <img src="./assets/doodle-gift-vector-8.svg" alt="" style="inset:85.55% 44.63% 6.24% 53.43%">
+              <img src="./assets/doodle-gift-group-1.svg" alt="" style="inset:23% 22.0% 17.82% 23.5%">
+              <img src="./assets/doodle-gift-group-2.svg" alt="" style="inset:14.69% 28.36% 74.51% 29.41%">
+            </span>
+            <span class="point__copy"><strong>2 weeks free</strong><span>Next payment on 26 Jan 2027.</span></span>
+          </div>
+        </div>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--primary" type="button" data-accept="help">Get help and 2 weeks free</button>
+        <button class="btn btn--tertiary" type="button" data-lose>Cancel membership</button>
+        <button class="link" type="button" data-talk>Talk to us</button>
+      </footer>
+    </section>
+
+    <!-- Phase 2 · I only needed care once / I don't need care right now — Figma 8759:196685 -->
+    <section class="screen modal" data-screen="pause" aria-label="Don't need care right now" aria-hidden="true">
+      <button class="modal__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+      <div class="modal__body">
+        <h2 class="modal__title">Don't need care right now?</h2>
+        <p class="modal__lead">Pause payments. <b>Keep your sitters, chats and 400 Kč in credits.</b></p>
+        <p class="modal__lead">It resumes on 14 Mar 2027 at 677 Kč/month. We'll remind you a week before. Cancel anytime.</p>
+        <div class="point point--plain">
+          <span class="point__copy">
+            <strong>Need other help soon?</strong>
+            <span>Your membership covers these too. Resume anytime in one tap.</span>
+            <span class="services">
+              <span class="service"><img src="./assets/service-cleaning.jpg" alt="" width="48" height="48"><span>Cleaning</span></span>
+              <span class="service"><img src="./assets/service-pet-care.jpg" alt="" width="48" height="48"><span>Pet care</span></span>
+              <span class="service"><img src="./assets/service-senior-care.jpg" alt="" width="48" height="48"><span>Senior care</span></span>
+              <span class="service"><img src="./assets/service-tutoring.jpg" alt="" width="48" height="48"><span>Tutoring</span></span>
+            </span>
+          </span>
+        </div>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--primary" type="button" data-accept="paused">Pause until 14 Mar</button>
+        <button class="btn btn--tertiary" type="button" data-lose>Cancel membership</button>
+        <button class="link" type="button" data-talk>Talk to us</button>
+      </footer>
+    </section>
+
+    <!-- Phase 2 · It's too expensive — Figma 8759:197095 (current plan) / 8777:9370 (cheaper plan) -->
+    <section class="screen modal" data-screen="cheaper" aria-label="Pay less, keep searching" aria-hidden="true">
+      <button class="modal__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+      <div class="modal__body">
+        <h2 class="modal__title">Pay less, keep searching</h2>
+        <p class="modal__lead">A smaller plan may be all you need.</p>
+        <div class="plans" role="radiogroup" aria-label="Plan">
+          <label class="plan">
+            <span class="plan__row">
+              <input type="radio" name="plan" value="current" checked>
+              <span class="plan__name">Premium</span>
+              <span class="plan__price"><span class="price"><b>677</b> Kč</span><small>per month</small></span>
+            </span>
+            <span class="plan__foot">includes <b>200 Kč starting credit for your bookings</b></span>
+          </label>
+          <label class="plan plan--suggested">
+            <span class="pill pill--orange">Suggested</span>
+            <span class="plan__row">
+              <input type="radio" name="plan" value="cheaper">
+              <span class="plan__name">Basic</span>
+              <span class="plan__price"><span class="price"><b>349</b> Kč</span><small>per month</small></span>
+            </span>
+            <span class="plan__foot">includes <b>100 Kč starting credit for your bookings</b></span>
+          </label>
+          <span class="handwritten" aria-hidden="true">
+            <img src="./assets/handwritten-arrow.svg" alt="" width="34.8579" height="31.712">
+            <span>Starts 12 Jan 2027</span>
+          </span>
+        </div>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--primary" type="button" data-plan-cta data-accept="paused">Pause until 14 Mar</button>
+        <button class="btn btn--tertiary" type="button" data-lose>Cancel membership</button>
+        <button class="link" type="button" data-talk>Talk to us</button>
+      </footer>
+    </section>
+
+    <!-- Phase 2 · I switched to another service / Features I need are missing — Figma 8768:197381 -->
+    <section class="screen modal" data-screen="feedback" aria-label="Thanks for trying us" aria-hidden="true">
+      <button class="modal__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+      <div class="modal__body">
+        <h2 class="modal__title">Thanks for trying us</h2>
+        <p class="modal__lead">What was missing? (optional)</p>
+        <div class="boxed-list">
+          <label class="boxed boxed--check"><input type="checkbox"><span>More sitters</span></label>
+          <label class="boxed boxed--check"><input type="checkbox"><span>More reasonable prices</span></label>
+          <label class="boxed boxed--check"><input type="checkbox"><span>Feature C goes here</span></label>
+          <label class="boxed boxed--check"><input type="checkbox"><span>Feature D goes here</span></label>
+          <label class="boxed boxed--check"><input type="checkbox"><span>Feature E goes here</span></label>
+        </div>
+        <textarea class="textarea" rows="2" placeholder="You can specify the reason here." aria-label="What was missing"></textarea>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--tertiary" type="button" data-lose>Cancel membership</button>
+        <button class="link" type="button" data-talk>Talk to us</button>
+      </footer>
+    </section>
+
+    <!-- Phase 3 · What family will lose: credits — Figma 8768:198210 -->
+    <section class="screen modal modal--wizard" data-screen="lose-credits" aria-label="Membership cancellation" aria-hidden="true">
+      <header class="wizard-header">
+        <img src="./assets/hlidacky-symbol.svg" alt="" width="40" height="40">
+        <p>Membership cancellation</p>
+        <button class="wizard-header__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+      </header>
+      <div class="progress" style="--progress: 3" aria-hidden="true"></div>
+      <div class="wizard-stage">
+      <div class="modal__body">
+        <h2 class="modal__title">You've <b>400 Kč credits</b></h2>
+        <div class="offer">
+          <p class="offer__title">Don’t lose them. Use them on your next booking</p>
+          <p class="offer__text">400 Kč covers about 2 hours of babysitting.</p>
+          <button class="btn btn--primary" type="button" data-toast="Opening a new booking with your 400 Kč">Book with my 400 Kč</button>
+          <button class="offer__keep" type="button" data-close>Keep my membership for now</button>
+        </div>
+        <div class="alert">
+          <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
+          <div><strong>If you cancel, you lose them</strong><p>Your credits go to 0 Kč on 12 Jan 2027, when your membership ends.</p></div>
+        </div>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--tertiary" type="button" data-next="lose-chats">I understand I will lose my credits...</button>
+        <button class="link" type="button" data-toast="Opening your bookings">Go to my bookings</button>
+      </footer>
+      </div>
+    </section>
+
+    <!-- Phase 3 · What family will lose: waiting caregivers — Figma 8770:8043 -->
+    <section class="screen modal modal--wizard" data-screen="lose-chats" aria-label="Membership cancellation" aria-hidden="true">
+      <header class="wizard-header">
+        <img src="./assets/hlidacky-symbol.svg" alt="" width="40" height="40">
+        <p>Membership cancellation</p>
+        <button class="wizard-header__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+      </header>
+      <div class="progress" style="--progress: 6" aria-hidden="true"></div>
+      <div class="wizard-stage">
+      <div class="modal__body">
+        <h2 class="modal__title">12 caregivers are waiting for your reply</h2>
+        <div class="offer">
+          <p class="offer__title">Klára sent you a message</p>
+          <div class="message">
+            <img class="message__avatar" src="./assets/avatar-message.jpg" alt="Klára" width="32" height="32">
+            <div class="message__bubble-wrap">
+              <p class="message__bubble">Hi! I'd love to help with your Tuesday afternoons. I've looked after toddlers for 5 years and live just around the corner ⭐️</p>
+              <time class="message__time">12:40</time>
+            </div>
+          </div>
+          <button class="btn btn--primary" type="button" data-toast="Opening your messages">Reply to messages</button>
+          <button class="offer__keep" type="button" data-close>Keep my membership for now</button>
+        </div>
+        <div class="alert">
+          <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
+          <div><strong>If you cancel, you can’t reply</strong><p>From 12 Jan 2027 you won’t be able to message them.</p></div>
+        </div>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--tertiary" type="button" data-next="lose-insurance">I’m ok ignoring these messages...</button>
+        <button class="link" type="button" data-toast="Opening your messages">Take me to messages</button>
+      </footer>
+      </div>
+    </section>
+
+    <!-- Phase 3 · What family will lose: insurance — Figma 8770:8337 -->
+    <section class="screen modal modal--wizard" data-screen="lose-insurance" aria-label="Membership cancellation" aria-hidden="true">
+      <header class="wizard-header">
+        <img src="./assets/hlidacky-symbol.svg" alt="" width="40" height="40">
+        <p>Membership cancellation</p>
+        <button class="wizard-header__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+      </header>
+      <div class="progress" style="--progress: 9" aria-hidden="true"></div>
+      <div class="wizard-stage">
+      <div class="modal__body">
+        <h2 class="modal__title">You will lose insurance included in every booking</h2>
+        <div class="offer">
+          <img class="offer__logo" src="./assets/hlidacky-protect-logo.svg" alt="Hlídačky Protect" width="133.464" height="24">
+          <p class="offer__title">Try insured booking Klára,<br>Jana or other caregiver?</p>
+          <div class="avatars">
+            <img src="./assets/avatar-1.jpg" alt="" width="48" height="48">
+            <img src="./assets/avatar-2.jpg" alt="" width="48" height="48">
+            <img src="./assets/avatar-3.jpg" alt="" width="48" height="48">
+            <img src="./assets/avatar-4.jpg" alt="" width="48" height="48">
+            <span class="avatars__more">+2</span>
+          </div>
+          <p class="offer__text"><b>97% bookings</b> are rated 🙂 or 😍</p>
+          <button class="btn btn--primary" type="button" data-toast="Opening a new insured booking">Create booking</button>
+          <button class="offer__keep" type="button" data-close>Keep my membership for now</button>
+        </div>
+        <div class="alert">
+          <i class="fa-regular fa-circle-info" aria-hidden="true"></i>
+          <div><strong>If you cancel, your booking will not be insured</strong><p>From 12 Jan 2027 you book and pay outside Hlídačky.cz</p></div>
+        </div>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--tertiary" type="button" data-next="recap">I understand I will lose my insurance...</button>
+        <button class="link" type="button" data-close>Keep membership for now</button>
+      </footer>
+      </div>
+    </section>
+
+    <!-- Phase 4 · Recap — Figma 8770:8641 -->
+    <section class="screen modal modal--wizard" data-screen="recap" aria-label="Membership cancellation" aria-hidden="true">
+      <header class="wizard-header">
+        <img src="./assets/hlidacky-symbol.svg" alt="" width="40" height="40">
+        <p>Membership cancellation</p>
+        <button class="wizard-header__close" type="button" aria-label="Close" data-close><i class="fa-light fa-xmark" aria-hidden="true"></i></button>
+      </header>
+      <div class="progress" style="--progress: 10" aria-hidden="true"></div>
+      <div class="wizard-stage">
+      <div class="modal__body">
+        <h2 class="modal__title">On 12 Jan 2027 you’ll lose</h2>
+        <ul class="losses">
+          <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>400 Kč in credits</li>
+          <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>Replies to 12 waiting caregivers</li>
+          <li><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>Insured bookings with Klára</li>
+        </ul>
+      </div>
+      <footer class="modal__footer">
+        <button class="btn btn--tertiary" type="button" data-accept="cancelled">Cancel membership</button>
+        <button class="link" type="button" data-close>Keep membership for now</button>
+      </footer>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMessage"></span></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
