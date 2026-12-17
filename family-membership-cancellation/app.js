@@ -130,7 +130,7 @@
     'paused-3m': { pill: 'Paused', cls: 'is-paused', text: 'Paused until 16 Mar 2027 · then 677 Kč / month', toast: 'Membership paused for 3 months' },
     paused: { pill: 'Paused', cls: 'is-paused', text: 'Paused until 14 Mar 2027 · then 677 Kč / month', toast: 'Membership paused until 14 Mar' },
     help: { pill: 'Active', cls: '', text: '2 weeks free · next payment on 26 Jan 2027', toast: 'We’ll contact you within 2 working days' },
-    switched: { pill: 'Active', cls: '', plan: 'Basic', text: '349 Kč / month · starts on 12 Jan 2027', toast: 'You’ll switch to Basic on 12 Jan 2027' },
+    switched: { pill: 'Active', cls: '', plan: 'Quarterly', text: '349 Kč / month · starts on 12 Jan 2027', toast: 'You’ll switch to Quarterly on 12 Jan 2027' },
     cancelled: { pill: 'Cancelled', cls: 'is-cancelled', text: 'Active until 12 Jan 2027 · no further payments', toast: 'Membership cancelled. It stays active until 12 Jan 2027.' }
   };
 
@@ -139,7 +139,7 @@
     pill.textContent = o.pill;
     pill.className = 'status-pill ' + o.cls;
     statusText.textContent = o.text;
-    planName.textContent = o.plan || 'Premium';
+    planName.textContent = o.plan || 'Monthly';
     openFlowLink.hidden = key === 'cancelled';
     resetLink.hidden = false;
     show('membership', 'down');
@@ -150,7 +150,7 @@
     pill.textContent = 'Active';
     pill.className = 'status-pill';
     statusText.textContent = '677 Kč / month · renews on 12 Jan 2027';
-    planName.textContent = 'Premium';
+    planName.textContent = 'Monthly';
     openFlowLink.hidden = false;
     resetLink.hidden = true;
     phone.querySelectorAll('input[type=radio][name=reason], input[type=checkbox]').forEach(function (i) { i.checked = false; });
@@ -175,7 +175,7 @@
   var planCta = phone.querySelector('[data-plan-cta]');
   function updatePlanCta() {
     var cheaper = phone.querySelector('input[name=plan]:checked').value === 'cheaper';
-    planCta.textContent = cheaper ? 'Switch to Basic' : 'Pause until 14 Mar';
+    planCta.textContent = cheaper ? 'Switch to Quarterly' : 'Pause until 14 Mar';
     planCta.dataset.accept = cheaper ? 'switched' : 'paused';
   }
   phone.querySelectorAll('input[name=plan]').forEach(function (input) {
