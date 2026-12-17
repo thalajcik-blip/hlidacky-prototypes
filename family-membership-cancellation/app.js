@@ -211,6 +211,6 @@
   });
 
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && current !== 'membership') show('membership', 'down');
+    if (event.key === 'Escape' && current !== 'membership' && !document.querySelector('dialog[open]')) show('membership', 'down');
   });
 })();
