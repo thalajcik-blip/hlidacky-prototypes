@@ -61,6 +61,7 @@
   function openWizard() {
     if (busy || open) return;
     open = true;
+    shuffleReasons();
     Object.keys(steps).forEach(function (key) { steps[key].hidden = key !== 'reason'; });
     step = 'reason';
     setBar(steps.reason.dataset.progress, true);
@@ -160,6 +161,19 @@
   }
 
   // ---------- Reason ----------
+  // The reasons come in a fresh random order each time the flow opens, so
+  // none gets picked just for being first; "Something else" stays last.
+  var reasonList = phone.querySelector('[role=radiogroup][aria-label="Main reason"]');
+  function shuffleReasons() {
+    var items = Array.prototype.slice.call(reasonList.children);
+    var last = items.filter(function (el) { return el.querySelector('input[value=other]'); });
+    var rest = items.filter(function (el) { return last.indexOf(el) === -1; });
+    for (var i = rest.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = rest[i]; rest[i] = rest[j]; rest[j] = t;
+    }
+    rest.concat(last).forEach(function (el) { reasonList.appendChild(el); });
+  }
   var continueBtn = phone.querySelector('[data-continue]');
   phone.querySelectorAll('input[name=reason]').forEach(function (input) {
     input.addEventListener('change', function () { continueBtn.disabled = false; });
