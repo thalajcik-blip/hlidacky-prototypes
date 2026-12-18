@@ -4,6 +4,10 @@
 // The dialog opens from the button beside the phone on desktop and from the
 // "Prototype settings" link on the membership page (the only way on phones,
 // where the phone fills the screen).
+//
+// A version can add its own settings by setting window.PROTO_SETTINGS_EXTRA
+// before this script runs: a list of { name, legend, options: [{ id, name,
+// text }], value(), onChange(id) }. Those apply in place, without a reload.
 (function () {
   'use strict';
 
@@ -19,16 +23,30 @@
       href: '/family-membership-cancellation/v2/',
       name: 'v2 · One wizard',
       text: 'Reason, counter-offer, losses and confirmation in one continuous wizard with a progress bar.'
+    },
+    {
+      id: 'v3',
+      href: '/family-membership-cancellation/v3/',
+      name: 'v3 · Personal first step',
+      text: 'The wizard opens with a step for the kind of family, then asks when they will need us again.'
     }
   ];
   var current = document.documentElement.dataset.version || 'v1';
 
-  var options = VERSIONS.map(function (v) {
-    return '<label class="setting-option">' +
-      '<input type="radio" name="proto-version" value="' + v.id + '"' + (v.id === current ? ' checked autofocus' : '') + '>' +
-      '<span><strong>' + v.name + '</strong><small>' + v.text + '</small></span>' +
-      '</label>';
-  }).join('');
+  var extras = window.PROTO_SETTINGS_EXTRA || [];
+
+  function radios(group, list, checked, focus) {
+    return list.map(function (o) {
+      return '<label class="setting-option">' +
+        '<input type="radio" name="' + group + '" value="' + o.id + '"' + (o.id === checked ? ' checked' + (focus ? ' autofocus' : '') : '') + '>' +
+        '<span><strong>' + o.name + '</strong><small>' + o.text + '</small></span>' +
+        '</label>';
+    }).join('');
+  }
+  var fieldsets = '<fieldset><legend>Version</legend>' + radios('proto-version', VERSIONS, current, true) + '</fieldset>' +
+    extras.map(function (x) {
+      return '<fieldset><legend>' + x.legend + '</legend>' + radios('proto-' + x.name, x.options, x.value(), false) + '</fieldset>';
+    }).join('');
 
   var dialog = document.createElement('dialog');
   dialog.className = 'proto-settings';
@@ -39,7 +57,7 @@
         '<h2 id="proto-settings-title">Prototype settings</h2>' +
         '<button class="proto-settings__close" value="cancel" aria-label="Close"><i class="fa-light fa-xmark" aria-hidden="true"></i></button>' +
       '</div>' +
-      '<fieldset><legend>Version</legend>' + options + '</fieldset>' +
+      fieldsets +
     '</form>';
   document.body.appendChild(dialog);
 
@@ -58,6 +76,12 @@
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener('change', function (event) {
+    var extra = extras.filter(function (x) { return event.target.name === 'proto-' + x.name; })[0];
+    if (extra) {
+      extra.onChange(event.target.value);
+      dialog.close();
+      return;
+    }
     var picked = VERSIONS.filter(function (v) { return v.id === event.target.value; })[0];
     if (picked && picked.id !== current) window.location.href = picked.href;
   });

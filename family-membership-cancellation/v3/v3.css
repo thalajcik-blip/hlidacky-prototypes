@@ -1,0 +1,87 @@
+/* Family Membership Cancellation v3 — a personal first step for three kinds
+   of family (Figma section 8796:10316). Shared pieces come from ../style.css
+   and ../v2/v2.css; this file only adds what v3 introduces. */
+
+/* ---------- Active family: stats ---------- */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 12px 12px 8px;
+  border-radius: 8px;
+  background: var(--slate-100);
+  color: var(--text);
+  text-align: center;
+}
+.stat strong { font-size: 24px; font-weight: 700; line-height: 1.32; letter-spacing: -0.24px; }
+.stat span { font-size: 14px; font-weight: 300; line-height: 1.4; letter-spacing: -0.16px; }
+
+/* ---------- Active family: a review they wrote ---------- */
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 16px;
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  background: #fff;
+}
+.quote__sitter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray-300);
+}
+.quote__avatar { position: relative; flex: 0 0 56px; height: 48px; }
+.quote__avatar > img {
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(42, 53, 57, 0.2);
+}
+.quote__badge {
+  position: absolute;
+  left: 36px;
+  top: 28px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3.3px 4.4px rgba(139, 145, 163, 0.24);
+}
+.quote__badge img { position: absolute; left: 4px; top: 4px; width: 11.03px; height: auto; }
+.quote__info { display: flex; flex-direction: column; gap: 4px; }
+.quote__info strong { font-size: 18px; font-weight: 400; line-height: 1.5; letter-spacing: -0.16px; color: var(--pink); }
+.stars { display: flex; gap: 2px; }
+.stars img { width: 16px; height: 16px; }
+.quote blockquote { font-size: 16px; font-weight: 300; line-height: 1.5; letter-spacing: -0.24px; color: var(--gray-700); }
+
+/* ---------- Trying it out: what they've done ---------- */
+.done-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.done-list li { display: flex; gap: 8px; align-items: flex-start; font-size: 16px; line-height: 1.45; color: var(--text); }
+.done-list i { flex: 0 0 24px; height: 24px; display: grid; place-items: center; font-size: 20px; color: var(--green-400); }
+
+/* ---------- Offer card with one green CTA ---------- */
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  border-radius: 3px;
+  background: var(--slate-100);
+  text-align: center;
+}
+.offer-card__title { font-size: 18px; font-weight: 700; line-height: 24px; letter-spacing: -0.5px; color: var(--text); margin-bottom: -8px; }
+.offer-card__text { max-width: 288px; font-size: 14px; font-weight: 300; line-height: 20px; color: var(--text); }
+.offer-card .btn { width: 100%; }
+.offer-card.is-entering { animation: offer-in 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes offer-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .offer-card.is-entering { animation: none; } }

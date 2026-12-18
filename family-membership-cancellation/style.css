@@ -574,6 +574,7 @@ button { cursor: pointer; }
 .proto-settings__head h2 { font-size: 18px; font-weight: 500; }
 .proto-settings__close { width: 32px; height: 32px; margin-right: -6px; border: 0; background: none; font-size: 22px; color: var(--gray-500); }
 .proto-settings fieldset { display: flex; flex-direction: column; gap: 8px; border: 0; }
+.proto-settings fieldset + fieldset { margin-top: 20px; }
 .proto-settings legend { margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--gray-500); }
 .setting-option {
   display: flex;
