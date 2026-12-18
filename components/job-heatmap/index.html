@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Heatmap</title>
+  <link rel="icon" type="image/svg+xml" href="/hlidacky-logo_small.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <a class="back-link" href="/components/">← Components</a>
+    <h1>Job heatmap</h1>
+    <p class="lede"><span id="country-name">Czech Republic</span> · where families posted jobs in the last 12 weeks <span class="demo-badge">Demo data</span></p>
+
+    <div class="segmented" id="vertical-control" role="radiogroup" aria-label="Vertical"></div>
+
+    <figure class="map-card">
+      <div class="map-stack" id="map-stack">
+        <svg class="map map--base" id="map-base" aria-hidden="true"></svg>
+        <canvas class="heat" id="heat" aria-hidden="true"></canvas>
+        <svg class="map map--overlay" id="map-overlay" role="img" aria-label="Heatmap of job posts"></svg>
+      </div>
+      <figcaption class="legend">
+        <span>Fewer jobs</span><span class="legend-ramp" aria-hidden="true"></span><span>More jobs</span>
+      </figcaption>
+    </figure>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

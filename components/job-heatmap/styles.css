@@ -1,0 +1,47 @@
+@font-face { font-family: Soleil; font-weight: 600; font-display: swap; src: url('/components/animated-maps/assets/fonts/soleil-600.woff2') format('woff2'); }
+@font-face { font-family: Soleil; font-weight: 700; font-display: swap; src: url('/components/animated-maps/assets/fonts/soleil-700.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 400; font-display: swap; src: url('/components/animated-maps/assets/fonts/dmsans-400.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 700; font-display: swap; src: url('/components/animated-maps/assets/fonts/dmsans-700.woff2') format('woff2'); }
+
+:root {
+  --ink: #202b2e;
+  --muted: #6d777a;
+  --line: #e6e9e7;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; color: var(--ink); background: #f4f5f4; font-family: 'DM Sans', Arial, sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
+
+.page { max-width: 1040px; margin: 0 auto; padding: 24px 24px 48px; }
+.back-link { display: inline-block; margin-bottom: 10px; color: var(--muted); font-size: 13px; text-decoration: none; }
+.back-link:hover { color: var(--ink); }
+h1 { margin: 0; font-family: Soleil, 'DM Sans', Arial, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+.lede { margin: 6px 0 18px; color: var(--muted); }
+.demo-badge { display: inline-block; margin-left: 6px; padding: 2px 8px; color: #d63c52; background: #fde4e8; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }
+
+.map-card { margin: 0; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.map-stack { position: relative; }
+.map { display: block; width: 100%; height: auto; }
+.map--overlay, .heat { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map--overlay { overflow: visible; pointer-events: none; }
+
+.region-fill { fill: #eceeed; }
+.region-line { fill: none; stroke: #fff; stroke-width: 1.5; stroke-opacity: .7; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.city-dot { fill: var(--ink); }
+.city-name { fill: var(--ink); font-family: Soleil, 'DM Sans', Arial, sans-serif; font-weight: 600; paint-order: stroke; stroke: rgb(255 255 255 / 90%); stroke-width: .3em; stroke-linejoin: round; }
+
+.legend { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 14px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.legend-ramp { width: 160px; height: 8px; border-radius: 4px; }  /* gradient set by app.js */
+
+.segmented { display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; margin-bottom: 14px; padding: 3px; background: #e9ecea; border-radius: 10px; }
+.segmented button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; color: var(--muted); background: none; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .15s, color .15s; }
+.segmented button i { width: 10px; height: 10px; border-radius: 50%; }
+.segmented button[aria-checked="true"] { color: var(--ink); background: #fff; box-shadow: 0 1px 3px rgb(32 43 46 / 12%); }
+.segmented button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+@media (max-width: 640px) {
+  .page { padding: 16px 12px 40px; }
+  h1 { font-size: 24px; }
+  .map-card { padding: 10px; }
+  .legend { justify-content: center; }
+}

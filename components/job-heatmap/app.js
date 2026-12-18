@@ -1,0 +1,222 @@
+const SVG_NS = 'http://www.w3.org/2000/svg'
+
+// One ramp per vertical, 100 → 500 in its brand colour. Values are Hlídačky's
+// --color-<hue>-100…500 tokens from their application.css.
+const VERTICALS = {
+  babysitting: { label: 'Babysitting', ramp: ['#FEECEE', '#FFD5DA', '#FF9BA7', '#F96073', '#E6213A'] },
+  'pet-care': { label: 'Pet care', ramp: ['#E0FAF1', '#88FFD4', '#34F5AF', '#00D98B', '#00BD79'] },
+  cleaning: { label: 'Cleaning', ramp: ['#E7F9FC', '#C3F6FF', '#62E4FB', '#35CFEA', '#00B8D8'] },
+  'senior-care': { label: 'Senior care', ramp: ['#FFF1E5', '#FEE7D1', '#FFA945', '#FD8B25', '#ED7000'] },
+  tutoring: { label: 'Tutoring', ramp: ['#F6EBFF', '#E4C1FF', '#CD8EFF', '#B85EFF', '#A533FF'] },
+}
+const RADIUS = { share: 0.032, min: 10, max: 30 }  // kernel radius: share of map width, clamped in CSS px
+const CELL = 2            // CSS px per density cell; the grid is upscaled smoothly
+const SATURATE = 0.5      // share of the peak density that already reads as full red
+const GAMMA = 0.6         // < 1 lifts small towns so Prague doesn't flatten everything else
+const CUTOFF = 0.1        // below this (0–1) nothing is drawn, so quiet areas stay map-grey
+const FADE_IN = 0.16      // density at which colour reaches full opacity: short, since the hue already carries intensity
+const MAX_OPACITY = 0.92
+const LABEL_PX = 12
+
+const $ = id => document.getElementById(id)
+const stack = $('map-stack')
+const base = $('map-base')
+const overlay = $('map-overlay')
+const canvas = $('heat')
+
+let country
+let viewBox
+let clipPath = new Path2D()
+let points = []      // [x, y, weight] in map units
+let labels = []
+let palette
+let vertical = new URLSearchParams(location.search).get('vertical')
+if (!VERTICALS[vertical]) vertical = 'babysitting'
+
+const mercY = lat => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))
+
+function makeProjection(box) {
+  const { west, east, north, south } = country.bounds
+  return (lat, lon) => [
+    box.x + ((lon - west) / (east - west)) * box.width,
+    box.y + ((mercY(north) - mercY(lat)) / (mercY(north) - mercY(south))) * box.height,
+  ]
+}
+
+const rampStops = ramp => ramp.map((color, i) => [i / (ramp.length - 1), color])
+
+function buildPalette(ramp) {
+  const c = document.createElement('canvas')
+  c.width = 256
+  c.height = 1
+  const ctx = c.getContext('2d')
+  const g = ctx.createLinearGradient(0, 0, 256, 0)
+  rampStops(ramp).forEach(([at, color]) => g.addColorStop(at, color))
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, 256, 1)
+  return ctx.getImageData(0, 0, 256, 1).data
+}
+
+const el = (name, attrs) => {
+  const node = document.createElementNS(SVG_NS, name)
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v)
+  return node
+}
+
+async function loadMap() {
+  const markup = await (await fetch(country.asset)).text()
+  const doc = new DOMParser().parseFromString(markup, 'image/svg+xml')
+  const ds = [...doc.querySelectorAll('path')].map(p => p.getAttribute('d'))
+  base.replaceChildren()
+  overlay.replaceChildren()
+  clipPath = new Path2D()
+  for (const d of ds) {
+    base.appendChild(el('path', { d, class: 'region-fill', 'fill-rule': 'evenodd' }))
+    clipPath.addPath(new Path2D(d))
+  }
+  // Borders go under the heat, after every fill so no region paints over a neighbour's edge.
+  for (const d of ds) base.appendChild(el('path', { d, class: 'region-line' }))
+  const box = base.getBBox()
+  const pad = 24
+  viewBox = { x: box.x - pad, y: box.y - pad, w: box.width + pad * 2, h: box.height + pad * 2 }
+  for (const svg of [base, overlay]) svg.setAttribute('viewBox', `${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`)
+  return makeProjection(box)
+}
+
+function buildLabels(project) {
+  labels = country.labels.map(city => {
+    const [x, y] = project(city.lat, city.lon)
+    const g = el('g', { class: 'city' })
+    const dot = el('circle', { class: 'city-dot', cx: x, cy: y })
+    const text = el('text', { class: 'city-name', y, 'dominant-baseline': 'central', 'text-anchor': city.side === 'left' ? 'end' : 'start' })
+    text.textContent = city.name
+    g.append(dot, text)
+    overlay.appendChild(g)
+    return { x, side: city.side, dot, text }
+  })
+}
+
+// Labels are sized in screen pixels, not map units, so they stay legible
+// when a phone shrinks the map to a fifth of its artwork size.
+function sizeLabels(scale) {
+  for (const label of labels) {
+    label.dot.setAttribute('r', 2.5 / scale)
+    label.text.style.fontSize = `${LABEL_PX / scale}px`
+    label.text.setAttribute('x', label.x + ((label.side === 'left' ? -6 : 6) / scale))
+  }
+}
+
+/* Kernel density on a coarse grid, then a colour lookup per cell. Doing the
+   sum ourselves, instead of stacking translucent circles, keeps the scale
+   linear in job count, so GAMMA is the only thing shaping the look. */
+function drawHeat() {
+  const rect = stack.getBoundingClientRect()
+  if (!rect.width) return
+  const dpr = window.devicePixelRatio || 1
+  canvas.width = Math.round(rect.width * dpr)
+  canvas.height = Math.round(rect.height * dpr)
+  const scale = rect.width / viewBox.w      // CSS px per map unit
+  sizeLabels(scale)
+
+  const gw = Math.ceil(rect.width / CELL)
+  const gh = Math.ceil(rect.height / CELL)
+  const k = gw / viewBox.w                  // cells per map unit
+  const radiusPx = Math.min(RADIUS.max, Math.max(RADIUS.min, rect.width * RADIUS.share))
+  const rc = radiusPx / CELL
+  const span = Math.ceil(rc)
+  const kernel = []
+  for (let dy = -span; dy <= span; dy++) {
+    for (let dx = -span; dx <= span; dx++) {
+      const q = (dx * dx + dy * dy) / (rc * rc)
+      if (q < 1) kernel.push(dx, dy, (1 - q) * (1 - q))
+    }
+  }
+
+  const grid = new Float32Array(gw * gh)
+  for (const [x, y, w] of points) {
+    const cx = Math.round((x - viewBox.x) * k)
+    const cy = Math.round((y - viewBox.y) * k)
+    for (let i = 0; i < kernel.length; i += 3) {
+      const gx = cx + kernel[i]
+      const gy = cy + kernel[i + 1]
+      if (gx >= 0 && gy >= 0 && gx < gw && gy < gh) grid[gy * gw + gx] += kernel[i + 2] * w
+    }
+  }
+
+  let max = 0
+  for (const v of grid) if (v > max) max = v
+  const small = document.createElement('canvas')
+  small.width = gw
+  small.height = gh
+  const sctx = small.getContext('2d')
+  const img = sctx.createImageData(gw, gh)
+  for (let i = 0; i < grid.length; i++) {
+    if (!grid[i]) continue
+    const t = Math.min(1, grid[i] / (max * SATURATE)) ** GAMMA
+    if (t < CUTOFF) continue
+    const p = Math.min(255, Math.round(t * 255)) * 4
+    img.data[i * 4] = palette[p]
+    img.data[i * 4 + 1] = palette[p + 1]
+    img.data[i * 4 + 2] = palette[p + 2]
+    img.data[i * 4 + 3] = Math.round(Math.min(1, (t - CUTOFF) / (FADE_IN - CUTOFF)) * MAX_OPACITY * 255)
+  }
+  sctx.putImageData(img, 0, 0)
+
+  const ctx = canvas.getContext('2d')
+  const s = (rect.width * dpr) / viewBox.w  // canvas px per map unit
+  ctx.save()
+  ctx.setTransform(s, 0, 0, s, -viewBox.x * s, -viewBox.y * s)
+  ctx.clip(clipPath)                        // heat stays inside the border
+  ctx.setTransform(1, 0, 0, 1, 0, 0)
+  ctx.imageSmoothingEnabled = true
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(small, 0, 0, gw * CELL * dpr, gh * CELL * dpr)
+  ctx.restore()
+}
+
+function setVertical(id) {
+  vertical = id
+  const { ramp } = VERTICALS[id]
+  palette = buildPalette(ramp)
+  document.querySelector('.legend-ramp').style.background =
+    `linear-gradient(90deg, ${rampStops(ramp).map(([at, c]) => `${c} ${at * 100}%`).join(', ')})`
+  for (const btn of $('vertical-control').querySelectorAll('button')) btn.setAttribute('aria-checked', String(btn.dataset.vertical === id))
+  const url = new URL(location.href)
+  url.searchParams.set('vertical', id)
+  history.replaceState(null, '', url)
+}
+
+function buildVerticalControl() {
+  const control = $('vertical-control')
+  control.innerHTML = Object.entries(VERTICALS).map(([id, v]) =>
+    `<button type="button" role="radio" data-vertical="${id}" aria-checked="false"><i style="background:${v.ramp[4]}"></i>${v.label}</button>`).join('')
+  control.addEventListener('click', e => {
+    const btn = e.target.closest('button')
+    if (!btn || btn.dataset.vertical === vertical) return
+    setVertical(btn.dataset.vertical)
+    drawHeat()
+  })
+}
+
+async function init() {
+  buildVerticalControl()
+  setVertical(vertical)
+  country = COUNTRIES.cz
+  $('country-name').textContent = country.name
+  const [project, dataset] = await Promise.all([
+    loadMap(),
+    fetch(country.dataset).then(r => r.json()),
+  ])
+  points = dataset.points.map(([lat, lon, w = 1]) => [...project(lat, lon), w])
+  buildLabels(project)
+  overlay.setAttribute('aria-label', `Heatmap of ${points.length} job posts in ${country.name}`)
+  await document.fonts.ready
+  drawHeat()
+  let frame
+  new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(drawHeat) }).observe(stack)
+}
+
+init().catch(err => {
+  console.error(err)
+  stack.insertAdjacentHTML('beforeend', `<p style="color:#c2410c">Map failed to load: ${err.message}</p>`)
+})
