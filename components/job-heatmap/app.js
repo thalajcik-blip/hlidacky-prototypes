@@ -20,6 +20,7 @@ const CUTOFF = 0.1        // below this (0–1) nothing is drawn, so quiet areas
 const FADE_IN = 0.16      // density at which colour reaches full opacity: short, since the hue already carries intensity
 const MAX_OPACITY = 1
 const LABEL_PX = 12
+const SHORT_LABELS_BELOW = 560  // map width in CSS px under which area labels use `short`
 
 const $ = id => document.getElementById(id)
 const stack = $('map-stack')
@@ -27,14 +28,18 @@ const base = $('map-base')
 const overlay = $('map-overlay')
 const canvas = $('heat')
 
-let country
+let country           // the MAPS entry on screen: a country or a city
 let viewBox
 let clipPath = new Path2D()
 let points = []      // [x, y, weight] in map units
 let labels = []
 let palette
-let vertical = new URLSearchParams(location.search).get('vertical')
+const params = new URLSearchParams(location.search)
+let vertical = params.get('vertical')
 if (!VERTICALS[vertical]) vertical = 'babysitting'
+let mapId = params.get('map')
+if (!MAPS[mapId]) mapId = 'cz'
+let loadToken = 0
 
 const mercY = lat => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))
 
@@ -66,8 +71,7 @@ const el = (name, attrs) => {
   return node
 }
 
-async function loadMap() {
-  const markup = await (await fetch(country.asset)).text()
+function loadMap(markup) {
   const doc = new DOMParser().parseFromString(markup, 'image/svg+xml')
   const ds = [...doc.querySelectorAll('path')].map(p => p.getAttribute('d'))
   base.replaceChildren()
@@ -87,24 +91,33 @@ async function loadMap() {
 }
 
 function buildLabels(project) {
-  labels = country.labels.map(city => {
-    const [x, y] = project(city.lat, city.lon)
-    const g = el('g', { class: 'city' })
-    const dot = el('circle', { class: 'city-dot', cx: x, cy: y })
-    const text = el('text', { class: 'city-name', y, 'dominant-baseline': 'central', 'text-anchor': city.side === 'left' ? 'end' : 'start' })
-    text.textContent = city.name
-    g.append(dot, text)
+  labels = country.labels.map(place => {
+    const [x, y] = project(place.lat, place.lon)
+    const g = el('g', { class: place.side ? 'city' : 'area' })
+    const text = el('text', { class: 'city-name', y, 'dominant-baseline': 'central',
+      'text-anchor': !place.side ? 'middle' : place.side === 'left' ? 'end' : 'start' })
+    text.textContent = place.name
+    // Cities get a dot; areas are named in place.
+    const dot = place.side ? el('circle', { class: 'city-dot', cx: x, cy: y }) : null
+    if (dot) g.appendChild(dot)
+    g.appendChild(text)
     overlay.appendChild(g)
-    return { x, side: city.side, dot, text }
+    return { x, side: place.side, name: place.name, short: place.short, dot, text }
   })
 }
 
 // Labels are sized in screen pixels, not map units, so they stay legible
 // when a phone shrinks the map to a fifth of its artwork size.
-function sizeLabels(scale) {
+function sizeLabels(scale, width) {
+  const narrow = width < SHORT_LABELS_BELOW
   for (const label of labels) {
-    label.dot.setAttribute('r', 2.5 / scale)
     label.text.style.fontSize = `${LABEL_PX / scale}px`
+    if (!label.side) {
+      label.text.setAttribute('x', label.x)
+      label.text.textContent = narrow && label.short ? label.short : label.name
+      continue
+    }
+    label.dot.setAttribute('r', 2.5 / scale)
     label.text.setAttribute('x', label.x + ((label.side === 'left' ? -6 : 6) / scale))
   }
 }
@@ -114,12 +127,12 @@ function sizeLabels(scale) {
    linear in job count, so GAMMA is the only thing shaping the look. */
 function drawHeat() {
   const rect = stack.getBoundingClientRect()
-  if (!rect.width) return
+  if (!rect.width || !viewBox) return   // nothing to draw before the first map loads
   const dpr = window.devicePixelRatio || 1
   canvas.width = Math.round(rect.width * dpr)
   canvas.height = Math.round(rect.height * dpr)
   const scale = rect.width / viewBox.w      // CSS px per map unit
-  sizeLabels(scale)
+  sizeLabels(scale, rect.width)
 
   const gw = Math.ceil(rect.width / CELL)
   const gh = Math.ceil(rect.height / CELL)
@@ -186,8 +199,12 @@ function setVertical(id) {
   document.querySelector('.legend-ramp').style.background =
     `linear-gradient(90deg, ${rampStops([fill, ...ramp]).map(([at, c]) => `${c} ${at * 100}%`).join(', ')})`
   for (const btn of $('vertical-control').querySelectorAll('button')) btn.setAttribute('aria-checked', String(btn.dataset.vertical === id))
+  setParam('vertical', id)
+}
+
+function setParam(key, value) {
   const url = new URL(location.href)
-  url.searchParams.set('vertical', id)
+  url.searchParams.set(key, value)
   history.replaceState(null, '', url)
 }
 
@@ -203,25 +220,49 @@ function buildVerticalControl() {
   })
 }
 
-async function init() {
-  buildVerticalControl()
-  setVertical(vertical)
-  country = COUNTRIES.cz
+function buildMapControl() {
+  const control = $('map-control')
+  control.innerHTML = Object.entries(MAPS).map(([id, m]) =>
+    `<button type="button" role="radio" data-map="${id}" aria-checked="${id === mapId}">${m.name}</button>`).join('')
+  control.addEventListener('click', e => {
+    const btn = e.target.closest('button')
+    if (!btn || btn.dataset.map === mapId) return
+    showMap(btn.dataset.map).catch(fail)
+  })
+}
+
+async function showMap(id) {
+  const token = ++loadToken
+  mapId = id
+  for (const btn of $('map-control').querySelectorAll('button')) btn.setAttribute('aria-checked', String(btn.dataset.map === id))
+  setParam('map', id)
+  country = MAPS[id]
   $('country-name').textContent = country.name
-  const [project, dataset] = await Promise.all([
-    loadMap(),
+  const [markup, dataset] = await Promise.all([
+    fetch(country.asset).then(r => r.text()),
     fetch(country.dataset).then(r => r.json()),
   ])
+  if (token !== loadToken) return   // another map was picked while this one loaded
+  const project = loadMap(markup)
   points = dataset.points.map(([lat, lon, w = 1]) => [...project(lat, lon), w])
   buildLabels(project)
   overlay.setAttribute('aria-label', `Heatmap of ${points.length} job posts in ${country.name}`)
-  await document.fonts.ready
   drawHeat()
+}
+
+function fail(err) {
+  console.error(err)
+  stack.insertAdjacentHTML('beforeend', `<p style="color:#c2410c">Map failed to load: ${err.message}</p>`)
+}
+
+async function init() {
+  buildVerticalControl()
+  buildMapControl()
+  setVertical(vertical)
+  await document.fonts.ready
+  await showMap(mapId)
   let frame
   new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(drawHeat) }).observe(stack)
 }
 
-init().catch(err => {
-  console.error(err)
-  stack.insertAdjacentHTML('beforeend', `<p style="color:#c2410c">Map failed to load: ${err.message}</p>`)
-})
+init().catch(fail)

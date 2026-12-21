@@ -33,7 +33,8 @@ h1 { margin: 0; font-family: Soleil, 'DM Sans', Arial, sans-serif; font-size: 30
 .legend { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 14px; color: var(--muted); font-size: 12px; font-weight: 600; }
 .legend-ramp { width: 160px; height: 8px; border-radius: 4px; }  /* gradient set by app.js */
 
-.segmented { display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; margin-bottom: 14px; padding: 3px; background: #e9ecea; border-radius: 10px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 14px; }
+.segmented { display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; padding: 3px; background: #e9ecea; border-radius: 10px; }
 .segmented button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; color: var(--muted); background: none; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .15s, color .15s; }
 .segmented button i { width: 10px; height: 10px; border-radius: 50%; }
 .segmented button[aria-checked="true"] { color: var(--ink); background: #fff; box-shadow: 0 1px 3px rgb(32 43 46 / 12%); }

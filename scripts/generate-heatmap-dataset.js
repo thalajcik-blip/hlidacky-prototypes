@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Generates the default demo dataset for /components/job-heatmap/: one point
-// per job post over 12 weeks, as [lat, lon]. Deterministic, so re-running it
-// gives the same file.
+// Generates the demo datasets for /components/job-heatmap/: one point per job
+// post over 12 weeks, as [lat, lon]. One file per map (the Czech Republic and
+// Prague). Deterministic, so re-running it gives the same files.
 //
 // Usage: node scripts/generate-heatmap-dataset.js
 //
-// Cities get a Gaussian cluster sized by their weekly volume. Jobs outside the
-// cities are spread over small "village" clusters placed by rejection sampling
-// inside their region's outline, read from the map SVG, so no point falls
-// outside the country or in the wrong region.
+// Cities (or, on the Prague map, neighbourhoods) get a Gaussian cluster sized
+// by their weekly volume. Everything else is spread over small "town" clusters
+// placed by rejection sampling inside their region's outline, read from the
+// map SVG, so no point falls outside the map or in the wrong region.
 
 const fs = require('fs')
 const path = require('path')
@@ -17,6 +17,7 @@ const ROOT = path.resolve(__dirname, '..')
 const WEEKS = 12
 
 const CZ = {
+  id: 'cz',
   svg: 'components/animated-maps/assets/czech-regions.svg',
   out: 'components/job-heatmap/data/cz.json',
   bounds: { west: 12.0906, east: 18.8592, north: 51.0557, south: 48.5525 },
@@ -31,6 +32,9 @@ const CZ = {
     [50.6404, 13.8245, 3], [49.6834, 18.3500, 3], [49.7799, 18.4370, 3], [50.7703, 15.1584, 2],
     [49.9711, 14.0787, 2], [49.5555, 17.7322, 2], [49.4718, 17.1067, 2], [48.8555, 16.0488, 2],
   ],
+  // Cluster spread in degrees: base + perSqrt * sqrt(jobs per week).
+  // 0.01° of latitude is about 1.1 km.
+  spread: { base: 0.012, perSqrt: 0.0045 },
   // New jobs per week outside the cities above, by region. Spread over small
   // towns of about one job a week each, so they show as faint spots across
   // the whole map rather than vanishing under the heatmap's cutoff.
@@ -38,6 +42,38 @@ const CZ = {
     praha: 0, stredocesky: 40, jihocesky: 13, plzensky: 11, karlovarsky: 5, ustecky: 11, liberecky: 7,
     kralovohradecky: 10, pardubicky: 9, vysocina: 11, jihomoravsky: 15, olomoucky: 9, zlinsky: 8, moravskoslezsky: 13,
   },
+  // Jobs per town over the 12 weeks, and each town's spread as [lat, lon] degrees.
+  // Fewer than about 5 jobs would stay below the heatmap's cutoff and not show.
+  town: { size: [5, 18], spread: [0.01, 0.015] },
+}
+
+const PRAHA = {
+  id: 'praha',
+  svg: 'components/job-heatmap/assets/prague-districts.svg',
+  out: 'components/job-heatmap/data/praha.json',
+  bounds: { west: 14.2244, east: 14.7068, north: 50.1773, south: 49.9419 },
+  regionOrder: Array.from({ length: 22 }, (_, i) => `praha-${i + 1}`),
+  // Neighbourhoods with many young families: [lat, lon, new jobs per week].
+  // Weights are deliberately uneven, so a few areas read as hot spots and
+  // the rest of the city as a lighter wash rather than one red blanket.
+  cities: [
+    [50.0755, 14.4440, 14], [50.1010, 14.3900, 9], [50.0720, 14.4040, 8], [50.0700, 14.4560, 6],
+    [50.0840, 14.4560, 5], [50.1020, 14.4350, 5], [50.0500, 14.4380, 4], [50.0450, 14.3100, 4],
+    [50.0930, 14.4500, 3], [50.1040, 14.4080, 3], [50.0320, 14.4920, 3], [50.0040, 14.4120, 3],
+    [50.0840, 14.3600, 2], [50.1060, 14.4750, 2], [50.0640, 14.4400, 2], [50.0300, 14.5300, 2],
+    [50.1330, 14.5170, 2], [50.1200, 14.4980, 2], [50.1080, 14.5800, 2], [50.0720, 14.4950, 2],
+    [50.0350, 14.4500, 1], [50.0320, 14.3720, 1], [50.0680, 14.3000, 1], [50.0450, 14.5450, 1],
+    [50.1240, 14.4500, 1], [50.1320, 14.4150, 1],
+  ],
+  spread: { base: 0.004, perSqrt: 0.0012 },
+  // Jobs per week elsewhere in each district: the outer, greener districts
+  // where families live in houses rather than flats.
+  otherTowns: {
+    'praha-1': 0, 'praha-2': 0, 'praha-3': 0, 'praha-4': 1, 'praha-5': 1, 'praha-6': 1, 'praha-7': 0,
+    'praha-8': 1, 'praha-9': 1, 'praha-10': 1, 'praha-11': 1, 'praha-12': 1, 'praha-13': 1, 'praha-14': 1,
+    'praha-15': 1, 'praha-16': 2, 'praha-17': 1, 'praha-18': 1, 'praha-19': 1, 'praha-20': 2, 'praha-21': 2, 'praha-22': 2,
+  },
+  town: { size: [3, 7], spread: [0.003, 0.0045] },
 }
 
 function seededRandom(seed) {
@@ -101,12 +137,12 @@ function generate(country) {
   // Cities: spread grows with size, so Prague reads as a metro area and a
   // small town as a tight spot. 0.01° of latitude is about 1.1 km.
   for (const [lat, lon, perWeek] of country.cities) {
-    const sigma = 0.012 + 0.0045 * Math.sqrt(perWeek)
+    const sigma = country.spread.base + country.spread.perSqrt * Math.sqrt(perWeek)
     for (let i = 0; i < perWeek * WEEKS; i++) push(lat + gauss() * sigma, lon + (gauss() * sigma) / Math.cos((lat * Math.PI) / 180))
   }
 
-  // Small towns: 5–18 jobs each over the 12 weeks, inside their own region.
-  // Fewer than about 5 would stay below the heatmap's cutoff and not show.
+  // Small towns, inside their own region.
+  const [minSize, maxSize] = country.town.size
   for (const region of regions) {
     let left = country.otherTowns[region.id] * WEEKS
     while (left > 0) {
@@ -114,20 +150,24 @@ function generate(country) {
       const lon = west + rand() * (east - west)
       const [x, y] = project(lat, lon)
       if (!inside(region.polys, x, y)) continue
-      const n = Math.min(left, 5 + Math.floor(rand() * 14))
-      for (let i = 0; i < n; i++) push(lat + gauss() * 0.01, lon + gauss() * 0.015)
+      const n = Math.min(left, minSize + Math.floor(rand() * (maxSize - minSize + 1)))
+      for (let i = 0; i < n; i++) push(lat + gauss() * country.town.spread[0], lon + gauss() * country.town.spread[1])
       left -= n
     }
   }
   return points
 }
 
-const points = generate(CZ)
-const out = {
-  country: 'cz',
-  description: 'Demo data: one point per job posted over the last 12 weeks. Generated by scripts/generate-heatmap-dataset.js.',
-  points,
+// Both maps draw from one random stream, so a map's settings change every
+// file after it. Prague goes last; CZ came first and stays byte-identical.
+for (const map of [CZ, PRAHA]) {
+  const points = generate(map)
+  const out = {
+    country: map.id,
+    description: 'Demo data: one point per job posted over the last 12 weeks. Generated by scripts/generate-heatmap-dataset.js.',
+    points,
+  }
+  fs.mkdirSync(path.dirname(path.join(ROOT, map.out)), { recursive: true })
+  fs.writeFileSync(path.join(ROOT, map.out), JSON.stringify(out).replace(/\],\[/g, '],\n['))
+  console.log(`Wrote ${points.length} points to ${map.out}`)
 }
-fs.mkdirSync(path.dirname(path.join(ROOT, CZ.out)), { recursive: true })
-fs.writeFileSync(path.join(ROOT, CZ.out), JSON.stringify(out).replace(/\],\[/g, '],\n['))
-console.log(`Wrote ${points.length} points to ${CZ.out}`)
