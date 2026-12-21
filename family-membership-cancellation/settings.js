@@ -29,6 +29,12 @@
       href: '/family-membership-cancellation/v3/',
       name: 'v3 · Personal first step',
       text: 'The wizard opens with a step for the kind of family, then asks when they will need us again.'
+    },
+    {
+      id: 'v4',
+      href: '/family-membership-cancellation/v4/',
+      name: 'v4 · Simple, pause only',
+      text: 'v3 after copy review: the only offer is a pause, and the reason is asked last, optionally.'
     }
   ];
   var current = document.documentElement.dataset.version || 'v1';

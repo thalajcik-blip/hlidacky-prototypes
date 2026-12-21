@@ -1,0 +1,26 @@
+/* Family Membership Cancellation v4 — v3 simplified after UX copy review.
+   Shared pieces come from ../style.css, ../v2/v2.css and ../v3/v3.css; this
+   file only adds the optional reason on the last step. */
+
+.reason-ask { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+.reason-ask__title { font-size: 16px; line-height: 1.4; color: var(--text); }
+.reason-ask__title span { font-weight: 300; color: var(--gray-700); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span {
+  display: block;
+  padding: 6px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+  transition: background-color 150ms, border-color 150ms;
+}
+.chip input:checked + span { background: var(--green-100); border-color: var(--green-400); }
+.chip input:focus-visible + span { outline: 2px solid var(--green-400); outline-offset: 2px; }
+
+.btn--primary:disabled { opacity: 0.6; cursor: default; }
