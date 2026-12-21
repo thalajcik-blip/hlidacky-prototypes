@@ -1,16 +1,16 @@
 const SVG_NS = 'http://www.w3.org/2000/svg'
 
-// Per vertical: `fill` tints the whole map (the --color-<hue>-100 token) so an
-// empty area still reads as the vertical's own colour, and `ramp` runs from
-// -200 to -600 plus one deeper step (-600 mixed 30% with black) so the hot
-// spots stay saturated against the tinted base. Tokens are Hlídačky's, from
-// their application.css.
+// Per vertical: `fill` tints the whole map (halfway between the -100 and
+// -200 tokens) so an empty area still reads as the vertical's own colour,
+// and `ramp` runs from -200 to -600 plus one deeper step (-600 mixed 30%
+// with black) so the hot spots stay saturated against the tinted base.
+// Tokens are Hlídačky's, from their application.css.
 const VERTICALS = {
-  babysitting: { label: 'Babysitting', fill: '#FEECEE', ramp: ['#FFD5DA', '#FF9BA7', '#F96073', '#E6213A', '#B8162A', '#810F1D'] },
-  'pet-care': { label: 'Pet care', fill: '#E0FAF1', ramp: ['#88FFD4', '#34F5AF', '#00D98B', '#00BD79', '#00A066', '#007047'] },
-  cleaning: { label: 'Cleaning', fill: '#E7F9FC', ramp: ['#C3F6FF', '#62E4FB', '#35CFEA', '#00B8D8', '#009CB8', '#006D81'] },
-  'senior-care': { label: 'Senior care', fill: '#FFF1E5', ramp: ['#FEE7D1', '#FFA945', '#FD8B25', '#ED7000', '#D15F00', '#924300'] },
-  tutoring: { label: 'Tutoring', fill: '#F6EBFF', ramp: ['#E4C1FF', '#CD8EFF', '#B85EFF', '#A533FF', '#7900D8', '#550097'] },
+  babysitting: { label: 'Babysitting', fill: '#FFE1E4', ramp: ['#FFD5DA', '#FF9BA7', '#F96073', '#E6213A', '#B8162A', '#810F1D'] },
+  'pet-care': { label: 'Pet care', fill: '#B4FDE3', ramp: ['#88FFD4', '#34F5AF', '#00D98B', '#00BD79', '#00A066', '#007047'] },
+  cleaning: { label: 'Cleaning', fill: '#D5F8FE', ramp: ['#C3F6FF', '#62E4FB', '#35CFEA', '#00B8D8', '#009CB8', '#006D81'] },
+  'senior-care': { label: 'Senior care', fill: '#FFECDB', ramp: ['#FEE7D1', '#FFA945', '#FD8B25', '#ED7000', '#D15F00', '#924300'] },
+  tutoring: { label: 'Tutoring', fill: '#EDD6FF', ramp: ['#E4C1FF', '#CD8EFF', '#B85EFF', '#A533FF', '#7900D8', '#550097'] },
 }
 const RADIUS = { share: 0.032, min: 10, max: 30 }  // kernel radius: share of map width, clamped in CSS px
 const CELL = 2            // CSS px per density cell; the grid is upscaled smoothly
